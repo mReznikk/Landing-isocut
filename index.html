@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <style>
 :root{--bg:#f4f0e8;--paper:#fbfaf6;--ink:#1b1519;--mute:#62585e;--line:#e2dbcf;--aub:#2a1530;--tom:#d23a24;--tomh:#b72e1a;--blue:#f3e9ec;--mono:"JetBrains Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.8,.2,1)}
@@ -258,9 +260,11 @@ dialog p{color:var(--mute);margin-bottom:24px}
 .idx{position:absolute;right:max(4vw,16px);top:40px;font:900 clamp(120px,18vw,280px)/.8 Archivo;font-variation-settings:"wdth" 125;color:transparent;-webkit-text-stroke:1.5px var(--line);pointer-events:none;z-index:0}
 .recipes .wrap{position:relative;z-index:1}
 
-.logsec{background:#111;color:#e9e4dc;position:relative;overflow:hidden}
+.logsec{background:#111;color:#e9e4dc;position:relative;height:340vh}
+.logsec .pin{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden;display:flex;align-items:center}
+.logsec .pin>.wrap{width:100%}
 .logsec .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px}
-.board{position:relative;height:clamp(560px,70vh,720px);border:1px dashed #444;touch-action:pan-y}
+.board{position:relative;height:min(720px,calc(100vh - 64px - 110px));border:1px dashed #444;touch-action:pan-y}
 .lc{position:absolute;width:clamp(200px,19vw,250px);background:#f4f0e8;color:var(--ink);padding:14px 16px 16px;cursor:grab;user-select:none;touch-action:none;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:box-shadow .2s}
 .lc:active{cursor:grabbing;box-shadow:0 28px 60px rgba(0,0,0,.5)}
 .lc .hd{display:flex;justify-content:space-between;font:600 11px var(--mono);border-bottom:1px solid var(--ink);padding-bottom:6px}
@@ -272,7 +276,8 @@ dialog p{color:var(--mute);margin-bottom:24px}
 .logside h2{font-size:clamp(34px,3.4vw,52px);color:#fff}
 .logside .hint{color:#9c9399}
 .tl{display:flex;justify-content:space-between;font:11px var(--mono);color:#8c838a;margin-top:18px;border-top:1px solid #333;padding-top:10px}
-@media(max-width:860px){.logsec .wrap{grid-template-columns:minmax(0,1fr)}.logside{border:0;padding:0;order:-1}.board{height:980px}}
+@media(max-width:860px){.logsec .wrap{grid-template-columns:minmax(0,1fr);gap:12px}.logside{border:0;padding:0;order:-1}.logside>.hint{display:none}.logside h2{margin-top:4px!important}
+ .board{height:calc(100vh - 64px - 150px)}.lc{width:46%;padding:10px 11px 12px}.lc img{height:64px}.lc h3{font-size:17px;margin:6px 0 4px}.lc p{display:none}.tl{margin-top:10px}}
 
 /* ---------- type scale (v4.1): 6 sizes for Archivo, 2 for mono ---------- */
 :root{--t-display:clamp(56px,8.2vw,132px);--t-h2:clamp(40px,5vw,72px);--t-h2s:clamp(32px,3.4vw,48px);--t-h3:clamp(21px,1.8vw,26px);--t-body:17px;--t-small:15px;--t-label:13px;--t-tag:12px}
@@ -353,58 +358,345 @@ summary{font-weight:800;font-variation-settings:"wdth" 110}
 @media(max-width:560px){.plan{grid-template-columns:minmax(0,1fr)}.plan .sq{max-width:180px}}
 
 /* cut log: slide in from the left, click to look closer */
-.lc{transition:box-shadow .2s,transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s}
-.board:not(.in) .lc{transform:translateX(-130vw);opacity:0}
+.lc{transition:box-shadow .2s}
 .lc.zoom{position:fixed!important;left:50%!important;top:50%!important;z-index:200!important;transform:translate(-50%,-50%) scale(1.7);rotate:0deg!important;cursor:zoom-out;box-shadow:0 40px 120px rgba(0,0,0,.6)}
 .logshade{position:fixed;inset:0;background:rgba(10,8,10,.6);backdrop-filter:blur(4px);z-index:150;opacity:0;pointer-events:none;transition:opacity .3s}
 .logshade.on{opacity:1;pointer-events:auto}
 @media(max-width:600px){.lc.zoom{transform:translate(-50%,-50%) scale(1.25)}}
-@media(prefers-reduced-motion:reduce){.clock{height:auto}.clock .pin{position:static;height:auto;padding-block:80px}.plans .plan,.plans .note,.plan .sq,.plan li,.plan .btn{clip-path:none;opacity:1;transform:none}.board .lc{transform:none!important;opacity:1!important}}
+@media(prefers-reduced-motion:reduce){.clock{height:auto}.clock .pin{position:static;height:auto;padding-block:80px}.plans .plan,.plans .note,.plan .sq,.plan li,.plan .btn{clip-path:none;opacity:1;transform:none}.logsec{height:auto}.logsec .pin{position:relative;height:auto;padding-block:80px}.board .lc{translate:none!important;opacity:1!important}}
+
+/* ---------- v6 hero: floating cubes assemble into a square ---------- */
+.hero2{position:relative;height:240vh;background:var(--bg)}
+.hero2 .pin{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden}
+.wordmark{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:31vw;font-weight:800;font-variation-settings:"wdth" 125;letter-spacing:-.06em;line-height:.8;white-space:nowrap;color:var(--ink);pointer-events:none;will-change:transform,opacity}
+.stage2{position:absolute;inset:0;z-index:2}
+.stage2 canvas{width:100%!important;height:100%!important;display:block}
+.hcopy{position:absolute;z-index:3;left:max(5vw,20px);bottom:clamp(28px,6vh,64px);max-width:min(440px,90vw);pointer-events:none}
+.hcopy>*{pointer-events:auto}
+.hero2 h1{font-size:clamp(30px,2.8vw,42px);line-height:1.18;margin:0 0 0 -10px;pointer-events:none;display:inline;background:var(--bg);padding:2px 10px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero2 .lead{margin-top:14px}
+.hero2 .lead{font-size:var(--t-small);color:var(--mute);margin:12px 0 22px;max-width:34ch}
+.btn.pill{border-radius:999px;min-height:48px;padding:10px 12px 10px 22px;gap:14px;font-size:16px}
+.btn.pill .ar{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px}
+.btn.pill.p .ar{background:#fff;color:var(--tom)}
+.btn.pill:not(.p){padding-right:22px}
+.btn.pill:hover{transform:translateY(-2px);box-shadow:0 8px 0 -2px var(--ink)}
+.hfacts{position:absolute;z-index:3;right:max(5vw,20px);bottom:clamp(28px,6vh,64px);display:flex;gap:32px}
+.hfacts b{display:block;font-size:var(--t-h3);font-weight:800;font-variation-settings:"wdth" 125;line-height:1}
+.hfacts span{font:var(--t-label) var(--mono);color:var(--mute)}
+@media(max-width:760px){.wordmark{top:30%;font-size:33vw}.btn.pill{font-size:15px;min-height:44px}.hcopy .acts{gap:8px}.hero2 .lead{margin:8px 0 16px}.hfacts{display:none}.hcopy{bottom:24px}.hero2 h1{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.hero2{height:auto}.hero2 .pin{position:relative;height:calc(100vh - 64px)}}
+
+/* ---------- v8: pinned box scene ---------- */
+.boxsec{position:relative;height:420vh;background:var(--bg)}
+.boxsec .pin{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden}
+.boxsec .boxlive{position:absolute;inset:0;max-width:none;aspect-ratio:auto;margin:0}
+.bx-copy{--s:1;position:absolute;z-index:2;right:max(5vw,20px);top:50%;width:min(560px,46vw);transform-origin:100% 50%;transform:translate(40px,-50%) scale(var(--s));opacity:0;pointer-events:none;transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.boxsec.rev .bx-copy{opacity:1;transform:translate(0,-50%) scale(var(--s));pointer-events:auto}
+.boxsec .plan{grid-template-columns:clamp(90px,9vw,130px) minmax(0,1fr);padding:18px 20px;gap:18px}.boxsec .plan .pt{gap:8px}.boxsec .plans{gap:14px}.boxsec .note{margin:0}
+.bx-copy h2{margin-bottom:22px}
+.bx-copy h2 .wd>span{transform:translateY(105%)}
+.boxsec.rev .bx-copy h2 .wd>span{transform:none}
+@media(max-width:860px){.bx-copy{left:20px;right:20px;width:auto;top:auto;bottom:14px;transform-origin:50% 100%;transform:translateY(40px) scale(var(--s))}.boxsec.rev .bx-copy{transform:scale(var(--s))}
+ .bx-copy h2{font-size:34px;margin-bottom:10px}.boxsec .plan{grid-template-columns:72px minmax(0,1fr);padding:12px;gap:12px}.boxsec .plan .price{font-size:30px}.boxsec .plan ul{display:none}.boxsec .plan .btn{min-height:40px;padding:6px 14px;font-size:14px}.boxsec .plans{gap:10px}.boxsec .note{display:none}}
+@media(prefers-reduced-motion:reduce){.boxsec{height:auto}.boxsec .pin{position:relative;height:auto;min-height:100vh}.bx-copy{opacity:1;transform:none;position:relative;right:auto;top:auto;width:auto;padding:40px 20px;pointer-events:auto}}
 
 @media(prefers-reduced-motion:reduce){.ex{height:auto}.ex .pin{position:relative;height:90vh}
 *,*::before,*::after{transition:none!important;animation:none!important}
  .ch>span,.wd>span{transform:none!important;font-variation-settings:"wdth" 125!important}.rise{opacity:1;transform:none}
  .hz{height:auto!important}.hz .pin{position:static;height:auto}.track{overflow-x:auto;transform:none!important;padding-block:24px;scroll-snap-type:x mandatory}.card{scroll-snap-align:start}
  .proc{height:auto!important}.proc .pin{position:static;height:auto;padding-block:80px}.proc li{opacity:1}#draw .ln{stroke-dashoffset:0}#draw .fade{opacity:1}.giant{transform:none!important}}
+
+/* who it's for: one compact strip */
+.fit{background:var(--bg);border-block:1px solid var(--line)}
+.fitrow{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:16px clamp(24px,4vw,56px);align-items:start;padding-block:clamp(36px,5vw,56px)}
+.fitrow h2{font-size:var(--t-h3);margin:0;font-variation-settings:"wdth" 125;white-space:nowrap}
+.fitrow ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:var(--t-small);line-height:1.4}
+.fitrow li{padding-left:24px;position:relative}
+.fitrow li::before{position:absolute;left:0;top:0;font:700 13px/1.45 var(--mono)}
+.fy li::before{content:"+";color:#3d7a2a}.fn li::before{content:"−";color:var(--tom)}
+.fn li{color:var(--mute)}
+.fmath{grid-column:2/-1;margin:6px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:var(--t-small);color:var(--mute)}
+.fmath b{font-size:22px;color:var(--ink);font-variation-settings:"wdth" 125}.fmath b.t{color:var(--tom)}
+@media(max-width:860px){.fitrow{grid-template-columns:minmax(0,1fr)}.fmath{grid-column:auto}}
+
+/* clear edition */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.clear{height:320vh;background:#140c17;color:#f3eef1}
+.clear .pin{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden}
+.clearlive{position:absolute;inset:0}
+.clearlive canvas{width:100%;height:100%;display:block}
+.cl-tag{position:absolute;z-index:2;left:max(5vw,20px);top:24px;margin:0;font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.cl-tag span{color:#a89aa4;font-weight:500}
+.cl-line{position:absolute;z-index:2;left:max(5vw,20px);bottom:clamp(24px,5vh,48px);margin:0;font-size:clamp(34px,4.4vw,64px);font-weight:800;line-height:.95;font-variation-settings:"wdth" 62;transition:font-variation-settings .1s;color:#fff}
+.cl-line span{display:inline-block;transform:translateY(110%);opacity:0;transition:transform .8s cubic-bezier(.2,1.4,.4,1),opacity .4s}
+.cl-line span:nth-child(2){transition-delay:.08s}.cl-line span:nth-child(3){transition-delay:.16s;color:#f08b76}
+.clear.on .cl-line span{transform:none;opacity:1}
+.cl-buy .btn{white-space:nowrap}
+.cl-buy{position:absolute;z-index:2;right:max(5vw,20px);bottom:clamp(24px,5vh,48px);display:flex;align-items:center;gap:18px;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .6s var(--ease)}
+.clear.buy .cl-buy{opacity:1;transform:none}
+.cl-buy p{margin:0;text-align:right;font-size:15px;line-height:1.3;color:#d9cfd6}
+.cl-buy b{font-size:30px;color:#fff;font-variation-settings:"wdth" 125;margin-right:4px}
+.cl-buy small{font:11px var(--mono);color:#a89aa4}
+.cl-no{position:absolute;z-index:2;right:max(5vw,20px);top:24px;font:600 12px var(--mono);color:#a89aa4;letter-spacing:.06em}
+.cl-no span{color:#fff}
+@media(max-width:860px){.clear{height:280vh}.cl-line{bottom:118px;font-size:44px}.cl-buy{left:20px;right:20px;bottom:20px;justify-content:space-between}.cl-buy p{text-align:left}.cl-tag span{display:none}.clear .btn{min-height:44px;padding:8px 18px;font-size:15px}}
+
+/* compact faq */
+.faqsec.band{padding-block:clamp(48px,6vw,88px)}
+.faq{grid-template-columns:minmax(0,1fr);gap:20px}
+.faq h2{font-size:var(--t-h2s)}
+.faq .qs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,56px);border-top:1px solid var(--line)}
+.faq details{border-top:0;border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-size:17px}.faq summary::after{font-size:22px}
+.faq details p{margin:6px 0 0;font-size:var(--t-small)}
+@media(max-width:760px){.faq .qs{grid-template-columns:minmax(0,1fr)}}
+
+#faq,footer{content-visibility:auto;contain-intrinsic-size:auto 600px}
+
+/* loader: the wordmark is cut in half and food cubes drop into the gap */
+html.loading,html.loading body{overflow:hidden}
+.loader{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;place-items:center;align-content:center;gap:28px;transition:clip-path .9s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
+.loader.out{clip-path:inset(0 0 100% 0)}
+.ld-word{position:relative;display:flex;align-items:center;font-size:clamp(64px,12.5vw,210px);font-weight:800;font-variation-settings:"wdth" 125;letter-spacing:-.05em;line-height:.8;color:var(--ink);--g:calc(var(--n,5) * .68em + .2em)}
+.ld-h{display:block;padding:.08em .02em;transition:transform 1s cubic-bezier(.2,.9,.2,1),opacity .5s;transform:translateY(.5em);opacity:0}
+.loader.show .ld-h{transform:none;opacity:1}
+.ld-gap{position:relative;display:flex;align-items:center;justify-content:center;gap:.06em;width:0;height:.8em;transition:width 1s cubic-bezier(.2,.9,.2,1)}
+.loader.split .ld-gap{width:var(--g)}
+.ld-gap img{width:.62em;height:.62em;object-fit:contain;flex:none;transform:translateY(-1.2em) rotate(-30deg) scale(.6);opacity:0;transition:transform .75s cubic-bezier(.3,1.5,.5,1),opacity .15s}
+.ld-gap b{display:block;width:.42em;height:.42em;flex:none;border-radius:.05em;transform:scale(0);transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.ld-blade{position:absolute;left:50%;top:-.3em;bottom:-.3em;width:4px;margin-left:-2px;background:var(--tom);transform:scaleY(0);transform-origin:50% 0;transition:transform .32s cubic-bezier(.8,0,.2,1),opacity .3s .15s}
+.loader.cut .ld-blade{transform:scaleY(1)}
+.loader.cut .ld-word{animation:chop .35s .28s both}
+@keyframes chop{0%{transform:none}30%{transform:translateY(.03em)}60%{transform:translateY(-.012em)}100%{transform:none}}
+.loader.split .ld-blade{opacity:0}
+.loader.split .ld-h.l{transform:translateY(.025em) rotate(-2deg);transform-origin:100% 100%}
+.loader.split .ld-h.r{transform:translateY(-.015em) rotate(1.5deg);transform-origin:0 100%}
+.loader.fill .ld-h.l,.loader.fill .ld-h.r{transform:none}
+.ld-count{font:600 12px var(--mono);color:var(--tom)}
+.loader .ld-gap .on{transform:none;opacity:1}
+.ld-cap{margin:0;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:600px){.ld-word{font-size:13.5vw}}
+@media(prefers-reduced-motion:reduce){.loader,.ld-h,.ld-gap,.ld-gap img,.ld-blade{transition:none!important}}
+
+/* ===== v18: bold colour fields, grain, bigger type ===== */
+:root{--elec:#2350ff;--cream:#fff6e8;--butter:#ffd84a;--coral:#ff5a36}
+/* paper grain over the whole page */
+body::after{content:"";position:fixed;inset:0;z-index:900;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* hero: electric blue field, cream wordmark */
+.hero2{--bg:var(--elec);--ink:var(--cream);--mute:#d9e1ff;--line:rgba(255,246,232,.3);background:var(--elec);color:var(--cream)}
+.hero2 .btn.pill:not(.p){border-color:var(--cream);color:var(--cream)}
+.hero2 .btn.pill .ar{background:var(--cream);color:var(--elec)}
+.hero2 .btn.pill:hover{box-shadow:0 8px 0 -2px #0b2bb0}
+.hero2::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 62% 45%,rgba(120,160,255,.55),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(10,30,160,.5),transparent 70%);pointer-events:none}
+.tapes{background:var(--elec)}
+/* catalog: coral field, giant caps behind the bags */
+.hz{background:var(--coral)}
+.hz .top{color:var(--cream);position:relative;z-index:1;flex:none}
+.hz .top h2{font-size:clamp(34px,4.6vw,76px);text-transform:uppercase;line-height:.88;letter-spacing:-.02em;max-width:18ch}
+.hz .top p{color:#ffe4da}
+.hz .card{height:max(320px,min(calc(100vh - 64px - 290px),560px))}
+@media(max-width:640px){.hz .card{height:max(300px,min(calc(100vh - 64px - 250px),460px))}.hz .top h2{font-size:34px}}
+.hz .hzprog{background:rgba(255,246,232,.35)}.hz .hzprog b{background:var(--cream)}
+.hz .hzcount{color:var(--cream)}
+/* recipes: butter yellow */
+.recipes{background:var(--butter)}
+.recipes .rc{background:var(--cream)}
+.recipes .idx{-webkit-text-stroke-color:rgba(27,21,25,.18)}
+.recipes h2{text-transform:uppercase;font-size:clamp(44px,6vw,96px);line-height:.88;max-width:13ch!important}
+/* fit strip: electric blue */
+.fit{background:var(--elec);color:var(--cream);border:0}
+.fit h2{color:var(--cream)}
+.fitrow ul{color:var(--cream)}
+.fy li::before{color:#c6ff6a}.fn li{color:#d9e1ff}.fn li::before{color:#ffb39f}
+.fmath{color:#d9e1ff;border-top-color:rgba(255,246,232,.3)}.fmath b{color:var(--cream)}.fmath b.t{color:var(--butter)}
+/* footer: blue, giant cream wordmark */
+footer{background:var(--elec)}
+footer .wrap{color:#d9e1ff}
+footer .big{color:var(--cream)}
+footer .big span{color:var(--butter)}
+/* split + plans: warm cream with a soft blush glow */
+.ex{background:radial-gradient(70% 60% at 70% 40%,#ffe1d6,transparent 70%),var(--bg)}
+/* header logo: a cube that keeps changing */
+.logo svg{width:26px;height:26px;display:block;overflow:visible}
+.logo svg g{transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .35s}
+.logo svg polygon{transition:fill .6s;stroke:rgba(0,0,0,.12);stroke-width:.03;stroke-linejoin:round}
+@font-face{font-family:Blocky;src:url(data:font/ttf;base64,AAEAAAALAIAAAwAwRFNJRwAAAAEAALCUAAAACE9TLzJ4fT6BAAABOAAAAGBjbWFw1krC+AAAB8gAAAdUZ2x5ZjmcK8wAABVQAACQBGhlYWQzFJgYAAAAvAAAADZoaGVhE6QLuwAAAPQAAAAkaG10eLf9AXQAAAGYAAAGMGxvY2EArJhcAAAPHAAABjRtYXhwAZIAYgAAARgAAAAgbmFtZb/p0IUAAKVUAAALHXBvc3QAzwBmAACwdAAAACAAAQAAAAEAAM0fA2VfDzz1AAAIAAAAAADlRiTTAAAAAOVGJNMAAP9GCXQKLgAAAAgAAgABAAAAAAABAAAKLv9GAAAKLgAAALoJdAABAAAAAAAAAAAAAAAAAAABjAABAAABjABgAAUAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAIDsgGQAAUABAQABAAAAAAABAAEAAAABAAAZgGZAAAAAAQAAAAAAAAAEAACAQAAAAAAAAAAAAAAAEZTVFIAQAAg16MIAAAAAAAKLgC6IAEB/83/AAAIAAgAAAAAIAAABuEAAAC6AAAEXQAABF0AAAi6AAAHRQAACLoAAAi6AAACLgAAAugAAALoAAAHRQF0BRcAAALoAAAFFwAAAugAAAOiAAAIugAABosAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAAAi4AAAIuAAAF0QAABdEAAAXRAAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAABRcAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAAA6IAAAOiAAADogAABF0AAAi6AAAC6AAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAFFwAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAADogAAAi4AAAOiAAAHRQAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAouAAAKLgAACLoAAAouAAAHRQAACLoAAAouAAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACLoAAAi6AAAIugAACi4AAAouAAAIugAACi4AAAdFAAAIugAACi4AAAi6AAAIugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAAALoAAAC6AAAAugAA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AACIyAAAibQAAIq0AACLtAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI1sAACNbAAAjWwAAI3gAACOVAAAjywAAJAEAACQBAAAkAQABQAAAAAGJwgAAAIABQAIAAsADwAAAQEBAQEBAQEBAQEBAQEBAQXi/TH9Mv/tAs79MgXDAAD9Mf/tAs/6Y/+7AAAGJwAAADIDuvxGABMDuwO6+IsHdfxGABMDuwAA+DIIAAAA+AAAAAACAAAAAAOiCAAAEwAnAAABAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcC6AAnABsAGwAAAAAAAP/l/+X/2f0Y/9n/5f/lAAAAAAAAABsAGwAnAugAJwAbABsAAAAAAAD/5f/l/9kAAAAAABsAGwAnALoAJgAbABwAAAAAAAD/5f/k/9r/Rv/Z/+X/5QAAAi4AAAAbABwAJgUXACcAGwAcAAAAAAAA/+T/5f/Z+un/2v/k/+UAAAACAAAF0QOiCAAAEwAnAAABAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcAugAmABwAGwAAAAAAAP/l/+T/2gF0/9r/5P/lAAAAAAAAABsAHAAmALoAJwAbABsAAAAAAAD/5f/l/9kF0QAAABsAHAAmAXQAJwAbABwAAAAAAAD/5P/l/9n+jP/a/+T/5QAAAAAAAAAbABwAJgF0ACcAGwAcAAAAAAAA/+T/5f/Z/oz/2v/k/+UAAAACAAAAAAgACAAAAwBfAAABAQEBAQABAAEBAQABAAEBAAEAAQEBAQABAAEBAAEAAQEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQEAAQABAQABAAEBAQEAAQABAQABAAEBAQABAAEBAAEAAQEBAQABAAEEXQAA/0UAAP7p/9r/5P/lAAAAAP4v/9n/5f/lAAAAAAAAABsAGwAnAdEAAP4v/9n/5f/lAAAAAAAAABsAGwAnAdEAAAAAABsAHAAmALoAJwAbABsAAAAAALsAAAAAABsAGwAnALoAJgAcABsAAAAAAdEAJwAbABwAAAAAAAD/5P/l/9n+LwAAAdEAJwAbABwAAAAAAAD/5P/l/9n+LwAAAAD/5f/k/9r/Rv/Z/+X/5QAAAAD/RQAAAAD/5f/l/9kDogC7AAD/RfxeAAAAGwAbACcB0QAAAAAAGwAcACYAugAnABsAGwAAAAAAuwAAAAAAGwAbACcAugAmABwAGwAAAAAB0QAnABsAHAAAAAAAAP/k/+X/2f4vAAAB0QAnABsAHAAAAAAAAP/k/+X/2f4vAAAAAP/l/+T/2v9G/9n/5f/lAAAAAP9FAAAAAP/l/+X/2f9G/9r/5P/lAAAAAP4v/9n/5f/lAAAAAAAAABsAGwAnAdEAAP4v/9n/5f/lAAAAAQAAAAAGiwgAAEMAAAEAAQABAQEAAQABAQABAAEBAQEAAQABAQABAAEBAQABAAEBAAEAAQEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQEAAQABAov/2v/k/+UAAAAA/i//2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAAAAAAAGwAbACcB0QAAAAAAGwAcACYBdQAmABsAHAAAAAAB0QAnABsAGwAAAAAAAP/l/+X/2f4vAAAB0QAnABsAGwAAAAAAAP/l/+X/2f4vAAAAAP/k/+X/2gAAAAAAGwAbACcBFwAAAAAAGwAbACcAugAmABwAGwAAAAAAugAAAAAAHAAbACcCLgAmABwAGwAAAAABFwAnABsAHAAAAAAAAP/k/+X/2f7pAAAAAP/l/+X/2f9G/9n/5f/lAAAAAP9GAAAAAP/k/+X/2v3R/9n/5f/lAAAAAP7p/9n/5f/lAAAAAAADAAAAAAgACAAAEwAnAEcAAAEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQEAAQABAQABAAEBAAEAAQEBAAEAAQV0/9n/5f/lAAAAAAAAABsAGwAnAi4AJwAbABwAAAAAAAD/5P/l/9n4u//Z/+X/5QAAAAAAAAAbABsAJwIuACcAGwAbAAAAAAAA/+X/5f/ZAAD/2v/k/+UAAAAAAAAAGwAcACYBFwAAAAAAHAAbACcBdAAmABwAGwAAAAAAAP/l/+T/2v7pAAAAAP/k/+X/2gAAAAAAGwAbACcCLgAmABwAGwAAAAAAAP/l/+X/2f3S/9n/5f/lAAAFFwAAABsAGwAnAi4AJwAbABwAAAAAAAD/5P/l/9n90v/Z/+X/5QAA+ukAAAAbABsAJwOiACcAGwAcAAAAAANFACcAGwAcAAAAAAAA/+T/5f/Z/F7/2f/l/+QAAAAA/Lv/2f/l/+UAAAAAAAMAAAAACAAIAAADAAcAOQAAAQEBAQEBAQEBAAEAAQEAAQABAQEAAQABAQABAAEBAAEAAQEBAQEAAQABAQABAAEBAAEAAQEBAAEAAQLoAAD/RgAAAukAAP9GAAD8AP/Z/+X/5QAAAAAAAAAbABsAJwKLAAAAAAAbABwAJgLpACcAGwAbAAAAAAAA/+X/5f/Z/ukAAAF0AAAAAAAbABwAJgC6ACcAGwAcAAAAAAAA/+T/5f/Z/i8AAAAA/+X/5P/aAXQCLgAA/dIDowF0AAD+jPrpAAAAGwAbACcEXAAnABsAHAAAAAACiwAnABsAHAAAAAAAAP/k/+X/2f0Y/9n/5f/lAAAAAP6LAAAAXQAnABsAGwAAAAAAAP/l/+X/2f3S/9n/5f/lAAAAAP+j/9n/5f/lAAAAAQAABdEBdAgAABMAAAEAAQABAQABAAEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcAugAmABwAGwAAAAAAAP/l/+T/2gXRAAAAGwAcACYBdAAnABsAHAAAAAAAAP/k/+X/2f6M/9r/5P/lAAAAAAABAAAAAAIuCAAAEwAAAQABAAEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwF0ACYAHAAbAAAAAAAA/+X/5P/aAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAEAAAAAAi4IAAATAAABAAEAAQEAAQABAQABAAEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAXQAJgAcABsAAAAAAAD/5f/k/9oAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n4u//Z/+X/5QAAAAAAAQF0AXQGiwaLAEMAAAEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAQEAAQABAdH/2f/l/+UAAAAAAAAAGwAbACcBFwAA/un/2f/l/+UAAAAAAAAAGwAbACcBdAAnABsAGwAAAAAAuwAAAAAAGwAbACcBdAAnABsAGwAAAAAAAP/l/+X/2f7pAAABFwAnABsAGwAAAAAAAP/l/+X/2f6M/9n/5f/lAAAAAP9FAAAAAP/l/+X/2QF0AAAAGwAbACcBdAAnABsAGwAAAAAAuwAAAAAAGwAbACcBdAAmABwAGwAAAAAAAP/l/+X/2f7pAAABFwAmABwAGwAAAAAAAP/l/+X/2f6M/9n/5f/lAAAAAP9FAAAAAP/l/+X/2f6M/9n/5f/lAAAAAAAAABsAGwAnARcAAP7p/9n/5f/lAAAAAAABAAABdARdBdEAKwAAAQABAAEBAQABAAEBAAEAAQEBAAEAAQEAAQABAQEAAQABAQABAAEBAQABAAEB0f/Z/+X/5QAAAAD+6f/Z/+X/5QAAAAAAAAAbABsAJwEXAAAAAAAbABsAJwC6ACcAGwAbAAAAAAEYACYAGwAcAAAAAAAA/+T/5f/a/ugAAAAA/+X/5f/ZAXQAAAAbABsAJwEXAAAAAAAbABwAJgC6ACcAGwAcAAAAAAEXACYAHAAbAAAAAAAA/+X/5P/a/ukAAAAA/+T/5f/a/0X/2v/k/+UAAAAA/un/2f/l/+UAAAAAAAEAAP9GAi4CLgAZAAABAAEAAQEBAAEAAQEAAQABAQABAAEBAAEAAQEX/9n/5f/lAAAAAP+j/9n/5f/lAAAAAAAAABsAGwAnAXQAJgAcABsAAAAAAAD/5f/k/9r/RgAAABwAGwAmAF0AAAAAABsAGwAnAXQAJgAcABsAAAAAAAD/5f/k/9r90v/a/+X/5AAAAAEAAALoBF0EXQATAAABAAEAAQEAAQABAQABAAEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnA6MAJgAbABwAAAAAAAD/5P/l/9oC6AAAABsAHAAmALoAJwAbABwAAAAAAAD/5P/l/9r/Rf/a/+T/5QAAAAAAAQAAAAACLgIuABMAAAEAAQABAQABAAEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcBdAAmABwAGwAAAAAAAP/l/+T/2gAAAAAAGwAbACcBdAAmABwAGwAAAAAAAP/l/+T/2v6M/9n/5f/lAAAAAAABAAAAAALoCAAAHwAAAQABAAEBAAEAAQEBAAEAAQEAAQABAQABAAEBAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwEXAAAAAAAbABsAJwC6ACcAGwAbAAAAAAAA/+X/5f/Z/ukAAAAA/+X/5P/aAAAAAAAbABsAJwOiACcAGwAcAAAAAANFACcAGwAcAAAAAAAA/+T/5f/Z/F7/2f/l/+QAAAAA/Lv/2f/l/+UAAAAAAAIAAAAACAAIAAADABcAAAEBAQEBAAEAAQEAAQABAQABAAEBAAEAAQRdAAD/RQAA/Lv/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2QF0BRcAAPrp/owAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAABAAAAAAXRCAAAGQAAAQABAAEBAQABAAEBAAEAAQEAAQABAQABAAEB0f/Z/+X/5QAAAAD+6f/Z/+X/5QAAAAAAAAAbABsAJwUXACYAHAAbAAAAAAAA/+X/5P/aAAAAAAAbABsAJwQAAAAAAAAbABsAJwLoACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAABAAAAAAgACAAAKwAAAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwHRAAD+L//Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/AAAAAQAACcAGwAcAAAAAAAA/+T/5f/ZAAAAAAAbABsAJwOiACcAGwAcAAAAAAC6AAAAAAAbABsAJwIuACcAGwAcAAAAAAAA/+T/5f/Z+6P/2v/k/+UAAAAA/0YAAAAA/+X/5P/a/oz/2f/l/+UAAAAAAAEAAAAACAAIAAA3AAABAAEAAQEAAQABAQEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAdEAAP4v/9n/5f/lAAAAAAAAABsAGwAnAdEAAP4v/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n+6QAAARcAJwAbABwAAAAAAAD/5P/l/9kAAAAAABsAGwAnAXQAJgAcABsAAAAAALoAAAAAABsAHAAmAXQAJwAbABwAAAAAALoAAAAAABsAHAAmAXQAJwAbABwAAAAAAAD/5P/l/9n9GP/Z/+X/5QAAAAD/RQAAAAD/5f/l/9n9GP/Z/+X/5QAAAAAAAQAAAAAIAAgAACUAAAEAAQABAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABBAD/2f/l/+QAAAAA/Lv/2f/l/+UAAAAAAAAAGwAbACcC6AAnABsAGwAAAAAAuwAAAAAAGwAbACcC6AAnABsAHAAAAAAAAP/k/+X/2QAAAAAAGwAbACcCiwAAAAAAGwAcACYEXQAnABsAHAAAAAAAAP/k/+X/2f4vAAAB0QAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAQAAAAAIAAgAACsAAAEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcDRQAA/Lv/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2fy7AAADRQAnABsAHAAAAAAAAP/k/+X/2QAAAAAAGwAbACcBdAAmABwAGwAAAAAAugAAAAAAGwAcACYEXQAnABsAHAAAAAAAAP/k/+X/2f6M/9r/5P/lAAAAAP9GAAAAAP/l/+T/2vuj/9n/5f/lAAAAAAACAAAAAAgACAAAAwAjAAABAQEBAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEFFwAA/osAAPy7/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n8uwAAA0UAJwAbABwAAAAAAAD/5P/l/9kCLgC6AAD/Rv3SAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f6M/9r/5P/lAAAAAP9GAAAAAP/l/+T/2vuj/9n/5f/lAAAAAQAAAAAIAAgAABkAAAEAAQABAQEAAQABAQABAAEBAAEAAQEAAQABBLr/2f/l/+UAAAAA/AD/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2QAAAAAAGwAbACcEAAAAAAAAGwAbACcC6AAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAwAAAAAIAAgAAAMABwAbAAABAQEBAQEBAQEAAQABAQABAAEBAAEAAQEAAQABBRcAAP3RAAACLwAA/dEAAP11/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9kCLgC6AAD/RgLpALoAAP9G+ukAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAIAAAAACAAIAAADACMAAAEBAQEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAAEAAQRdAAD+iwAA/XX/2f/l/+UAAAAAAAAAGwAbACcDRQAA/Lv/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2QUXALoAAP9G+ukAAAAbABsAJwF0ACYAHAAbAAAAAAC6AAAAAAAbABwAJgRdACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAACAAABdAF0BdEAEwAnAAABAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcAugAmABwAGwAAAAAAAP/l/+T/2v9G/9n/5f/lAAAAAAAAABsAGwAnALoAJgAcABsAAAAAAAD/5f/k/9oBdAAAABsAGwAnALoAJgAcABsAAAAAAAD/5f/l/9n/Rv/Z/+X/5QAAAukAAAAbABsAJwC6ACYAHAAbAAAAAAAA/+X/5P/a/0b/2f/l/+UAAAACAAAAugF0BdEAEwAnAAABAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcAugAmABwAGwAAAAAAAP/l/+T/2v9G/9n/5f/lAAAAAAAAABsAGwAnALoAJgAcABsAAAAAAAD/5f/k/9oAugAAABsAGwAnAXQAJgAcABsAAAAAAAD/5f/l/9n+jP/Z/+X/5QAAA6MAAAAbABsAJwC6ACYAHAAbAAAAAAAA/+X/5P/a/0b/2f/l/+UAAAABAAACLgUXBdEAHwAAAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwRdACYAHAAbAAAAAAAA/+X/5P/a/LoAAANGACYAHAAbAAAAAAAA/+X/5P/aAi4AAAAbABwAJgLpACYAHAAbAAAAAAAA/+X/5P/a/0b/2f/l/+UAAAAA/0UAAAAA/+X/5f/Z/0b/2v/k/+UAAAAAAAIAAAIuBRcF0QATACcAAAEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwRdACYAHAAbAAAAAAAA/+X/5P/a+6P/2f/l/+UAAAAAAAAAGwAbACcEXQAmABwAGwAAAAAAAP/l/+T/2gIuAAAAGwAcACYAugAnABsAGwAAAAAAAP/l/+X/2f9G/9r/5P/lAAACLwAAABsAGwAnALoAJgAcABsAAAAAAAD/5f/k/9r/Rv/Z/+X/5QAAAAEAAAIuBRcF0QAfAAABAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnA0UAAPy7/9n/5f/lAAAAAAAAABsAGwAnBF0AJgAcABsAAAAAAAD/5f/k/9oCLgAAABsAHAAmALoAJwAbABsAAAAAALsAAAAAABsAGwAnALoAJgAcABsAAAAAAAD/5f/k/9r9F//a/+T/5QAAAAAAAgAAAAAIAAgAABMAOQAAAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAugAJwAbABsAAAAAAAD/5f/l/9n9GP/Z/+X/5QAAAAAAAAAbABsAJwNFAAD/RgAAAAD/5f/l/9n90v/Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/ZAAAAAAAbABsAJwC6ACYAGwAcAAAAAAAA/+X/5P/a/0b/2f/l/+UAAAIuAAAAGwAcACYBdAAnABsAHAAAAAABdAAA/6P/2f/l/+UAAAAAAAAAGwAbACcCLgAnABsAHAAAAAAAAP/k/+X/2frp/9r/5P/lAAAAAAABAAAAAAgACAAAMQAAAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAQEBAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+6P/2v/k/+UAAAAAAAAAGwAcACYBdQAmABwAGwAAAAAAugAA/F0AAAV0ACcAGwAcAAAAAAAA/+T/5f/ZAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+6P/2v/k/+UAAAAAAAAAGwAcACYBdAAnABsAHAAAAAAAAP/l/+T/2v+jAAABdAAA/F0AAAAA/+X/5P/a/oz/2f/l/+UAAAACAAAAAAgACAAAAwAjAAABAQEBAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEEXQAA/0UAAPy7/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9GP/Z/+X/5QAAAAD/RQAAAAD/5f/l/9kEXQF0AAD+jPujAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAAAABsAGwAnAdEAAP4v/9n/5f/lAAAAAwAAAAAIAAgAAAMABwAnAAABAQEBAQEBAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABBRcAAP6LAAABdQAA/osAAPy7/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n+6QAAARcAJwAbABwAAAAAAAD/5P/l/9kCLgC6AAD/RgLpALoAAP9G+ukAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/Rj/2f/l/+UAAAAA/0UAAAAA/+X/5f/Z/Rj/2f/l/+UAAAAAAAEAAAAACAAIAAAfAAABAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9dQAAAosAJwAbABwAAAAAAAD/5P/l/9kAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9GP/Z/+X/5QAAAAD/RQAAAAD/5f/l/9n9GP/Z/+X/5QAAAAAAAgAAAAAIAAgAAAMAFwAAAQEBAQEAAQABAQABAAEBAAEAAQEAAQABAugAAP9GAAD+L//Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/ZAi4DowAA/F390gAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n4u//Z/+X/5QAAAAEAAAAACAAIAAArAAABAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEBAQABAAEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9dQAAAosAJwAbABwAAAAAAAD/5P/l/9n9dQAAAosAJwAbABwAAAAAAAD/5P/l/9kAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n+jP/a/+T/5QAAAAD/RgAAAAD/5f/k/9r+i//a/+T/5QAAAAD/RgAAAAD/5f/k/9r+jP/Z/+X/5QAAAAAAAQAAAAAIAAgAACUAAAEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f11AAACiwAnABsAHAAAAAAAAP/k/+X/2f11AAAAAP/l/+T/2gAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f3S/9n/5f/lAAAAAP9GAAAAAP/k/+X/2v3R/9n/5f/lAAAAAP7p/9n/5f/lAAAAAQAAAAAIAAgAACUAAAEAAQABAQABAAEBAAEAAQEAAQABAQEBAQABAAEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2fy7AAAAugAAAAAAGwAbACcCLgAnABsAHAAAAAAAAP/k/+X/2QAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f3S/9n/5f/lAAAAAP0XAAAB0QAnABsAHAAAAAAAAP/k/+X/2vxd/9n/5f/lAAAAAQAAAAAIAAgAACsAAAEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcC6AAnABsAGwAAAAAAuwAAAAAAGwAbACcC6AAnABsAHAAAAAAAAP/k/+X/2f0Y/9n/5f/lAAAAAP9FAAAAAP/l/+X/2QAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f4vAAAB0QAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAAAABsAGwAnAdEAAP4v/9n/5f/lAAAAAAACAAAAAARdCAAAEwAnAAABAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcDowAmABsAHAAAAAAAAP/k/+X/2vxd/9n/5f/lAAAAAAAAABsAGwAnA6MAJgAbABwAAAAAAAD/5P/l/9oAAAAAABsAGwAnBRcAJgAcABsAAAAAAAD/5f/k/9r66f/Z/+X/5QAABosAAAAbABwAJgC6ACcAGwAcAAAAAAAA/+T/5f/Z/0b/2v/k/+UAAAABAAAAAAgACAAAJQAAAQABAAEBAAEAAQEAAQABAQEBAQABAAEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwLoACcAGwAbAAAAAAC7AAD8AP/Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/ZAAAAAAAbABsAJwOiACcAGwAcAAAAAAAA/+T/5f/a/i4AAALpAAAAAAAbABsAJwIuACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAABAAAAAAgACAAANwAAAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEBAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwIuACcAGwAbAAAAAAC6AAAAAAAcABsAJwOiACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAKLACcAGwAcAAAAAAAA/+T/5f/Z/F7/2f/l/+QAAAAA/0YAAAAA/+X/5f/ZAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/i8AAAHRACcAGwAcAAAAAAAA/+T/5f/Z/Rj/2f/l/+UAAAAA/0UAAAAA/+X/5f/Z/Rj/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAAAAAEAAAAACAAIAAAZAAABAAEAAQEAAQABAQABAAEBAQABAAEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnA6MAJgAbABwAAAAAA0UAJwAbABwAAAAAAAD/5P/l/9kAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n8uwAAAAD/5P/l/9r8Xf/Z/+X/5QAAAAEAAAAACAAIAAA3AAABAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAugAJwAbABsAAAAAALsAAAAAABsAGwAnAugAJwAbABwAAAAAAAD/5P/l/9n+jP/a/+T/5QAAAAD/RgAAAAD/5f/k/9r+i//a/+T/5QAAAAD/RgAAAAD/5f/k/9oAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n+LwAAAdEAJwAbABwAAAAAAAD/5P/l/9n4u//Z/+X/5QAAAAAAAAAbABsAJwEXAAD+6f/Z/+X/5QAAAAAAAAAbABsAJwEXAAD+6f/Z/+X/5QAAAAAAAQAAAAAIAAgAACsAAAEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcDowAmABsAHAAAAAAAugAAAAAAGwAbACcCLgAnABsAHAAAAAAAAP/k/+X/2fxe/9n/5f/kAAAAAP9GAAAAAP/l/+X/2QAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f4vAAAB0QAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAAAABsAGwAnAdEAAP4v/9n/5f/lAAAAAAACAAAAAAgACAAAAwAXAAABAQEBAQABAAEBAAEAAQEAAQABAQABAAEEXQAA/0UAAPy7/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9kC6AIvAAD90f0YAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAgAAAAAIAAgAAAMAHQAAAQEBAQEAAQABAQABAAEBAAEAAQEAAQABAQEAAQABBRcAAP6LAAD8u//Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAAA/+X/5P/aBRcAugAA/0b66QAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n7o//a/+T/5QAAAAD9df/Z/+X/5QAAAAAAAgAAAAAIAAgAAAMALwAAAQEBAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAQEAAQABBF0AAP9FAAD8u//Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/6MAAABdACcAGwAcAAAAAAAA/+T/5f/Z/0b/2v/k/+UAAAAA/0YAAAAA/+X/5P/aAi4DowAA/F390gAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n66f/a/+T/5QAAAAD/RgAAAAD/5f/k/9r/Rv/Z/+X/5QAAAAAAAAAbABsAJwBdAAD/o//Z/+X/5QAAAAIAAAAACAAIAAADAC8AAAEBAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQUXAAD+iwAA/Lv/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f7pAAABFwAnABsAHAAAAAAAAP/k/+X/2fxe/9n/5f/kAAAAAP9GAAAAAP/l/+X/2QUXALoAAP9G+ukAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/F7/2f/l/+QAAAAA/0YAAAAA/+X/5f/Z/dL/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAABAAAAAAgACAAAKwAAAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwKLAAD9df/Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAKLACcAGwAcAAAAAAAA/+T/5f/ZAAAAAAAbABsAJwIuACYAHAAbAAAAAAC6AAAAAAAcABsAJwOiACcAGwAcAAAAAAAA/+T/5f/Z/dL/2f/l/+UAAAAA/0YAAAAA/+T/5f/a/F3/2f/l/+UAAAAAAAEAAAAACAAIAAAfAAABAAEAAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAAEAAQKL/9r/5P/lAAAAAP4v/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n+LwAAAAD/5f/k/9oAAAAAABsAGwAnA0UAAAAAABwAGwAnA6IAJwAbABwAAAAAAAD/5P/l/9n8Xv/Z/+X/5AAAAAD8u//Z/+X/5QAAAAAAAQAAAAAIAAgAAB8AAAEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcC6AAnABsAGwAAAAAAuwAAAAAAGwAbACcC6AAnABsAHAAAAAAAAP/k/+X/2QAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2fy7AAADRQAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAABAAAAAAgACAAAHwAAAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwLoACcAGwAbAAAAAAC7AAAAAAAbABsAJwLoACcAGwAcAAAAAAAA/+T/5f/ZAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+owAAAV0ACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAEAAAAACAAIAAA3AAABAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAXQAJgAcABsAAAAAALoAAAAAABsAHAAmAXUAJgAcABsAAAAAALoAAAAAABsAHAAmAXQAJwAbABwAAAAAAAD/5P/l/9n9GP/Z/+X/5QAAAAD/RQAAAAD/5f/l/9kAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n+LwAAAdEAJwAbABwAAAAAAAD/5P/l/9n+LwAAAdEAJwAbABwAAAAAAAD/5P/l/9n4u//Z/+X/5QAAAAAAAAAbABsAJwHRAAD+L//Z/+X/5QAAAAAAAQAAAAAIAAgAAEMAAAEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAAAAAAAGwAbACcC6AAnABsAGwAAAAAAuwAAAAAAGwAbACcC6AAnABsAHAAAAAAAAP/k/+X/2f4vAAAB0QAnABsAHAAAAAAAAP/k/+X/2f0Y/9n/5f/lAAAAAP9FAAAAAP/l/+X/2QAAAAAAGwAbACcC6AAnABsAGwAAAAAAuwAAAAAAGwAbACcC6AAnABsAHAAAAAAAAP/k/+X/2f4vAAAB0QAnABsAHAAAAAAAAP/k/+X/2f0Y/9n/5f/lAAAAAP9FAAAAAP/l/+X/2f0Y/9n/5f/lAAAAAAAAABsAGwAnAdEAAP4v/9n/5f/lAAAAAAABAAAAAAgACAAAKwAAAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwKLAAD9df/Z/+X/5QAAAAAAAAAbABsAJwOjACYAGwAcAAAAAAC6AAAAAAAbABsAJwIuACcAGwAcAAAAAAAA/+T/5f/ZAAAAAAAbABsAJwIuACYAHAAbAAAAAAC6AAAAAAAcABsAJwOiACcAGwAcAAAAAAAA/+T/5f/Z/i8AAAHRACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAEAAAAACAAIAAArAAABAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAosAAP11/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9dQAAAosAJwAbABwAAAAAAAD/5P/l/9kAAAAAABsAGwAnA6IAJwAbABwAAAAAALoAAAAAABsAGwAnAi4AJwAbABwAAAAAAAD/5P/l/9n8Xv/Z/+X/5AAAAAD/RgAAAAD/5f/l/9n90v/Z/+X/5QAAAAAAAQAAAAAC6AgAAB8AAAEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcCLgAnABsAGwAAAAAAAP/l/+X/2f7pAAABFwAnABsAGwAAAAAAAP/l/+X/2QAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f9G/9r/5P/lAAAAAPrpAAAAAP/l/+T/2v9G/9n/5f/lAAAAAAABAAAAAALoCAAAHwAAAQABAAEBAQABAAEBAAEAAQEAAQABAQEAAQABAQABAAEB0f/Z/+X/5QAAAAD+6f/Z/+X/5QAAAAAAAAAbABsAJwC6ACYAHAAbAAAAAAEXACcAGwAbAAAAAAAA/+X/5f/ZAAAAAAAbABsAJwNFAAAAAAAcABsAJwOiACcAGwAcAAAAAAAA/+T/5f/Z/LsAAAAA/+T/5f/a/F3/2f/l/+UAAAAAAAEAAAAAAugIAAAfAAABAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnARcAAP7p/9n/5f/lAAAAAAAAABsAGwAnAi4AJwAbABsAAAAAAAD/5f/l/9kAAAAAABsAGwAnALoAJgAbABwAAAAABRcAAAAAABsAHAAmALoAJwAbABwAAAAAAAD/5P/l/9n4u//Z/+X/5QAAAAAAAQAAAugDoggAAB8AAAEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcC6AAnABsAGwAAAAAAAP/l/+X/2f9G/9r/5P/lAAAAAP9GAAAAAP/l/+T/2gLoAAAAGwAcACYEXQAnABsAHAAAAAAAAP/k/+X/2fuj/9r/5P/lAAAAAAAAABsAHAAmA0YAAPy6/9r/5P/lAAAAAAABAAAAAAgAAi4AEwAAAQABAAEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/ZAAAAAAAbABsAJwF0ACYAHAAbAAAAAAAA/+X/5P/a/oz/2f/l/+UAAAAAAAEAAAUXAi4IAAAZAAABAAEAAQEAAQABAQABAAEBAAEAAQEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAXQAJgAcABsAAAAAAAD/5f/k/9r/owAAAAD/5f/k/9oFFwAAABsAGwAnAi4AJwAbABwAAAAAAAD/5P/l/9n+jP/a/+T/5QAAAAD/o//Z/+X/5QAAAAIAAAAACAAIAAADACMAAAEBAQEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQRdAAD/RQAA/Lv/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f0Y/9n/5f/lAAAAAP9FAAAAAP/l/+X/2QRdAXQAAP6M+6MAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAADAAAAAAgACAAAAwAHACcAAAEBAQEBAQEBAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEFFwAA/osAAAF1AAD+iwAA/Lv/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f7pAAABFwAnABsAHAAAAAAAAP/k/+X/2QIuALoAAP9GAukAugAA/0b66QAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9GP/Z/+X/5QAAAAD/RQAAAAD/5f/l/9n9GP/Z/+X/5QAAAAAAAQAAAAAIAAgAAB8AAAEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f11AAACiwAnABsAHAAAAAAAAP/k/+X/2QAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f0Y/9n/5f/lAAAAAP9FAAAAAP/l/+X/2f0Y/9n/5f/lAAAAAAACAAAAAAgACAAAAwAXAAABAQEBAQABAAEBAAEAAQEAAQABAQABAAEC6AAA/0YAAP4v/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9kCLgOjAAD8Xf3SAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAQAAAAAIAAgAACsAAAEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f11AAACiwAnABsAHAAAAAAAAP/k/+X/2f11AAACiwAnABsAHAAAAAAAAP/k/+X/2QAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f6M/9r/5P/lAAAAAP9GAAAAAP/l/+T/2v6L/9r/5P/lAAAAAP9GAAAAAP/l/+T/2v6M/9n/5f/lAAAAAAABAAAAAAgACAAAJQAAAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAKLACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAAA/+X/5P/aAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/dL/2f/l/+UAAAAA/0YAAAAA/+T/5f/a/dH/2f/l/+UAAAAA/un/2f/l/+UAAAABAAAAAAgACAAAJQAAAQABAAEBAAEAAQEAAQABAQABAAEBAQEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/LsAAAC6AAAAAAAbABsAJwIuACcAGwAcAAAAAAAA/+T/5f/ZAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/dL/2f/l/+UAAAAA/RcAAAHRACcAGwAcAAAAAAAA/+T/5f/a/F3/2f/l/+UAAAABAAAAAAgACAAAKwAAAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwLoACcAGwAbAAAAAAC7AAAAAAAbABsAJwLoACcAGwAcAAAAAAAA/+T/5f/Z/Rj/2f/l/+UAAAAA/0UAAAAA/+X/5f/ZAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/i8AAAHRACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAAAAAIAAAAABF0IAAATACcAAAEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwOjACYAGwAcAAAAAAAA/+T/5f/a/F3/2f/l/+UAAAAAAAAAGwAbACcDowAmABsAHAAAAAAAAP/k/+X/2gAAAAAAGwAbACcFFwAmABwAGwAAAAAAAP/l/+T/2vrp/9n/5f/lAAAGiwAAABsAHAAmALoAJwAbABwAAAAAAAD/5P/l/9n/Rv/a/+T/5QAAAAEAAAAACAAIAAAlAAABAAEAAQEAAQABAQABAAEBAQEBAAEAAQEAAQABAQABAAEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAugAJwAbABsAAAAAALsAAPwA/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9kAAAAAABsAGwAnA6IAJwAbABwAAAAAAAD/5P/l/9r+LgAAAukAAAAAABsAGwAnAi4AJwAbABwAAAAAAAD/5P/l/9n4u//Z/+X/5QAAAAEAAAAACAAIAAA3AAABAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAi4AJwAbABsAAAAAALoAAAAAABwAGwAnA6IAJwAbABwAAAAAAAD/5P/l/9n9dQAAAosAJwAbABwAAAAAAAD/5P/l/9n8Xv/Z/+X/5AAAAAD/RgAAAAD/5f/l/9kAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n+LwAAAdEAJwAbABwAAAAAAAD/5P/l/9n9GP/Z/+X/5QAAAAD/RQAAAAD/5f/l/9n9GP/Z/+X/5QAAAAAAAAAbABsAJwHRAAD+L//Z/+X/5QAAAAAAAQAAAAAIAAgAABUAAAEBAAEAAQEAAQABAQEAAQABAQABAAEAAAAAAAAAGwAbACcDowAmABsAHAAAAAADRQAnABsAHAAAAAAAAP/k/+X/2QAAB6IAJwAbABwAAAAAAAD/5P/l/9n8uwAAAAD/5P/l/9r8Xf/Z/+X/5QAAAAEAAAAACAAIAAA3AAABAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAugAJwAbABsAAAAAALsAAAAAABsAGwAnAugAJwAbABwAAAAAAAD/5P/l/9n+jP/a/+T/5QAAAAD/RgAAAAD/5f/k/9r+i//a/+T/5QAAAAD/RgAAAAD/5f/k/9oAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n+LwAAAdEAJwAbABwAAAAAAAD/5P/l/9n4u//Z/+X/5QAAAAAAAAAbABsAJwEXAAD+6f/Z/+X/5QAAAAAAAAAbABsAJwEXAAD+6f/Z/+X/5QAAAAAAAQAAAAAIAAgAACsAAAEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcDowAmABsAHAAAAAAAugAAAAAAGwAbACcCLgAnABsAHAAAAAAAAP/k/+X/2fxe/9n/5f/kAAAAAP9GAAAAAP/l/+X/2QAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f4vAAAB0QAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAAAABsAGwAnAdEAAP4v/9n/5f/lAAAAAAACAAAAAAgACAAAAwAXAAABAQEBAQABAAEBAAEAAQEAAQABAQABAAEEXQAA/0UAAPy7/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9kC6AIvAAD90f0YAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAgAAAAAIAAgAAAMAHQAAAQEBAQEAAQABAQABAAEBAAEAAQEAAQABAQEAAQABBRcAAP6LAAD8u//Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAAA/+X/5P/aBRcAugAA/0b66QAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n7o//a/+T/5QAAAAD9df/Z/+X/5QAAAAAAAgAAAAAIAAgAAAMALwAAAQEBAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAQEAAQABBF0AAP9FAAD8u//Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/6MAAABdACcAGwAcAAAAAAAA/+T/5f/Z/0b/2v/k/+UAAAAA/0YAAAAA/+X/5P/aAi4DowAA/F390gAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n66f/a/+T/5QAAAAD/RgAAAAD/5f/k/9r/Rv/Z/+X/5QAAAAAAAAAbABsAJwBdAAD/o//Z/+X/5QAAAAIAAAAACAAIAAADAC8AAAEBAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQUXAAD+iwAA/Lv/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f7pAAABFwAnABsAHAAAAAAAAP/k/+X/2fxe/9n/5f/kAAAAAP9GAAAAAP/l/+X/2QUXALoAAP9G+ukAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/F7/2f/l/+QAAAAA/0YAAAAA/+X/5f/Z/dL/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAABAAAAAAgACAAAKwAAAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwKLAAD9df/Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAKLACcAGwAcAAAAAAAA/+T/5f/ZAAAAAAAbABsAJwIuACYAHAAbAAAAAAC6AAAAAAAcABsAJwOiACcAGwAcAAAAAAAA/+T/5f/Z/dL/2f/l/+UAAAAA/0YAAAAA/+T/5f/a/F3/2f/l/+UAAAAAAAEAAAAACAAIAAAfAAABAAEAAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAAEAAQKL/9r/5P/lAAAAAP4v/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n+LwAAAAD/5f/k/9oAAAAAABsAGwAnA0UAAAAAABwAGwAnA6IAJwAbABwAAAAAAAD/5P/l/9n8Xv/Z/+X/5AAAAAD8u//Z/+X/5QAAAAAAAQAAAAAIAAgAAB8AAAEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcC6AAnABsAGwAAAAAAuwAAAAAAGwAbACcC6AAnABsAHAAAAAAAAP/k/+X/2QAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2fy7AAADRQAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAABAAAAAAgACAAAHwAAAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwLoACcAGwAbAAAAAAC7AAAAAAAbABsAJwLoACcAGwAcAAAAAAAA/+T/5f/ZAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+owAAAV0ACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAEAAAAACAAIAAA3AAABAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAXQAJgAcABsAAAAAALoAAAAAABsAHAAmAXUAJgAcABsAAAAAALoAAAAAABsAHAAmAXQAJwAbABwAAAAAAAD/5P/l/9n9GP/Z/+X/5QAAAAD/RQAAAAD/5f/l/9kAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n+LwAAAdEAJwAbABwAAAAAAAD/5P/l/9n+LwAAAdEAJwAbABwAAAAAAAD/5P/l/9n4u//Z/+X/5QAAAAAAAAAbABsAJwHRAAD+L//Z/+X/5QAAAAAAAQAAAAAIAAgAAEMAAAEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAAAAAAAGwAbACcC6AAnABsAGwAAAAAAuwAAAAAAGwAbACcC6AAnABsAHAAAAAAAAP/k/+X/2f4vAAAB0QAnABsAHAAAAAAAAP/k/+X/2f0Y/9n/5f/lAAAAAP9FAAAAAP/l/+X/2QAAAAAAGwAbACcC6AAnABsAGwAAAAAAuwAAAAAAGwAbACcC6AAnABsAHAAAAAAAAP/k/+X/2f4vAAAB0QAnABsAHAAAAAAAAP/k/+X/2f0Y/9n/5f/lAAAAAP9FAAAAAP/l/+X/2f0Y/9n/5f/lAAAAAAAAABsAGwAnAdEAAP4v/9n/5f/lAAAAAAABAAAAAAgACAAAKwAAAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwKLAAD9df/Z/+X/5QAAAAAAAAAbABsAJwOjACYAGwAcAAAAAAC6AAAAAAAbABsAJwIuACcAGwAcAAAAAAAA/+T/5f/ZAAAAAAAbABsAJwIuACYAHAAbAAAAAAC6AAAAAAAcABsAJwOiACcAGwAcAAAAAAAA/+T/5f/Z/i8AAAHRACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAEAAAAACAAIAAArAAABAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAosAAP11/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9dQAAAosAJwAbABwAAAAAAAD/5P/l/9kAAAAAABsAGwAnA6IAJwAbABwAAAAAALoAAAAAABsAGwAnAi4AJwAbABwAAAAAAAD/5P/l/9n8Xv/Z/+X/5AAAAAD/RgAAAAD/5f/l/9n90v/Z/+X/5QAAAAAAAQAAAAAC6AgAAB8AAAEAAQABAQEAAQABAQABAAEBAQABAAEBAAEAAQEAAQABAdH/2f/l/+UAAAAA/un/2f/l/+UAAAAAAAAAGwAbACcBFwAAAAAAGwAbACcAugAnABsAGwAAAAAAAP/l/+X/2QAAAAAAGwAbACcCiwAAAAAAGwAcACYBdAAnABsAHAAAAAACiwAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAABAAAAAAF0CAAAEwAAAQABAAEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwC6ACYAHAAbAAAAAAAA/+X/5P/aAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAEAAAAAAugIAAAfAAABAAEAAQEAAQABAQABAAEBAQABAAEBAAEAAQEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnALoAJgAcABsAAAAAARcAJwAbABsAAAAAAAD/5f/l/9n+6QAAAAD/5f/k/9oAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9dQAAAAD/5f/k/9r+i//a/+T/5QAAAAD9df/Z/+X/5QAAAAAAAQAAAugGiwXRAB8AAAEAAQABAQEAAQABAQABAAEBAAEAAQEBAAEAAQEAAQABA0X/2v/k/+UAAAAA/XX/2f/l/+UAAAAAAAAAGwAbACcC6AAnABsAGwAAAAACjAAnABsAGwAAAAAAAP/l/+X/2QLoAAAAGwAcACYBGAAAAAAAGwAbACcAugAmABwAGwAAAAAAAP/l/+T/2v7pAAAAAP/k/+X/2v9F/9r/5P/lAAAAAAADAAAAAAgACi4AKwA/AFMAAAEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9dQAAAosAJwAbABwAAAAAAAD/5P/l/9n9dQAAAosAJwAbABwAAAAAAAD/5P/l/9n66f/a/+T/5QAAAAAAAAAbABwAJgC6ACcAGwAbAAAAAAAA/+X/5f/ZAXX/2f/l/+UAAAAAAAAAGwAbACcAugAmABwAGwAAAAAAAP/l/+T/2gAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f6M/9r/5P/lAAAAAP9GAAAAAP/l/+T/2v6L/9r/5P/lAAAAAP9GAAAAAP/l/+T/2v6M/9n/5f/lAAAIugAAABsAGwAnALoAJgAcABsAAAAAAAD/5f/k/9r/Rv/Z/+X/5QAAAAAAAAAbABsAJwC6ACYAHAAbAAAAAAAA/+X/5P/a/0b/2f/l/+UAAAAAAAIAAAAACAAIAAADACMAAAEBAQEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQRdAAD/RQAA/Lv/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f0Y/9n/5f/lAAAAAP9FAAAAAP/l/+X/2QOiAXUAAP6L/F4AAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAACAAAAAAgACAAAAwAjAAABAQEBAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEEXQAA/0UAAPy7/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9dQAAAosAJwAbABwAAAAAAAD/5P/l/9kCLgF0AAD+jP3SAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f6M/9r/5P/lAAAAAP9GAAAAAP/l/+T/2vuj/9n/5f/lAAAAAwAAAAAIAAgAAAMABwAnAAABAQEBAQEBAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABBRcAAP6LAAABdQAA/osAAPy7/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n+6QAAARcAJwAbABwAAAAAAAD/5P/l/9kCLgC6AAD/RgLpALoAAP9G+ukAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/Rj/2f/l/+UAAAAA/0UAAAAA/+X/5f/Z/Rj/2f/l/+UAAAAAAAEAAAAACAAIAAAZAAABAAEAAQEAAQABAQABAAEBAAEAAQEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n8AAAAAAD/5f/l/9kAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9GP/Z/+X/5QAAAAD8AP/Z/+X/5QAAAAIAAAAACAAIAAADAC8AAAEBAQEBAAEAAQEAAQABAQEAAQABAQABAAEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQRdAAD/RQAA/Lv/2f/l/+UAAAAAAAAAGwAbACcAXQAAAAAAGwAbACcF0QAnABsAGwAAAAAAXQAnABsAHAAAAAAAAP/k/+X/2f0Y/9n/5f/lAAAAAP9FAAAAAP/l/+X/2QOiAi8AAP3R/F4AAAAbABsAJwLoACcAGwAbAAAAAAQAACcAGwAcAAAAAAAA/+T/5f/Z/AAAAAAA/+X/5f/Z/Rj/2f/l/+UAAAAAAAAAGwAbACcAXQAA/6P/2f/l/+UAAAABAAAAAAgACAAAKwAAAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAKLACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAKLACcAGwAcAAAAAAAA/+T/5f/ZAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/oz/2v/k/+UAAAAA/0YAAAAA/+X/5P/a/ov/2v/k/+UAAAAA/0YAAAAA/+X/5P/a/oz/2f/l/+UAAAAAAAEAAAAACAAIAABDAAABAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAXQAJgAcABsAAAAAALoAAAAAABsAHAAmAXUAJgAcABsAAAAAALoAAAAAABsAHAAmAXQAJwAbABwAAAAAAAD/5P/l/9n+jP/a/+T/5QAAAAD/RgAAAAD/5f/k/9r+i//a/+T/5QAAAAD/RgAAAAD/5f/k/9oAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n+6QAAARcAJwAbABwAAAAAAAD/5P/l/9n+6QAAARcAJwAbABwAAAAAAAD/5P/l/9n4u//Z/+X/5QAAAAAAAAAbABsAJwEXAAD+6f/Z/+X/5QAAAAAAAAAbABsAJwEXAAD+6f/Z/+X/5QAAAAAAAQAAAAAIAAgAADcAAAEAAQABAQABAAEBAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcCiwAA/XX/2f/l/+UAAAAAAAAAGwAbACcCiwAA/XX/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f7pAAABFwAnABsAHAAAAAAAAP/k/+X/2QAAAAAAGwAbACcBdAAmABwAGwAAAAAAugAAAAAAGwAcACYBdAAnABsAHAAAAAAAugAAAAAAGwAcACYBdAAnABsAHAAAAAAAAP/k/+X/2f0Y/9n/5f/lAAAAAP9FAAAAAP/l/+X/2f0Y/9n/5f/lAAAAAAABAAAAAAgACAAAKwAAAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwIuACcAGwAbAAAAAAC6AAAAAAAcABsAJwOiACcAGwAcAAAAAAAA/+T/5f/Z/dL/2f/l/+UAAAAA/0YAAAAA/+T/5f/aAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/i8AAAHRACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAAAAAIAAAAACAAKLgArAD8AAAEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwIuACcAGwAbAAAAAAC6AAAAAAAcABsAJwOiACcAGwAcAAAAAAAA/+T/5f/Z/dL/2f/l/+UAAAAA/0YAAAAA/+T/5f/aAAD/2f/l/+QAAAAAAAAAHAAbACcAugAmABwAGwAAAAAAAP/l/+T/2gAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f4vAAAB0QAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAAAABsAGwAnAdEAAP4v/9n/5f/lAAAIugAAABsAGwAnALoAJgAcABsAAAAAAAD/5f/k/9r/Rv/Z/+X/5QAAAAEAAAAACAAIAAA3AAABAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAi4AJwAbABsAAAAAALoAAAAAABwAGwAnA6IAJwAbABwAAAAAAAD/5P/l/9n9dQAAAosAJwAbABwAAAAAAAD/5P/l/9n8Xv/Z/+X/5AAAAAD/RgAAAAD/5f/l/9kAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n+LwAAAdEAJwAbABwAAAAAAAD/5P/l/9n9GP/Z/+X/5QAAAAD/RQAAAAD/5f/l/9n9GP/Z/+X/5QAAAAAAAAAbABsAJwHRAAD+L//Z/+X/5QAAAAAAAQAAAAAIAAgAACUAAAEAAQABAQABAAEBAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcBFwAAAAAAGwAbACcF0QAnABsAHAAAAAAAAP/k/+X/2f3S/9n/5f/lAAAAAP9GAAAAAP/k/+X/2gAAAAAAGwAbACcC6AAnABsAGwAAAAAEAAAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAAAABsAGwAnBAAAAPwA/9n/5f/lAAAAAQAAAAAIAAgAADcAAAEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcC6AAnABsAGwAAAAAAuwAAAAAAGwAbACcC6AAnABsAHAAAAAAAAP/k/+X/2f6M/9r/5P/lAAAAAP9GAAAAAP/l/+T/2v6L/9r/5P/lAAAAAP9GAAAAAP/l/+T/2gAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f4vAAAB0QAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAAAABsAGwAnARcAAP7p/9n/5f/lAAAAAAAAABsAGwAnARcAAP7p/9n/5f/lAAAAAAABAAAAAAgACAAAKwAAAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwLoACcAGwAbAAAAAAC7AAAAAAAbABsAJwLoACcAGwAcAAAAAAAA/+T/5f/Z/Rj/2f/l/+UAAAAA/0UAAAAA/+X/5f/ZAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/i8AAAHRACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAAAAAIAAAAACAAIAAADABcAAAEBAQEBAAEAAQEAAQABAQABAAEBAAEAAQRdAAD/RQAA/Lv/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2QLoAi8AAP3R/RgAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAABAAAAAAgACAAAHwAAAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/Rj/2f/l/+UAAAAA/0UAAAAA/+X/5f/ZAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAAAGwAbACcDRQAA/Lv/2f/l/+UAAAAAAAIAAAAACAAIAAADAB0AAAEBAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAAEAAQUXAAD+iwAA/Lv/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f11AAAAAP/l/+T/2gUXALoAAP9G+ukAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+6P/2v/k/+UAAAAA/XX/2f/l/+UAAAAAAAEAAAAACAAIAAAfAAABAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9dQAAAosAJwAbABwAAAAAAAD/5P/l/9kAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9GP/Z/+X/5QAAAAD/RQAAAAD/5f/l/9n9GP/Z/+X/5QAAAAAAAQAAAAAIAAgAAB8AAAEAAQABAQEAAQABAQABAAEBAAEAAQEAAQABAQEAAQABAov/2v/k/+UAAAAA/i//2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f4vAAAAAP/l/+T/2gAAAAAAGwAbACcEAAAAAAAAGwAbACcC6AAnABsAHAAAAAAAAP/k/+X/2f0Y/9n/5f/lAAAAAPwA/9n/5f/lAAAAAAABAAAAAAgACAAAKwAAAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwKLAAD9df/Z/+X/5QAAAAAAAAAbABsAJwOjACYAGwAcAAAAAAC6AAAAAAAbABsAJwIuACcAGwAcAAAAAAAA/+T/5f/ZAAAAAAAbABsAJwIuACYAHAAbAAAAAAC6AAAAAAAcABsAJwOiACcAGwAcAAAAAAAA/+T/5f/Z/i8AAAHRACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAMAAAAACAAIAAADAAcAJwAAAQEBAQEBAQEBAAEAAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAAEAAQLoAAD/RgAAA6MAAP9GAAD+Lv/a/+T/5QAAAAD9df/Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAAA/+X/5P/aAugC6QAA/RcAAALpAAD9F/0YAAAAGwAbACcAXQAAAAAAGwAbACcGiwAnABsAHAAAAAAAAP/k/+X/2fl1/9n/5f/lAAAAAP+j/9n/5f/lAAAAAAABAAAAAAgACAAAQwAAAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEBAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwHRAAD+L//Z/+X/5QAAAAAAAAAbABsAJwLoACcAGwAbAAAAAAC7AAAAAAAbABsAJwLoACcAGwAcAAAAAAAA/+T/5f/Z/i8AAAHRACcAGwAcAAAAAAAA/+T/5f/Z/Rj/2f/l/+UAAAAA/0UAAAAA/+X/5f/ZAAAAAAAbABsAJwLoACcAGwAbAAAAAAC7AAAAAAAbABsAJwLoACcAGwAcAAAAAAAA/+T/5f/Z/i8AAAHRACcAGwAcAAAAAAAA/+T/5f/Z/Rj/2f/l/+UAAAAA/0UAAAAA/+X/5f/Z/Rj/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAAAAAEAAAAACAAIAAA3AAABAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAugAJwAbABsAAAAAALsAAAAAABsAGwAnAugAJwAbABwAAAAAAAD/5P/l/9n/owAAAF0AJwAbABwAAAAAAAD/5P/l/9n/Rv/a/+T/5QAAAAD/RgAAAAD/5f/k/9oAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n8AAAABAAAJwAbABwAAAAAAAD/5P/l/9n66f/a/+T/5QAAAAD/RgAAAAD/5f/k/9r/Rv/Z/+X/5QAAAAAAAAAbABsAJwBdAAD/o//Z/+X/5QAAAAAAAQAAAAAIAAgAACUAAAEAAQABAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABA0X/2v/k/+UAAAAA/XX/2f/l/+UAAAAAAAAAGwAbACcC6AAnABsAGwAAAAAAuwAAAAAAGwAbACcC6AAnABsAHAAAAAAAAP/k/+X/2QAAAAAAGwAbACcCiwAAAAAAGwAcACYEXQAnABsAHAAAAAAAAP/k/+X/2f11AAACiwAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAQAAAAAJdAgAACsAAAEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcCLgAnABsAGwAAAAAAugAAAAAAHAAbACcBdAAmABwAGwAAAAAAugAAAAAAGwAcACYCLwAmABwAGwAAAAAAAP/l/+T/2gAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2fwAAAAEAAAnABsAHAAAAAAAAP/k/+X/2fwAAAAEAAAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAABAAAAAAl0CAAAQwAAAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEBAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwIuACcAGwAbAAAAAAC6AAAAAAAcABsAJwF0ACYAHAAbAAAAAAC6AAAAAAAbABwAJgIvACYAHAAbAAAAAAAA/+X/5P/a/6MAAABdACYAHAAbAAAAAAAA/+X/5P/a/0b/2f/l/+UAAAAA/0UAAAAA/+X/5f/ZAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/AAAAAQAACcAGwAcAAAAAAAA/+T/5f/Z/AAAAAQAACcAGwAcAAAAAAAA/+T/5f/Z+un/2v/k/+UAAAAA/0YAAAAA/+X/5P/a/0b/2f/l/+UAAAAAAAAAGwAbACcAXQAA/6P/2f/l/+UAAAAAAAIAAAAACAAIAAADACMAAAEBAQEBAAEAAQEBAAEAAQEAAQABAQABAAEBAQABAAEBAAEAAQXRAAD+jAAA/XT/2f/l/+UAAAAA/un/2f/l/+UAAAAAAAAAGwAbACcEXQAmABwAGwAAAAACiwAnABsAHAAAAAAAAP/k/+X/2QIuALoAAP9G/dIAAAAbABsAJwS6AAAAAAAbABsAJwIuACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAAA/+X/5P/a+6P/2f/l/+UAAAADAAAAAAl0CAAAAwAdADEAAAEBAQEBAAEAAQEAAQABAQABAAEBAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABA6IAAP6MAAD+L//Z/+X/5QAAAAAAAAAbABsAJwIuACcAGwAbAAAAAAKMACYAHAAbAAAAAAAA/+X/5P/aAXT/2v/k/+UAAAAAAAAAGwAcACYCLwAmABwAGwAAAAAAAP/l/+T/2gIuALoAAP9G/dIAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAAA/+X/5P/a+6P/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAgAAAAAGiwgAAAMAHQAAAQEBAQEAAQABAQABAAEBAAEAAQEBAAEAAQEAAQABBF0AAP6LAAD9df/Z/+X/5QAAAAAAAAAbABsAJwIuACcAGwAbAAAAAANGACcAGwAbAAAAAAAA/+X/5f/ZAi4AugAA/0b90gAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9dQAAAAD/5f/k/9r7o//Z/+X/5QAAAAAAAQAAAAAIAAgAACsAAAEAAQABAQABAAEBAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2QAAAAAAGwAbACcBdAAmABwAGwAAAAAAugAAAAAAGwAcACYBdAAnABsAHAAAAAAAugAAAAAAGwAcACYBdAAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAACAAAAAAl0CAAAAwAvAAABAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEGiwAA/0YAAPqM/9n/5f/lAAAAAAAAABsAGwAnAi4AJwAbABsAAAAAALoAAAAAABwAGwAnBRcAJgAcABsAAAAAAAD/5f/k/9r66f/Z/+X/5AAAAAD/RgAAAAD/5f/l/9kC6AIvAAD90f0YAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f4vAAAB0QAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAAAABsAGwAnAdEAAP4v/9n/5f/lAAAAAgAAAAAIAAgAAAMALwAAAQEBAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABBF0AAP6LAAD9df/Z/+X/5QAAAAAAAAAbABsAJwEXAAD+6f/Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/dL/2f/l/+UAAAAA/0YAAAAA/+T/5f/aBRcAugAA/0b66QAAABsAGwAnAi4AJgAcABsAAAAAALoAAAAAABwAGwAnA6IAJwAbABwAAAAAAAD/5P/l/9n4u//Z/+X/5QAAAAAAAAAbABsAJwHRAAD+L//Z/+X/5QAAAAIAAAAACAAIAAADACMAAAEBAQEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQRdAAD/RQAA/Lv/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f0Y/9n/5f/lAAAAAP9FAAAAAP/l/+X/2QRdAXQAAP6M+6MAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAACAAAAAAgACAAAAwAjAAABAQEBAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEEXQAA/0UAAPy7/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9dQAAAosAJwAbABwAAAAAAAD/5P/l/9kCLgF0AAD+jP3SAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f6M/9r/5P/lAAAAAP9GAAAAAP/l/+T/2vuj/9n/5f/lAAAAAwAAAAAIAAgAAAMABwAnAAABAQEBAQEBAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABBRcAAP6LAAABdQAA/osAAPy7/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n+6QAAARcAJwAbABwAAAAAAAD/5P/l/9kCLgC6AAD/RgLpALoAAP9G+ukAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/Rj/2f/l/+UAAAAA/0UAAAAA/+X/5f/Z/Rj/2f/l/+UAAAAAAAEAAAAACAAIAAAZAAABAAEAAQEAAQABAQABAAEBAAEAAQEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n8AAAAAAD/5f/l/9kAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9GP/Z/+X/5QAAAAD8AP/Z/+X/5QAAAAIAAAAACAAIAAADAC8AAAEBAQEBAAEAAQEAAQABAQEAAQABAQABAAEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQRdAAD/RQAA/Lv/2f/l/+UAAAAAAAAAGwAbACcAXQAAAAAAGwAbACcF0QAnABsAGwAAAAAAXQAnABsAHAAAAAAAAP/k/+X/2f0Y/9n/5f/lAAAAAP9FAAAAAP/l/+X/2QOiAi8AAP3R/F4AAAAbABsAJwLoACcAGwAbAAAAAAQAACcAGwAcAAAAAAAA/+T/5f/Z/AAAAAAA/+X/5f/Z/Rj/2f/l/+UAAAAAAAAAGwAbACcAXQAA/6P/2f/l/+UAAAABAAAAAAgACAAAKwAAAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAKLACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAKLACcAGwAcAAAAAAAA/+T/5f/ZAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/oz/2v/k/+UAAAAA/0YAAAAA/+X/5P/a/ov/2v/k/+UAAAAA/0YAAAAA/+X/5P/a/oz/2f/l/+UAAAAAAAEAAAAACAAIAABDAAABAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAXQAJgAcABsAAAAAALoAAAAAABsAHAAmAXUAJgAcABsAAAAAALoAAAAAABsAHAAmAXQAJwAbABwAAAAAAAD/5P/l/9n+jP/a/+T/5QAAAAD/RgAAAAD/5f/k/9r+i//a/+T/5QAAAAD/RgAAAAD/5f/k/9oAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n+6QAAARcAJwAbABwAAAAAAAD/5P/l/9n+6QAAARcAJwAbABwAAAAAAAD/5P/l/9n4u//Z/+X/5QAAAAAAAAAbABsAJwEXAAD+6f/Z/+X/5QAAAAAAAAAbABsAJwEXAAD+6f/Z/+X/5QAAAAAAAQAAAAAIAAgAADcAAAEAAQABAQABAAEBAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcCiwAA/XX/2f/l/+UAAAAAAAAAGwAbACcCiwAA/XX/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f7pAAABFwAnABsAHAAAAAAAAP/k/+X/2QAAAAAAGwAbACcBdAAmABwAGwAAAAAAugAAAAAAGwAcACYBdAAnABsAHAAAAAAAugAAAAAAGwAcACYBdAAnABsAHAAAAAAAAP/k/+X/2f0Y/9n/5f/lAAAAAP9FAAAAAP/l/+X/2f0Y/9n/5f/lAAAAAAABAAAAAAgACAAAKwAAAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwIuACcAGwAbAAAAAAC6AAAAAAAcABsAJwOiACcAGwAcAAAAAAAA/+T/5f/Z/dL/2f/l/+UAAAAA/0YAAAAA/+T/5f/aAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/i8AAAHRACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAAAAAIAAAAACAAKLgArAD8AAAEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwIuACcAGwAbAAAAAAC6AAAAAAAcABsAJwOiACcAGwAcAAAAAAAA/+T/5f/Z/dL/2f/l/+UAAAAA/0YAAAAA/+T/5f/aAAD/2f/l/+QAAAAAAAAAHAAbACcAugAmABwAGwAAAAAAAP/l/+T/2gAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f4vAAAB0QAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAAAABsAGwAnAdEAAP4v/9n/5f/lAAAIugAAABsAGwAnALoAJgAcABsAAAAAAAD/5f/k/9r/Rv/Z/+X/5QAAAAEAAAAACAAIAAA3AAABAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAi4AJwAbABsAAAAAALoAAAAAABwAGwAnA6IAJwAbABwAAAAAAAD/5P/l/9n9dQAAAosAJwAbABwAAAAAAAD/5P/l/9n8Xv/Z/+X/5AAAAAD/RgAAAAD/5f/l/9kAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n+LwAAAdEAJwAbABwAAAAAAAD/5P/l/9n9GP/Z/+X/5QAAAAD/RQAAAAD/5f/l/9n9GP/Z/+X/5QAAAAAAAAAbABsAJwHRAAD+L//Z/+X/5QAAAAAAAQAAAAAIAAgAACUAAAEAAQABAQABAAEBAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcBFwAAAAAAGwAbACcF0QAnABsAHAAAAAAAAP/k/+X/2f3S/9n/5f/lAAAAAP9GAAAAAP/k/+X/2gAAAAAAGwAbACcC6AAnABsAGwAAAAAEAAAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAAAABsAGwAnBAAAAPwA/9n/5f/lAAAAAQAAAAAIAAgAADcAAAEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcC6AAnABsAGwAAAAAAuwAAAAAAGwAbACcC6AAnABsAHAAAAAAAAP/k/+X/2f6M/9r/5P/lAAAAAP9GAAAAAP/l/+T/2v6L/9r/5P/lAAAAAP9GAAAAAP/l/+T/2gAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f4vAAAB0QAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAAAABsAGwAnARcAAP7p/9n/5f/lAAAAAAAAABsAGwAnARcAAP7p/9n/5f/lAAAAAAABAAAAAAgACAAAKwAAAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwLoACcAGwAbAAAAAAC7AAAAAAAbABsAJwLoACcAGwAcAAAAAAAA/+T/5f/Z/Rj/2f/l/+UAAAAA/0UAAAAA/+X/5f/ZAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/i8AAAHRACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAAAAAIAAAAACAAIAAADABcAAAEBAQEBAAEAAQEAAQABAQABAAEBAAEAAQRdAAD/RQAA/Lv/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2QLoAi8AAP3R/RgAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAABAAAAAAgACAAAHwAAAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/Rj/2f/l/+UAAAAA/0UAAAAA/+X/5f/ZAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAAAGwAbACcDRQAA/Lv/2f/l/+UAAAAAAAIAAAAACAAIAAADAB0AAAEBAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAAEAAQUXAAD+iwAA/Lv/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f11AAAAAP/l/+T/2gUXALoAAP9G+ukAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z+6P/2v/k/+UAAAAA/XX/2f/l/+UAAAAAAAEAAAAACAAIAAAfAAABAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9dQAAAosAJwAbABwAAAAAAAD/5P/l/9kAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9GP/Z/+X/5QAAAAD/RQAAAAD/5f/l/9n9GP/Z/+X/5QAAAAAAAQAAAAAIAAgAAB8AAAEAAQABAQEAAQABAQABAAEBAAEAAQEAAQABAQEAAQABAov/2v/k/+UAAAAA/i//2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f4vAAAAAP/l/+T/2gAAAAAAGwAbACcEAAAAAAAAGwAbACcC6AAnABsAHAAAAAAAAP/k/+X/2f0Y/9n/5f/lAAAAAPwA/9n/5f/lAAAAAAABAAAAAAgACAAAKwAAAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwKLAAD9df/Z/+X/5QAAAAAAAAAbABsAJwOjACYAGwAcAAAAAAC6AAAAAAAbABsAJwIuACcAGwAcAAAAAAAA/+T/5f/ZAAAAAAAbABsAJwIuACYAHAAbAAAAAAC6AAAAAAAcABsAJwOiACcAGwAcAAAAAAAA/+T/5f/Z/i8AAAHRACcAGwAcAAAAAAAA/+T/5f/Z+Lv/2f/l/+UAAAAAAAMAAAAACAAIAAADAAcAJwAAAQEBAQEBAQEBAAEAAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAAEAAQLoAAD/RgAAA6MAAP9GAAD+Lv/a/+T/5QAAAAD9df/Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAAA/+X/5P/aAugC6QAA/RcAAALpAAD9F/0YAAAAGwAbACcAXQAAAAAAGwAbACcGiwAnABsAHAAAAAAAAP/k/+X/2fl1/9n/5f/lAAAAAP+j/9n/5f/lAAAAAAABAAAAAAgACAAAQwAAAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEBAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwHRAAD+L//Z/+X/5QAAAAAAAAAbABsAJwLoACcAGwAbAAAAAAC7AAAAAAAbABsAJwLoACcAGwAcAAAAAAAA/+T/5f/Z/i8AAAHRACcAGwAcAAAAAAAA/+T/5f/Z/Rj/2f/l/+UAAAAA/0UAAAAA/+X/5f/ZAAAAAAAbABsAJwLoACcAGwAbAAAAAAC7AAAAAAAbABsAJwLoACcAGwAcAAAAAAAA/+T/5f/Z/i8AAAHRACcAGwAcAAAAAAAA/+T/5f/Z/Rj/2f/l/+UAAAAA/0UAAAAA/+X/5f/Z/Rj/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAAAAAEAAAAACAAIAAA3AAABAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQBd/9n/5f/lAAAAAAAAABsAGwAnAugAJwAbABsAAAAAALsAAAAAABsAGwAnAugAJwAbABwAAAAAAAD/5P/l/9n/owAAAF0AJwAbABwAAAAAAAD/5P/l/9n/Rv/a/+T/5QAAAAD/RgAAAAD/5f/k/9oAAAAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n8AAAABAAAJwAbABwAAAAAAAD/5P/l/9n66f/a/+T/5QAAAAD/RgAAAAD/5f/k/9r/Rv/Z/+X/5QAAAAAAAAAbABsAJwBdAAD/o//Z/+X/5QAAAAAAAQAAAAAIAAgAACUAAAEAAQABAQEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABA0X/2v/k/+UAAAAA/XX/2f/l/+UAAAAAAAAAGwAbACcC6AAnABsAGwAAAAAAuwAAAAAAGwAbACcC6AAnABsAHAAAAAAAAP/k/+X/2QAAAAAAGwAbACcCiwAAAAAAGwAcACYEXQAnABsAHAAAAAAAAP/k/+X/2f11AAACiwAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAQAAAAAJdAgAACsAAAEAAQABAQABAAEBAAEAAQEBAQABAAEBAAEAAQEBAQABAAEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcCLgAnABsAGwAAAAAAugAAAAAAHAAbACcBdAAmABwAGwAAAAAAugAAAAAAGwAcACYCLwAmABwAGwAAAAAAAP/l/+T/2gAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2fwAAAAEAAAnABsAHAAAAAAAAP/k/+X/2fwAAAAEAAAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAABAAAAAAl0CAAAQwAAAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEBAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwIuACcAGwAbAAAAAAC6AAAAAAAcABsAJwF0ACYAHAAbAAAAAAC6AAAAAAAbABwAJgIvACYAHAAbAAAAAAAA/+X/5P/a/6MAAABdACYAHAAbAAAAAAAA/+X/5P/a/0b/2f/l/+UAAAAA/0UAAAAA/+X/5f/ZAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/AAAAAQAACcAGwAcAAAAAAAA/+T/5f/Z/AAAAAQAACcAGwAcAAAAAAAA/+T/5f/Z+un/2v/k/+UAAAAA/0YAAAAA/+X/5P/a/0b/2f/l/+UAAAAAAAAAGwAbACcAXQAA/6P/2f/l/+UAAAAAAAIAAAAACAAIAAADACMAAAEBAQEBAAEAAQEBAAEAAQEAAQABAQABAAEBAQABAAEBAAEAAQXRAAD+jAAA/XT/2f/l/+UAAAAA/un/2f/l/+UAAAAAAAAAGwAbACcEXQAmABwAGwAAAAACiwAnABsAHAAAAAAAAP/k/+X/2QIuALoAAP9G/dIAAAAbABsAJwS6AAAAAAAbABsAJwIuACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAAA/+X/5P/a+6P/2f/l/+UAAAADAAAAAAl0CAAAAwAdADEAAAEBAQEBAAEAAQEAAQABAQABAAEBAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABA6IAAP6MAAD+L//Z/+X/5QAAAAAAAAAbABsAJwIuACcAGwAbAAAAAAKMACYAHAAbAAAAAAAA/+X/5P/aAXT/2v/k/+UAAAAAAAAAGwAcACYCLwAmABwAGwAAAAAAAP/l/+T/2gIuALoAAP9G/dIAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/XUAAAAA/+X/5P/a+6P/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAgAAAAAGiwgAAAMAHQAAAQEBAQEAAQABAQABAAEBAAEAAQEBAAEAAQEAAQABBF0AAP6LAAD9df/Z/+X/5QAAAAAAAAAbABsAJwIuACcAGwAbAAAAAANGACcAGwAbAAAAAAAA/+X/5f/ZAi4AugAA/0b90gAAABsAGwAnB0UAJwAbABwAAAAAAAD/5P/l/9n9dQAAAAD/5f/k/9r7o//Z/+X/5QAAAAAAAQAAAAAIAAgAACsAAAEAAQABAQABAAEBAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAAAAAAAGwAbACcB0QAA/i//2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2QAAAAAAGwAbACcBdAAmABwAGwAAAAAAugAAAAAAGwAcACYBdAAnABsAHAAAAAAAugAAAAAAGwAcACYBdAAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAACAAAAAAl0CAAAAwAvAAABAQEBAQABAAEBAAEAAQEAAQABAQEBAAEAAQEAAQABAQABAAEBAAEAAQEBAQABAAEGiwAA/0YAAPqM/9n/5f/lAAAAAAAAABsAGwAnAi4AJwAbABsAAAAAALoAAAAAABwAGwAnBRcAJgAcABsAAAAAAAD/5f/k/9r66f/Z/+X/5AAAAAD/RgAAAAD/5f/l/9kC6AIvAAD90f0YAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f4vAAAB0QAnABsAHAAAAAAAAP/k/+X/2fi7/9n/5f/lAAAAAAAAABsAGwAnAdEAAP4v/9n/5f/lAAAAAgAAAAAIAAgAAAMALwAAAQEBAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABBF0AAP6LAAD9df/Z/+X/5QAAAAAAAAAbABsAJwEXAAD+6f/Z/+X/5QAAAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/dL/2f/l/+UAAAAA/0YAAAAA/+T/5f/aBRcAugAA/0b66QAAABsAGwAnAi4AJgAcABsAAAAAALoAAAAAABwAGwAnA6IAJwAbABwAAAAAAAD/5P/l/9n4u//Z/+X/5QAAAAAAAAAbABsAJwHRAAD+L//Z/+X/5QAAAAMAAAAACAAKLgArAD8AUwAAAQABAAEBAAEAAQEAAQABAQABAAEBAQEAAQABAQABAAEBAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcHRQAnABsAHAAAAAAAAP/k/+X/2f11AAACiwAnABsAHAAAAAAAAP/k/+X/2f11AAACiwAnABsAHAAAAAAAAP/k/+X/2frp/9r/5P/lAAAAAAAAABsAHAAmALoAJwAbABsAAAAAAAD/5f/l/9kBdf/Z/+X/5QAAAAAAAAAbABsAJwC6ACYAHAAbAAAAAAAA/+X/5P/aAAAAAAAbABsAJwdFACcAGwAcAAAAAAAA/+T/5f/Z/oz/2v/k/+UAAAAA/0YAAAAA/+X/5P/a/ov/2v/k/+UAAAAA/0YAAAAA/+X/5P/a/oz/2f/l/+UAAAi6AAAAGwAbACcAugAmABwAGwAAAAAAAP/l/+T/2v9G/9n/5f/lAAAAAAAAABsAGwAnALoAJgAcABsAAAAAAAD/5f/k/9r/Rv/Z/+X/5QAAAAAAAQAABdEBdAgAABMAAAEAAQABAQABAAEBAAEAAQEAAQABAF3/2f/l/+UAAAAAAAAAGwAbACcAugAmABwAGwAAAAAAAP/l/+T/2gXRAAAAGwAcACYBdAAnABsAHAAAAAAAAP/k/+X/2f6M/9r/5P/lAAAAAAABAAAF0QF0CAAAEwAAAQABAAEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwC6ACYAHAAbAAAAAAAA/+X/5P/aBdEAAAAbABwAJgF0ACcAGwAcAAAAAAAA/+T/5f/Z/oz/2v/k/+UAAAAAAAIAAAXRA6IIAAATACcAAAEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwC6ACYAHAAbAAAAAAAA/+X/5P/aAXT/2v/k/+UAAAAAAAAAGwAcACYAugAnABsAGwAAAAAAAP/l/+X/2QXRAAAAGwAcACYBdAAnABsAHAAAAAAAAP/k/+X/2f6M/9r/5P/lAAAAAAAAABsAHAAmAXQAJwAbABwAAAAAAAD/5P/l/9n+jP/a/+T/5QAAAAIAAAXRA6IIAAATACcAAAEAAQABAQABAAEBAAEAAQEAAQABAQABAAEBAAEAAQEAAQABAQABAAEAXf/Z/+X/5QAAAAAAAAAbABsAJwC6ACYAHAAbAAAAAAAA/+X/5P/aAXT/2v/k/+UAAAAAAAAAGwAcACYAugAnABsAGwAAAAAAAP/l/+X/2QXRAAAAGwAcACYBdAAnABsAHAAAAAAAAP/k/+X/2f6M/9r/5P/lAAAAAAAAABsAHAAmAXQAJwAbABwAAAAAAAD/5P/l/9n+jP/a/+T/5QAAAAAAMAJGAAAAAAAAAAAALAAAAAAAAAAAAAEADAAsAAAAAAAAAAIADgA4AAAAAAAAAAMADABGAAAAAAAAAAQAHABSAAAAAAAAAAUAFgBuAAAAAAAAAAYADACEAAAAAAAAAAcAVgCQAAAAAAAAAAgALADmAAAAAAAAAAkADgESAAAAAAAAAAoA8gEgAAAAAAAAAAsAegISAAAAAAAAAAwAcgKMAAAAAAAAAA0AIgL+AAAAAAAAABMAUgMgAAAAAAAAAQAAGANyAAEAAAAAAAAAFgOKAAEAAAAAAAEABgOgAAEAAAAAAAIABwOmAAEAAAAAAAMABgOtAAEAAAAAAAQADgOzAAEAAAAAAAUACwPBAAEAAAAAAAYABgPMAAEAAAAAAAcAKwPSAAEAAAAAAAgAFgP9AAEAAAAAAAkABwQTAAEAAAAAAAoAdwQaAAEAAAAAAAsAPQSRAAEAAAAAAAwAOQTOAAEAAAAAAA0AEQUHAAEAAAAAABMAKQUYAAEAAAAAAQAADAVBAAMAAQQJAAAALAVNAAMAAQQJAAEADAV5AAMAAQQJAAIADgWFAAMAAQQJAAMADAWTAAMAAQQJAAQAHAWfAAMAAQQJAAUAFgW7AAMAAQQJAAYADAXRAAMAAQQJAAcAVgXdAAMAAQQJAAgALAYzAAMAAQQJAAkADgZfAAMAAQQJAAoA8gZtAAMAAQQJAAsAegdfAAMAAQQJAAwAcgfZAAMAAQQJAA0AIghLAAMAAQQJABMAUghtAAMAAQQJAQAAGAi/AEMAbwBwAHkAcgBpAGcAaAB0ACAATgBvAG0AYQByAGkAYQAgADIAMAAyADUAQgBMAE8AQwBLAFkAUgBlAGcAdQBsAGEAcgBCAEwATwBDAEsAWQBCAEwATwBDAEsAWQAgAFIAZQBnAHUAbABhAHIAVgBlAHIAcwBpAG8AbgAgADEALgAwAEIATABPAEMASwBZAEYAbwBuAHQAUwB0AHIAdQBjAHQAIABpAHMAIABhACAAdAByAGEAZABlAG0AYQByAGsAIABvAGYAIABGAG8AbgB0AFMAdAByAHUAYwB0AC4AYwBvAG0AaAB0AHQAcABzADoALwAvAGYAbwBuAHQAcwB0AHIAdQBjAHQALgBjAG8AbQBOAG8AbQBhAHIAaQBhIBwAQgBMAE8AQwBLAFkgHQAgAHcAYQBzACAAYgB1AGkAbAB0ACAAdwBpAHQAaAAgAEYAbwBuAHQAUwB0AHIAdQBjAHQACgBEAGUAcwBpAGcAbgBlAHIAIABkAGUAcwBjAHIAaQBwAHQAaQBvAG4AOgAgADwAcAA+AEwAYQB0AGkAbgAgAGEAbgBkACAAYwB5AHIAaQBsAGwAaQBjACYAbgBiAHMAcAA7AG0AbwBuAHUAbQBlAG4AdABhAGwAIABhAGMAYwBpAGQAZQBuAHQAYQBsACAAZgBvAG4AdAAgACgATwBGAEwAKQA8AC8AcAA+AAoAaAB0AHQAcABzADoALwAvAGYAbwBuAHQAcwB0AHIAdQBjAHQALgBjAG8AbQAvAGYAbwBuAHQAcwB0AHIAdQBjAHQAaQBvAG4AcwAvAHMAaABvAHcALwAyADcANgAwADgAMQAwAC8AYgBsAG8AYwBrAHkALQAxADMAMgBoAHQAdABwAHMAOgAvAC8AZgBvAG4AdABzAHQAcgB1AGMAdAAuAGMAbwBtAC8AZgBvAG4AdABzAHQAcgB1AGMAdABvAHIAcwAvAHMAaABvAHcALwAyADYANgA5ADIAMQAxAC8AbgBvAG0AYQByAGkAYQBPAHAAZQBuACAARgBvAG4AdAAgAEwAaQBjAGUAbgBzAGUARgBpAHYAZQAgAGIAaQBnACAAcQB1AGEAYwBrAGkAbgBnACAAegBlAHAAaAB5AHIAcwAgAGoAbwBsAHQAIABtAHkAIAB3AGEAeAAgAGIAZQBkAEEAQQA0AE8AZABWAEYAbABYAGcAPQA9Q29weXJpZ2h0IE5vbWFyaWEgMjAyNUJMT0NLWVJlZ3VsYXJCTE9DS1lCTE9DS1kgUmVndWxhclZlcnNpb24gMS4wQkxPQ0tZRm9udFN0cnVjdCBpcyBhIHRyYWRlbWFyayBvZiBGb250U3RydWN0LmNvbWh0dHBzOi8vZm9udHN0cnVjdC5jb21Ob21hcmlh0kJMT0NLWdMgd2FzIGJ1aWx0IHdpdGggRm9udFN0cnVjdERlc2lnbmVyIGRlc2NyaXB0aW9uOiA8cD5MYXRpbiBhbmQgY3lyaWxsaWMmbmJzcDttb251bWVudGFsIGFjY2lkZW50YWwgZm9udCAoT0ZMKTwvcD5odHRwczovL2ZvbnRzdHJ1Y3QuY29tL2ZvbnRzdHJ1Y3Rpb25zL3Nob3cvMjc2MDgxMC9ibG9ja3ktMTMyaHR0cHM6Ly9mb250c3RydWN0LmNvbS9mb250c3RydWN0b3JzL3Nob3cvMjY2OTIxMS9ub21hcmlhT3BlbiBGb250IExpY2Vuc2VGaXZlIGJpZyBxdWFja2luZyB6ZXBoeXJzIGpvbHQgbXkgd2F4IGJlZEFBNE9kVkZsWGc9PQBDAG8AcAB5AHIAaQBnAGgAdAAgAE4AbwBtAGEAcgBpAGEAIAAyADAAMgA1AEIATABPAEMASwBZAFIAZQBnAHUAbABhAHIAQgBMAE8AQwBLAFkAQgBMAE8AQwBLAFkAIABSAGUAZwB1AGwAYQByAFYAZQByAHMAaQBvAG4AIAAxAC4AMABCAEwATwBDAEsAWQBGAG8AbgB0AFMAdAByAHUAYwB0ACAAaQBzACAAYQAgAHQAcgBhAGQAZQBtAGEAcgBrACAAbwBmACAARgBvAG4AdABTAHQAcgB1AGMAdAAuAGMAbwBtAGgAdAB0AHAAcwA6AC8ALwBmAG8AbgB0AHMAdAByAHUAYwB0AC4AYwBvAG0ATgBvAG0AYQByAGkAYSAcAEIATABPAEMASwBZIB0AIAB3AGEAcwAgAGIAdQBpAGwAdAAgAHcAaQB0AGgAIABGAG8AbgB0AFMAdAByAHUAYwB0AAoARABlAHMAaQBnAG4AZQByACAAZABlAHMAYwByAGkAcAB0AGkAbwBuADoAIAA8AHAAPgBMAGEAdABpAG4AIABhAG4AZAAgAGMAeQByAGkAbABsAGkAYwAmAG4AYgBzAHAAOwBtAG8AbgB1AG0AZQBuAHQAYQBsACAAYQBjAGMAaQBkAGUAbgB0AGEAbAAgAGYAbwBuAHQAIAAoAE8ARgBMACkAPAAvAHAAPgAKAGgAdAB0AHAAcwA6AC8ALwBmAG8AbgB0AHMAdAByAHUAYwB0AC4AYwBvAG0ALwBmAG8AbgB0AHMAdAByAHUAYwB0AGkAbwBuAHMALwBzAGgAbwB3AC8AMgA3ADYAMAA4ADEAMAAvAGIAbABvAGMAawB5AC0AMQAzADIAaAB0AHQAcABzADoALwAvAGYAbwBuAHQAcwB0AHIAdQBjAHQALgBjAG8AbQAvAGYAbwBuAHQAcwB0AHIAdQBjAHQAbwByAHMALwBzAGgAbwB3AC8AMgA2ADYAOQAyADEAMQAvAG4AbwBtAGEAcgBpAGEATwBwAGUAbgAgAEYAbwBuAHQAIABMAGkAYwBlAG4AcwBlAEYAaQB2AGUAIABiAGkAZwAgAHEAdQBhAGMAawBpAG4AZwAgAHoAZQBwAGgAeQByAHMAIABqAG8AbAB0ACAAbQB5ACAAdwBhAHgAIABiAGUAZABBAEEANABPAGQAVgBGAGwAWABnAD0APQAAAAADAAAAAAAAAMwAZgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAA=) format("truetype");font-display:swap}
+h1,h2,.wordmark,.ld-word,footer .big,.logo,#exn,.ck-time,.cl-line,.cl-head h2,.rc-n,.mc h3,.or-copy h2{font-family:Blocky,Archivo,system-ui,sans-serif!important;font-variation-settings:normal!important;font-weight:400!important;letter-spacing:.01em!important;word-spacing:.18em}
+h2{line-height:.95}
+
+/* headings reveal as if sliced: top half from the left, bottom half from the right, a blade line between */
+.sl{display:inline-grid;position:relative}
+.sl>span{grid-area:1/1;transition:transform .9s cubic-bezier(.2,.9,.2,1),opacity .5s}
+.sl .a{clip-path:inset(-10% 0 50% 0);transform:translateX(-.6em);opacity:0}
+.sl .b{clip-path:inset(50% 0 -10% 0);transform:translateX(.6em);opacity:0;transition-delay:.06s}
+.sl::after{content:"";position:absolute;left:-2%;right:-2%;top:50%;height:2px;margin-top:-1px;background:var(--tom);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.7,0,.3,1),opacity .4s .5s}
+.words.in .sl .a,.words.in .sl .b{transform:none;opacity:1}
+.words.in .sl::after{transform:scaleX(1);opacity:0}
+@media(prefers-reduced-motion:reduce){.sl .a,.sl .b{transform:none!important;opacity:1!important}.sl::after{display:none}}
+#extags{display:none!important}
+
+/* orange storyboard */
+.proc{background:var(--cream)!important;background-image:none!important;height:420vh}
+.proc .pin{display:block!important;position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden;max-width:none!important;padding:0!important}
+.or-stage{position:absolute;inset:0}
+.or{position:absolute;left:0;top:0;will-change:transform,width}
+.or-peel{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffe3ad 0,#ffbb52 14%,#f7931e 40%,#e8700f 68%,#c4500a 100%);box-shadow:inset -.04em -.05em .1em rgba(150,40,0,.3)}
+.or-peel::before{content:"";position:absolute;left:47%;top:6%;width:6%;height:6%;border-radius:50%;background:radial-gradient(circle,#8a5a14 0,#b8711a 40%,transparent 72%);opacity:.8}
+.or-peel::after,.or-grid i::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.45;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .2 0 0 0 0 0 0 0 0 2.2 -1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.or-grid{position:absolute;left:20%;top:20%;width:60%;height:60%;display:grid;grid-template-columns:repeat(3,1fr);opacity:0}
+.or-grid i{position:relative;border-radius:5%;background:repeating-conic-gradient(from 8deg at 50% 50%,rgba(255,244,214,.55) 0 2deg,transparent 2deg 33deg),radial-gradient(circle at 45% 40%,#ffd895 0,#ffab3f 45%,#f28914 100%);transition:transform .2s,opacity .3s}
+.or-grid i:nth-child(5){background:repeating-conic-gradient(from 8deg at 50% 50%,rgba(255,244,214,.7) 0 2deg,transparent 2deg 33deg),radial-gradient(circle at 50% 50%,#fff0cc 0,#ffc061 30%,#f28914 100%)}
+.bl{position:absolute;background:var(--tom);z-index:2}
+.bl.v{top:-14%;bottom:-14%;width:3px;margin-left:-1.5px;transform:scaleY(0);transform-origin:50% 0}
+.bl.h{left:-14%;right:-14%;height:3px;margin-top:-1.5px;transform:scaleX(0);transform-origin:0 50%}
+.bl.g{background:var(--ink)}
+.or-copy{position:absolute;right:max(5vw,20px);top:50%;transform:translateY(-50%);width:min(440px,38vw);z-index:3}
+.or-copy h2{font-size:clamp(36px,4vw,64px);margin:10px 0 24px}
+.or-copy ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.or-copy li{display:grid;grid-template-rows:auto 0fr;transition:grid-template-rows .5s var(--ease),opacity .4s;opacity:.35;border-top:1px solid var(--line);padding:12px 0 0}
+.or-copy li.on{grid-template-rows:auto 1fr;opacity:1}
+.or-copy li p{overflow:hidden;margin:6px 0 10px;font-size:17px}
+.or-copy li b{font:600 12px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.or-copy li b em{font-style:normal;color:var(--tom);margin-right:8px}
+@media(max-width:860px){.or-copy{top:20px;transform:none;left:20px;right:20px;width:auto}.or-copy h2{font-size:30px;margin-bottom:10px}.or-copy li:not(.on){display:none}}
+@media(prefers-reduced-motion:reduce){.proc{height:auto!important}.proc .pin{position:relative!important;height:100vh!important}}
+
+/* recipes: crisp carousel */
+.recipes{background:var(--paper)!important;padding-block:clamp(64px,9vw,120px)}
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:24px}
+.recipes h2{font-size:clamp(36px,4.6vw,72px)!important;text-transform:none;max-width:16ch!important;margin-top:10px}
+.rnav{display:flex;gap:10px}
+.rarr{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;font-size:22px;cursor:pointer;transition:background .2s,color .2s}
+.rarr:hover{background:var(--ink);color:var(--paper)}
+.rtrack{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px max(5vw,20px) 24px;scrollbar-width:none;cursor:grab}
+.rtrack::-webkit-scrollbar{display:none}
+.rtrack.drag{cursor:grabbing;scroll-snap-type:none}
+.rtrack .rc{flex:none;width:clamp(280px,27vw,380px);scroll-snap-align:start;background:none!important;border:0!important;padding:0!important;color:var(--ink)!important;rotate:0deg!important;margin:0!important;display:flex;flex-direction:column;gap:16px;transform:translateX(70vw);opacity:0;transition:transform 1s cubic-bezier(.2,.9,.2,1),opacity .6s}
+.rtrack.in .rc{transform:none;opacity:1}
+.rtrack.in .rc:nth-child(2){transition-delay:.1s}.rtrack.in .rc:nth-child(3){transition-delay:.2s}.rtrack.in .rc:nth-child(4){transition-delay:.3s}.rtrack.in .rc:nth-child(5){transition-delay:.4s}
+.rc-t{margin:0;font:800 20px/1.1 Archivo!important;font-variation-settings:"wdth" 110!important}
+.rc-t span{background:var(--ink);color:var(--paper);padding:4px 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.6}
+.rc-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.rc-tags span{font:500 11px var(--mono);border:1px solid var(--ink);border-radius:999px;padding:3px 10px}
+.rc-sq{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff 0,#efe9df 70%);display:grid;place-items:center;position:relative}
+.rc-sq::before{content:"▼";position:absolute;top:7%;left:50%;transform:translateX(-50%);font-size:12px;color:var(--ink);opacity:.6}
+.rc-g{display:grid;grid-template-columns:repeat(var(--c),1fr);width:62%;gap:0}
+.rc-g img{width:100%;aspect-ratio:1;object-fit:contain;margin:-6%;width:112%;max-width:none}
+.rc footer{display:grid;grid-template-columns:auto 1fr;gap:16px;border-top:1.5px solid var(--ink);padding-top:12px;align-items:start}
+.rc-n{font-size:54px;line-height:.85;color:var(--tom)}
+.rc-n small{display:block;font:500 11px var(--mono);color:var(--mute);margin-top:6px;letter-spacing:.04em}
+.rc ul{list-style:none;margin:0;padding:0 0 0 16px;border-left:1px solid var(--line);font:12px/1.7 var(--mono)}
+.rc ul b{color:var(--ink);font-weight:700}
+.rfoot{display:flex;align-items:center;gap:20px}
+.rbar{flex:1;height:2px;background:var(--line);position:relative}.rbar b{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(.2)}
+@media(max-width:760px){.rhead{flex-direction:column;align-items:start}.rnav{display:none}.rtrack .rc{width:78vw}}
+@media(prefers-reduced-motion:reduce){.rtrack .rc{transform:none;opacity:1}}
+
+.clear{height:380vh!important}
+.cl-head{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;text-align:center;width:min(1100px,90vw);pointer-events:none}
+.cl-kick{display:inline-block;margin:0 0 22px;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--butter);color:#140c17;padding:6px 12px}
+.cl-head h2{margin:0;font-size:clamp(40px,6.4vw,104px);line-height:.95;color:#fff}
+.cl-sub{margin:22px 0 0;font:500 13px var(--mono);color:#a89aa4}
+.clear .cl-tag,.clear .cl-no{opacity:0;transition:opacity .5s}.clear.on .cl-tag,.clear.on .cl-no{opacity:1}
+
+/* merch */
+.merch{background:var(--butter);padding-block:clamp(64px,9vw,120px)}
+.mtop{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.merch h2{font-size:clamp(36px,4.6vw,72px);max-width:14ch;margin-top:10px}
+.mnote{max-width:34ch;margin:0;color:#4a3f2a}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:44px}
+.mc{background:var(--cream);border:1.5px solid var(--ink);padding:18px;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;position:relative}
+.mi{aspect-ratio:1;background:radial-gradient(circle at 50% 45%,#fff 0,#f3ecdf 70%);border-radius:50%;margin-bottom:8px;background-size:cover}
+.mi img{width:100%;height:100%;object-fit:contain;display:block}
+.mc h3{font-size:24px;margin:0}
+.mc p{margin:0;font-size:var(--t-small);color:var(--mute)}
+.mp{font:700 13px var(--mono);justify-self:start;background:var(--ink);color:var(--cream);padding:4px 10px;margin-top:6px}
+@media(max-width:960px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* blocky display font: it runs wide and tall, so sizes come down and lines open up */
+h1,h2{line-height:1.12!important}
+h2{font-size:clamp(28px,3.4vw,54px)}
+.or-copy h2{font-size:clamp(26px,2.6vw,42px)!important}
+.recipes h2,.merch h2{font-size:clamp(28px,3.2vw,52px)!important;max-width:20ch!important}
+.cl-head h2{font-size:clamp(30px,4.4vw,72px)!important}
+.hz .top h2{font-size:clamp(28px,3.4vw,56px)!important}
+.hero2 h1{font-size:clamp(26px,2.4vw,36px)!important}
+.ex .copy h2{font-size:clamp(30px,3.6vw,58px)}
+.logo{font-size:21px}
+
+.rc footer{background:none!important;padding:12px 0 0!important;content-visibility:visible!important;color:inherit;overflow:visible}
+.clock h2{font-size:clamp(26px,2.8vw,44px)!important}
 </style>
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-word"><span class="ld-h l">iso</span><span class="ld-gap" id="ldgap"><i class="ld-blade"></i></span><span class="ld-h r">cut</span></div>
+  <p class="ld-cap" id="ldcap">cutting to 20.0 mm</p>
+</div>
+<script>
+document.documentElement.classList.add('loading');window.__loading=true;
+(()=>{const L=document.getElementById('loader'),gap=document.getElementById('ldgap'),cap=document.getElementById('ldcap');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,narrow=innerWidth<=600,N=narrow?4:5;L.style.setProperty('--n',N);
+  const ids=['kiwi','orange','salmon','melon','beet'].slice(0,N),cols=['#86ad21','#f78f1e','#ec6e3f','#e5404f','#8e1f5a'];
+  const t0=performance.now(),wait=ms=>new Promise(r=>setTimeout(r,ms));
+  let thumbs=null;const got=new Promise(r=>{addEventListener('isocut:thumbs',e=>{thumbs=e.detail;r()},{once:true});setTimeout(r,5000)});
+  async function run(){
+    if(reduce){await got;return finish(600)}
+    // 1 the word appears (once the font is in, so it never swaps mid-animation)
+    await Promise.race([document.fonts?document.fonts.ready:wait(0),wait(1200)]);
+    await wait(150);L.classList.add('show');
+    await wait(1000);
+    // 2 the blade cuts straight down through the middle
+    L.classList.add('cut');
+    await wait(700);
+    // 3 the halves part (after the cube renders are ready, so the gap never sits empty)
+    await Promise.race([got,wait(3000)]);
+    L.classList.add('split');
+    await wait(750);
+    // 4 cubes pop into the gap one by one
+    cap.textContent='20 mm · 8 g · every cube';
+    ids.forEach((id,i)=>{const el=thumbs&&thumbs[id]?Object.assign(new Image(),{src:thumbs[id],alt:''}):Object.assign(document.createElement('b'),{style:'background:'+cols[i]});gap.append(el);setTimeout(()=>el.classList.add('on'),i*170)});
+    setTimeout(()=>L.classList.add('fill'),N*170+250);
+    await wait(N*170+1000);
+    finish(0)}
+  async function finish(extra){await wait(extra);L.classList.add('out');
+    document.documentElement.classList.remove('loading');window.__loading=false;dispatchEvent(new Event('isocut:loaded'));
+    await wait(950);L.remove()}
+  run()})();
+</script>
 
 <div class="fbar">Design fiction: isocut is invented. Nothing here is for sale.</div>
 
 <nav aria-label="Main" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top"><i></i>isocut</a>
+    <a class="logo" href="#top"><svg id="logocube" viewBox="-2.6 -2.9 5.2 5.2" aria-hidden="true"></svg>isocut</a>
     <div class="links"><a href="#range">The range</a><a href="#split">The split</a><a href="#recipes">Recipes</a><a href="#plans">Pricing</a></div>
     <a class="btn p" href="#plans">Choose a box</a>
   </div>
 </nav>
 
 <div class="dots" id="dots" aria-label="Sections">
-  <a href="#top"><span>Start</span></a><a href="#split"><span>The split</span></a><a href="#range"><span>The range</span></a><a href="#process"><span>The cut</span></a><a href="#recipes"><span>Recipes</span></a><a href="#log"><span>Cut log</span></a><a href="#same"><span>Same minute</span></a><a href="#plans"><span>Pricing</span></a><a href="#faq"><span>Questions</span></a>
+  <a href="#top"><span>Start</span></a><a href="#split"><span>The split</span></a><a href="#range"><span>The range</span></a><a href="#process"><span>The cut</span></a><a href="#recipes"><span>Recipes</span></a><a href="#log"><span>Cut log</span></a><a href="#same"><span>Same minute</span></a><a href="#clear"><span>Clear edition</span></a><a href="#fit"><span>Is it for you</span></a><a href="#plans"><span>Pricing</span></a><a href="#merch"><span>Merch</span></a><a href="#faq"><span>Questions</span></a>
 </div>
 
 <main id="top">
 
-<section class="hero" data-sec aria-labelledby="h1">
-  <div class="wrap">
-    <div>
-      <h1 id="h1" class="split" aria-label="Food, cut to one size.">Food, cut to one size.</h1>
-      <p class="lead rise" style="transition-delay:.7s">Fruit, vegetables and meat in exact 20 mm cubes. Count it. Don’t weigh it.</p>
+<section class="hero2" id="hero" data-sec aria-labelledby="h1">
+  <div class="pin">
+    <div class="wordmark" id="wordmark" aria-hidden="true">isocut</div>
+    <div class="stage2" id="stage" role="img" aria-label="Sixteen food cubes float and tumble across the screen, then fly together into one four by four square as you scroll."></div>
+    <div class="hcopy">
+      <h1 id="h1" class="split" aria-label="Groceries, already cubed.">Groceries, already cubed.</h1>
+      <p class="lead rise" style="transition-delay:.7s">Sirloin, salmon, carrot, melon and eight more, cut to 20 mm and at your door on Thursday. Recipes say how many cubes, not how many grams.</p>
       <div class="acts rise" style="transition-delay:.85s">
-        <a class="btn p" href="#plans">Choose a box <span class="ar">→</span></a>
-        <button class="btn" type="button" data-sim>Try 36 cubes for €6</button>
+        <a class="btn p pill" href="#plans">Choose a box <span class="ar">↗</span></a>
+        <button class="btn pill" type="button" data-sim>Try 36 cubes for €6</button>
       </div>
-      <div class="facts rise" style="transition-delay:1s">
-        <div><b data-count="20" data-suf=" mm">20 mm</b><span>every cube</span></div>
-        <div><b data-count="8" data-suf=" g">8 g</b><span>per cube</span></div>
-              </div>
     </div>
-    <div class="stage" id="stage" role="img" aria-label="Twelve rendered food cubes on a pale surface: salmon, beef, chicken, kiwi, orange, watermelon, pineapple, apple, carrot, beetroot, red onion and cucumber.">
-      
-    </div>
+    <div class="hfacts rise" style="transition-delay:1s"><div><b>20 mm</b><span>every cube</span></div><div><b>8 g</b><span>per cube</span></div></div>
   </div>
-  
 </section>
 
 <div class="tapes" aria-hidden="true"><div class="tape a"><div class="row" id="tick"></div></div><div class="tape b"><div class="row" id="tick2"></div></div></div>
@@ -414,11 +706,11 @@ summary{font-weight:800;font-variation-settings:"wdth" 110}
     <div id="exstage" role="img" aria-label="A block of beef sirloin splits into three 20 mm slices, then breaks into 27 labelled cubes."></div>
     <div id="extags"></div>
     <div class="copy">
-            <h2 id="h-split" class="words" style="margin-top:10px">One sirloin. 27 cubes.</h2>
+            <h2 id="h-split" class="words" style="margin-top:10px">What we do to one sirloin</h2>
       <div class="phase" id="phase">
-        <p><b>01</b> A 60 mm block, trimmed square.</p>
+        <p><b>01</b> We trim it to a 60 mm block.</p>
         <p><b>02</b> Three slices, 20.0 mm each.</p>
-        <p><b>03</b> 27 cubes. Each one weighed and logged.</p>
+        <p><b>03</b> 27 cubes, about 8 g each. The fat we trim goes into your broth.</p>
       </div>
     </div>
     <div class="bign" aria-hidden="true"><span id="exn">1</span><small id="exl">piece</small></div>
@@ -428,12 +720,12 @@ summary{font-weight:800;font-variation-settings:"wdth" 110}
 <section class="hz" id="range" data-sec aria-labelledby="h-range">
   <div class="pin">
     <div class="top">
-      <h2 id="h-range" class="words">Twelve foods. One size.</h2>
-      <p class="rise">Same edge, same weight, so every recipe becomes a count.</p>
+      <h2 id="h-range" class="words">The twelve foods we cut for now</h2>
+      <p class="rise">They all share one edge and one weight, so a recipe can say “nine carrot” and mean exactly that.</p>
     </div>
     <div class="track" id="track"></div>
     <div class="hzbar">
-      <div class="hzhint" id="hzhint"><span id="hzlabel">Keep scrolling<span class="long">, the row moves sideways</span></span> <span class="arr">→</span></div>
+      <div class="hzhint" id="hzhint"><span id="hzlabel">Keep scrolling<span class="long">. The row moves sideways</span></span> <span class="arr">→</span></div>
       <div class="hzprog"><b id="hzprog"></b></div>
       <div class="hzcount" id="hzcount">01 / 12</div>
     </div>
@@ -442,56 +734,38 @@ summary{font-weight:800;font-variation-settings:"wdth" 110}
 
 <section class="proc" id="process" data-sec aria-labelledby="h-proc">
   <div class="pin">
-    <div>
-      <p class="hint">(the cut, fig. 01 to 04)</p>
-      <h2 id="h-proc" class="words" style="margin-top:10px">One orange. Nine cubes.</h2>
+    <div class="or-stage" aria-hidden="true">
+      <div class="or" id="orb">
+        <div class="or-grid" id="orgrid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="or-peel" id="orpeel"></div>
+        <b class="bl v" style="left:20%"></b><b class="bl v" style="left:80%"></b><b class="bl h" style="top:20%"></b><b class="bl h" style="top:80%"></b>
+        <b class="bl v g" style="left:40%"></b><b class="bl v g" style="left:60%"></b><b class="bl h g" style="top:40%"></b><b class="bl h g" style="top:60%"></b>
+      </div>
+    </div>
+    <div class="or-copy">
+      <p class="hint">(the cut, 01 to 04)</p>
+      <h2 id="h-proc" class="words">How an orange turns into nine cubes</h2>
       <ol id="psteps">
-        <li><b><em>01</em> Whole</b><p>An orange arrives, 74 mm across.</p></li>
+        <li class="on"><b><em>01</em> Whole</b><p>An orange arrives, 74 mm across.</p></li>
         <li><b><em>02</em> Square off</b><p>Four cuts follow a 20 mm grid, not the fruit.</p></li>
         <li><b><em>03</em> Grid</b><p>Two more cuts each way. Nine columns.</p></li>
-        <li><b><em>04</em> Gauge</b><p>Every cube within 0.4 mm. The rounds go to broth.</p></li>
+        <li><b><em>04</em> Gauge</b><p>Each cube is checked. Anything more than 0.4 mm off goes to broth, with the rounds.</p></li>
       </ol>
     </div>
-    <svg id="draw" viewBox="0 0 600 600" role="img" aria-label="Technical drawing: a 74 mm orange outline is squared off by four cuts, then cut into a three by three grid of 20 mm cubes.">
-      <g id="s0">
-        <circle class="ln" pathLength="1" cx="300" cy="300" r="185"/>
-        <circle class="ln" pathLength="1" cx="300" cy="300" r="170" style="stroke-width:1;opacity:.5"/>
-        <path class="ln" pathLength="1" d="M115 520 H485 M115 510 V530 M485 510 V530"/>
-        <text class="fade" x="300" y="548" text-anchor="middle">Ø 74.0 mm</text>
-        <path class="ln" pathLength="1" d="M300 95 V505 M95 300 H505" style="stroke-dasharray:1;opacity:.35"/>
-      </g>
-      <g id="s1">
-        <path class="ln cut" pathLength="1" d="M150 60 V540"/><path class="ln cut" pathLength="1" d="M450 60 V540"/>
-        <path class="ln cut" pathLength="1" d="M60 150 H540"/><path class="ln cut" pathLength="1" d="M60 450 H540"/>
-        <text class="fade" x="545" y="146">cut 1–4</text>
-      </g>
-      <g id="s2">
-        <path class="ln cut" pathLength="1" d="M250 150 V450"/><path class="ln cut" pathLength="1" d="M350 150 V450"/>
-        <path class="ln cut" pathLength="1" d="M150 250 H450"/><path class="ln cut" pathLength="1" d="M150 350 H450"/>
-        <path class="ln" pathLength="1" d="M150 120 H250 M150 112 V128 M250 112 V128"/>
-        <text class="fade" x="200" y="108" text-anchor="middle">20.0</text>
-      </g>
-      <g id="s3">
-        <g class="fade" id="cells"></g>
-        <path class="ln" pathLength="1" d="M350 350 L470 470 H560"/>
-        <text class="fade" x="475" y="462">20.0 ± 0.4 mm</text>
-        <text class="fade" x="62" y="96" style="fill:var(--tom)">trim → broth</text>
-      </g>
-    </svg>
   </div>
 </section>
 
-<section class="band recipes" id="recipes" data-sec aria-labelledby="h-rec">
-  <div class="idx" aria-hidden="true" data-speed="-.15">×12</div>
-  <div class="wrap">
-    <p class="hint">(recipes, counted not weighed)</p>
-    <h2 id="h-rec" class="words" style="margin-top:10px;max-width:14ch">Dinner is a number.</h2>
-    <div class="rgrid" id="rgrid"></div>
+<section class="recipes" id="recipes" data-sec aria-labelledby="h-rec">
+  <div class="wrap rhead">
+    <div><p class="hint">(five recipes, measured in cubes)</p><h2 id="h-rec" class="words">Recipes count cubes, not grams</h2></div>
+    <div class="rnav"><button type="button" class="rarr" id="rprev" aria-label="Previous recipe">←</button><button type="button" class="rarr" id="rnext" aria-label="Next recipe">→</button></div>
   </div>
+  <div class="rtrack" id="rgrid" tabindex="0" aria-label="Recipes, scroll sideways"></div>
+  <div class="wrap rfoot"><span class="hint" id="rcount">01 / 05</span><div class="rbar"><b id="rbar"></b></div><span class="hint">Drag or scroll sideways</span></div>
 </section>
 
-<section class="band logsec" id="log" data-sec aria-labelledby="h-log">
-  <div class="wrap">
+<section class="logsec" id="log" data-sec aria-labelledby="h-log">
+  <div class="pin"><div class="wrap">
     <div>
       <div class="board" id="board"></div>
       <div class="tl"><span>05:00</span><span>05:42</span><span>06:10</span><span>07:30</span><span>Thu 08:00</span></div>
@@ -500,28 +774,50 @@ summary{font-weight:800;font-variation-settings:"wdth" 110}
       <div><p class="hint">(drag the cards around, click one to look closer)</p><h2 id="h-log" class="words" style="margin-top:10px">Cut log, lot 2612.</h2></div>
       <p class="hint">A day on line 2, from a crate of whole food to a box at your door. Times are from the fiction, not a factory.</p>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <section class="clock" id="same" data-sec aria-labelledby="h-clock">
   <div class="pin">
     <div class="ck-left">
-      <h2 id="h-clock" class="words">Start apart. Finish together.</h2>
+      <h2 id="h-clock" class="words">Everything in the pan is ready at the same minute</h2>
       <div class="ck-time" aria-hidden="true"><span id="ckm">00</span>:<span id="cks">00</span></div>
-      <p class="ck-sub">Same size means every food has a fixed time. Drop each one in on its minute and the whole pan is done at once.</p>
+      <p class="ck-sub">Same size means each food has one cooking time: beetroot 12 minutes, carrot 9, salmon 4. Start the slowest, add the rest on their minute, and nothing comes out raw or overdone.</p>
     </div>
     <div class="ck-lanes" id="lanes" role="img" aria-label="Cooking timeline: beetroot goes in at minute 0, carrot at 3, chicken at 5, red onion at 6, salmon and beef at 8, pineapple at 9. Everything is done at minute 12."></div>
     <div class="ck-done" id="ckdone" aria-hidden="true">Done.</div>
   </div>
 </section>
 
-<section class="band" id="plans" data-sec aria-labelledby="h-plans" style="background:var(--bg)">
-  <div class="wrap plans-wrap">
-    <div class="boxcol">
-      <h2 id="h-plans" class="words">Pick a box</h2>
-      <div class="boxlive" id="boxlive" role="img" aria-label="A frosted glass box. When it scrolls into view the lid lifts off and the 36 cubes inside hop."></div>
+<section class="clear" id="clear" data-sec aria-labelledby="h-clear">
+  <div class="pin">
+    <div class="clearlive" id="clearlive" role="img" aria-label="The word CLEAR in giant letters, seen through five clear hard-candy cubes on sticks. Each candy has a cube of fruit inside and bends the letters behind it."></div>
+    <div class="cl-head" id="clhead"><p class="cl-kick">Website orders only</p><h2 id="h-clear">A special for people who order on our site</h2><p class="cl-sub">Scroll to unwrap it ↓</p></div>
+    <p class="cl-tag">Clear edition <span>· December · 300 tins · design fiction</span></p>
+    <p class="cl-line" id="clline"><span>Fruit</span> <span>in</span> <span>glass.</span></p>
+    <div class="cl-buy">
+      <p><b>€18</b> a tin of 10<br><small>9 g sugar each · not for under-fives</small></p>
+      <button class="btn p" type="button" data-sim>Add a tin <span class="ar">→</span></button>
     </div>
-    <div class="plans" id="plans-list">
+    <div class="cl-no" aria-hidden="true">N° <span id="clno">001</span>/300</div>
+  </div>
+</section>
+
+<section class="fit" id="fit" data-sec aria-labelledby="h-fit">
+  <div class="wrap fitrow">
+    <h2 id="h-fit">Is it for you?</h2>
+    <ul class="fy rise"><li>You hate the chopping, not the cooking</li><li>A knife is hard on your hands</li><li>You count portions</li><li>You pack lunch boxes</li></ul>
+    <ul class="fn rise" style="transition-delay:.1s"><li>Money is tight: it costs 2.3× whole food</li><li>You enjoy cutting</li><li>You shop once a week: it keeps 72 h</li><li>You want a roast or a fillet</li></ul>
+    <p class="fmath rise" style="transition-delay:.2s"><b>€30</b> box − <b>€13</b> of whole food = <b class="t">€17</b> for the cutting, the size check and the cold chain.</p>
+  </div>
+</section>
+
+<section class="boxsec" id="plans" data-sec aria-labelledby="h-plans">
+  <div class="pin">
+    <div class="boxlive" id="boxlive" role="img" aria-label="A frosted glass box, seen close up. As you scroll the lid lifts off, the 36 cubes inside hop, and the box pulls back to make room for the plans."></div>
+    <div class="bx-copy" id="bxcopy">
+      <h2 id="h-plans" aria-label="Pick a box"><span class="wd" aria-hidden="true"><span>Pick</span></span> <span class="wd" aria-hidden="true"><span style="transition-delay:.07s">a</span></span> <span class="wd" aria-hidden="true"><span style="transition-delay:.14s">box</span></span></h2>
+      <div class="plans" id="plans-list">
       <div class="plan main">
         <img class="sq" data-sq="12" alt="A 12 by 12 square of 144 cubes">
         <div class="pt">
@@ -545,14 +841,28 @@ summary{font-weight:800;font-variation-settings:"wdth" 110}
   </div>
 </section>
 
-<section class="band" id="faq" data-sec aria-labelledby="h-faq">
+<section class="merch" id="merch" data-sec aria-labelledby="h-merch">
+  <div class="wrap">
+    <div class="mtop"><div><p class="hint">(merch · also design fiction)</p><h2 id="h-merch" class="words">Things we’d sell you that aren’t food</h2></div><p class="mnote">Same 20 mm idea, in steel, oak, cotton and dice. None of it exists, so none of it ships.</p></div>
+    <div class="mgrid" id="mgrid">
+      <article class="mc rise"><div class="mi" data-m="gauge"></div><h3>The gauge</h3><p>A 20.0 mm steel cube on a key ring. Check any cube against it, or just fidget.</p><span class="mp">€14</span></article>
+      <article class="mc rise" style="transition-delay:.08s"><div class="mi" data-m="dice"></div><h3>Dinner dice</h3><p>Six foods, one on each face. Roll it when nobody can decide.</p><span class="mp">€9</span></article>
+      <article class="mc rise" style="transition-delay:.16s"><div class="mi" data-m="board"></div><h3>Grid board</h3><p>Oak, with a 20 mm grid burned in. For the days you cut it yourself.</p><span class="mp">€48</span></article>
+      <article class="mc rise" style="transition-delay:.24s"><div class="mi" data-m="tote"></div><h3>144 tote</h3><p>Printed with one full tray, 12 by 12. Holds about three boxes.</p><span class="mp">€22</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="band faqsec" id="faq" data-sec aria-labelledby="h-faq">
   <div class="wrap faq">
     <h2 id="h-faq" class="words">Questions</h2>
-    <div class="rise">
-      <details><summary>How long do cubes keep?</summary><p>72 hours in the fridge. Nothing is added, so eat the fruit first.</p></details>
-      <details><summary>Why 20 mm?</summary><p>Big enough to sear, small enough to cook through in under 12 minutes.</p></details>
-      <details><summary>Where do the offcuts go?</summary><p>Into the broth in your box, or compost. None of it goes to landfill.</p></details>
-      <details><summary>Is it safe for small children?</summary><p>A firm 20 mm cube is a choking size for under-fours. Quarter it first.</p></details>
+    <div class="qs rise">
+      <details><summary>How long do cubes keep?</summary><p>72 hours in the fridge. Eat fruit and fish first. Apples brown within a day.</p></details>
+      <details><summary>Why 20 mm?</summary><p>Big enough to sear, small enough to cook through in 12 minutes.</p></details>
+      <details><summary>Can I pick foods or skip a week?</summary><p>Yes, until Tuesday 18:00, on one screen. No phone call.</p></details>
+      <details><summary>What if something arrives wrong?</summary><p>Send a photo and we refund that tray the same day.</p></details>
+      <details><summary>What’s the packaging?</summary><p>Hard trays you hand back next delivery. Only the film lid is thrown away.</p></details>
+      <details><summary>Safe for small children?</summary><p>A 20 mm cube is a choking size for under-fours. Quarter it first.</p></details>
     </div>
   </div>
 </section>
@@ -582,20 +892,20 @@ $$('[data-sim]').forEach(b=>b.addEventListener('click',()=>$('#dlg').showModal()
 const h1=$('#h1');let d=0;
 h1.innerHTML=h1.textContent.split(' ').map(w=>`<span class="flex-word" aria-hidden="true">${[...w].map(c=>`<span class="ch"><span style="transition-delay:${(d++)*35+150}ms">${c}</span></span>`).join('')}</span>`).join(' ');
 // split section headings into words
-$$('.words').forEach(h=>{h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="wd" aria-hidden="true"><span style="transition-delay:${i*70}ms">${w}</span></span>`).join(' ')});
+$$('.words').forEach(h=>{const t=h.textContent;h.setAttribute('aria-label',t);h.innerHTML=`<span class="sl" aria-hidden="true"><span class="a">${t}</span><span class="b">${t}</span></span>`});
 const lock=()=>{const cs=[...h1.querySelectorAll('.ch')];cs.forEach(c=>{c.firstChild.style.transition='none';c.firstChild.style.fontVariationSettings='"wdth" 125'});const w=cs.map(c=>c.getBoundingClientRect().width);cs.forEach((c,i)=>{c.style.width=w[i]+'px';c.firstChild.style.fontVariationSettings='';void c.offsetWidth;c.firstChild.style.transition=''})};
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{lock();addEventListener('resize',()=>{h1.querySelectorAll('.ch').forEach(c=>c.style.width='');lock()});
-requestAnimationFrame(()=>requestAnimationFrame(()=>{h1.classList.add('in');$$('.hero .rise').forEach(e=>e.classList.add('in'))}))});
+const intro=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{h1.classList.add('in');$$('.hero2 .rise').forEach(e=>e.classList.add('in'))}));if(window.__loading)addEventListener('isocut:loaded',()=>setTimeout(intro,250),{once:true});else intro()});
 
 // count-up
 function count(el){const to=+el.dataset.count,suf=el.dataset.suf||'';if(reduce){el.textContent=to+suf;return}const t0=performance.now();(function f(t){const k=cl((t-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)})(t0)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}),{threshold:.2,rootMargin:'0px 0px -8% 0px'});
-$$('.words,.rise:not(.hero .rise),.stats>div').forEach(e=>io.observe(e));window.__io=io;
+$$('.words,.rise:not(.hero2 .rise),.stats>div').forEach(e=>io.observe(e));window.__io=io;
 
 // ticker
 const items=['Salmon','Kiwi','Beef sirloin','Orange','Carrot','Watermelon','Beetroot','Pineapple','Red onion','Chicken','Cucumber','Apple'];
 const seg=items.map((n,i)=>`<span>${n} <em>${['20.0 mm','8 g','cut 05:00','±0.4 mm'][i%4]}</em><i></i></span>`).join('');
-const tick=$('#tick');tick.innerHTML=seg+seg;const tick2=$('#tick2');const seg2=['Cut at 05:42','Gauged 06:10','Boxed at 2 °C','At your door Thursday','No knife','No scale','No guessing'].map(t=>`<span>${t}<i></i></span>`).join('');tick2.innerHTML=seg2+seg2+seg2;let tx2=-400;const spd=$$('[data-speed]');
+const tick=$('#tick');tick.innerHTML=seg+seg;const tick2=$('#tick2');const seg2=['Cut at 05:42','Gauged 06:10','Boxed at 2 °C','At your door Thursday','Keeps 72 hours','Skip any week by Tuesday 18:00'].map(t=>`<span>${t}<i></i></span>`).join('');tick2.innerHTML=seg2+seg2+seg2;let tx2=-400;const spd=$$('[data-speed]');
 
 // sections, nav, dots
 const nav=$('#nav'),dots=$$('#dots a'),secs=$$('[data-sec]');
@@ -605,30 +915,51 @@ let hzMax=0;
 function sizeHz(){if(reduce)return;hzMax=Math.max(0,track.scrollWidth-innerWidth);hz.style.height=(innerHeight-64+hzMax)+'px'}
 window.__sizeHz=sizeHz;
 // process
-const proc=$('#process'),steps=$$('#psteps li'),groups=[0,1,2,3].map(i=>$('#s'+i));
-const cells=$('#cells');let ch='';for(let r=0;r<3;r++)for(let c=0;c<3;c++)ch+=`<rect x="${152+c*100}" y="${152+r*100}" width="96" height="96" fill="${r==1&&c==2?'#f7a23a':'#f7931e'}" opacity="${r==1&&c==2?.9:.55}"/>`;cells.innerHTML=ch;
+const proc=$('#process'),steps=$$('#psteps li');
 
-let tx=0,lastY=scrollY,vel=0;
+
+// orange: close-up, pulls back (storyboard frames 1-3), then is squared off, gridded and gauged
+const orb=$('#orb'),orpeel=$('#orpeel'),orgrid=$('#orgrid'),blades=[...orb.querySelectorAll('.bl')],ocells=[...orgrid.children];
+const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function key(p,ks){for(let i=1;i<ks.length;i++)if(p<=ks[i][0]){const t=ease(cl((p-ks[i-1][0])/(ks[i][0]-ks[i-1][0])));return ks[i-1].slice(1).map((v,j)=>lerp(v,ks[i][j+1],t))}return ks[ks.length-1].slice(1)}
+function orange(q,vh){const W=proc.clientWidth,H=q.height?Math.min(vh-64,q.height):vh;const p=reduce?1:cl((64-q.top)/Math.max(1,q.height-vh+64));
+  const mob=W<860,B=Math.min(H,W*(mob?1.25:.95));
+  // [p, diameter, centre x, centre y, squash]  (fractions of B / W / H)
+  const ks=mob?[[0,1.7,.15,.62,1],[.26,1.0,.08,.64,1],[.46,.62,.5,.66,.94],[1,.62,.5,.66,1]]:[[0,1.65,.22,.5,1],[.26,.95,.1,.52,1],[.46,.66,.3,.54,.94],[1,.66,.3,.54,1]];
+  const [d,cx,cy,sq]=key(p,ks),D=d*B;
+  orb.style.width=orb.style.height=D+'px';orb.style.transform=`translate(${cx*W-D/2}px,${cy*(vh-64)-D/2}px) scaleY(${sq})`;
+  // blades: four outer cuts, then four inner
+  blades.forEach((b,i)=>{const st=i<4?.5+i*.03:.62+(i-4)*.03,k=cl((p-st)/.06);b.style.transform=(b.classList.contains('v')?'scaleY(':'scaleX(')+k+')';b.style.opacity=p>.86?0:1});
+  const pe=cl((p-.6)/.1);orpeel.style.opacity=1-pe;orpeel.style.transform=`scale(${1+pe*.15})`;orgrid.style.opacity=cl((p-.58)/.06);
+  const gap=cl((p-.74)/.16);orgrid.style.gap=(gap*D*.05)+'px';orgrid.style.transform=`scale(${1+gap*.12})`;
+  ocells.forEach((c,i)=>{const bad=i===5;c.style.transform=bad&&p>.9?`translate(${cl((p-.9)/.1)*D*.5}px,${cl((p-.9)/.1)*D*.2}px) rotate(${cl((p-.9)/.1)*25}deg)`:'';c.style.opacity=bad&&p>.97?.3:1});
+  steps.forEach((s,i)=>s.classList.toggle('on',i===(p<.48?0:p<.6?1:p<.76?2:3)))}
+
+let tx=0,lastY=scrollY,vel=0,hzDone=null,doneY=null,doneH=0,tapesOn=true;
+const tapesEl=$('.tapes');if(tapesEl)new IntersectionObserver(es=>{tapesOn=es[0].isIntersecting}).observe(tapesEl);
+let tw=0,tw2=0;const tWidths=()=>{tw=tick.scrollWidth/2;tw2=tick2.scrollWidth/3};
+function tickers(){if(!tw)tWidths();tx-=(1.1+Math.abs(vel)*.6)*(vel<-0.5?-1:1);if(tx<-tw)tx+=tw;if(tx>0)tx-=tw;tick.style.transform=`translateX(${tx}px)`;tx2+=(.8+Math.abs(vel)*.5)*(vel<-0.5?-1:1);if(tx2>0)tx2-=tw2;if(tx2<-tw2)tx2+=tw2;tick2.style.transform=`translateX(${tx2}px)`}
+addEventListener('resize',()=>{tw=0});document.fonts&&document.fonts.ready.then(()=>{tw=0});
+addEventListener('resize',()=>{doneY=null});
 function frame(){
   const y=scrollY,vh=innerHeight;vel=vel*.9+(y-lastY)*.1;lastY=y;
+  if(!reduce&&tapesOn)tickers();
+  if(y===doneY&&Math.abs(vel)<.05){requestAnimationFrame(frame);return}doneY=y;
+  // read every layout value first, then write, so the browser lays out once per frame
+  const sb=reduce?[]:spd.map(e=>e.getBoundingClientRect()),secT=secs.map(s=>s.getBoundingClientRect().top),hzR=hz.getBoundingClientRect(),procR=proc.getBoundingClientRect();
   nav.classList.toggle('sc',y>10);
-  // ticker: base speed plus scroll velocity, direction follows scroll
-  if(!reduce){tx-=(1.1+Math.abs(vel)*.6)*(vel<-0.5?-1:1);const w=tick.scrollWidth/2;if(tx<-w)tx+=w;if(tx>0)tx-=w;tick.style.transform=`translateX(${tx}px)`;tx2+=(.8+Math.abs(vel)*.5)*(vel<-0.5?-1:1);const w2=tick2.scrollWidth/3;if(tx2>0)tx2-=w2;if(tx2<-w2)tx2+=w2;tick2.style.transform=`translateX(${tx2}px)`;
-  spd.forEach(e=>{const b=e.getBoundingClientRect();const c=(b.top+b.height/2-vh/2);e.style.translate=`0 ${c*+e.dataset.speed}px`})}
+  if(!reduce)spd.forEach((e,i)=>{const b=sb[i];const c=(b.top+b.height/2-vh/2);e.style.translate=`0 ${c*+e.dataset.speed}px`});
   // active section dot
-  let act=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<vh*.45)act=i});dots.forEach((d,i)=>d.classList.toggle('on',i===act));
+  let act=0;secT.forEach((t,i)=>{if(t<vh*.45)act=i});dots.forEach((d,i)=>d.classList.toggle('on',i===act));
   $('#dots').classList.toggle('inv',['same','log'].includes(secs[act].id));
   if(!reduce){
     // range: vertical scroll drives horizontal track
-    const r=hz.getBoundingClientRect(),p=cl((64-r.top)/Math.max(1,hzMax));
+    const r=hzR,p=cl((64-r.top)/Math.max(1,hzMax));
     track.style.transform=`translateX(${-p*hzMax}px)`;prog.style.transform=`scaleX(${p})`;
     const n=track.children.length-1;cnt.textContent=String(Math.min(n,1+Math.round(p*(n-1)))).padStart(2,'0')+' / '+String(n).padStart(2,'0');
-    hz.classList.toggle('done',p>.97);lab.innerHTML=p>.97?'That’s all twelve. Keep scrolling down':'Keep scrolling<span class="long">, the row moves sideways</span>';
+    const dn=p>.97;if(dn!==hzDone){hzDone=dn;hz.classList.toggle('done',dn);lab.innerHTML=dn?'That’s all twelve. Keep scrolling down':'Keep scrolling<span class="long">. The row moves sideways</span>'}
     // process drawing
-    const q=proc.getBoundingClientRect(),pp=cl((64-q.top)/Math.max(1,q.height-vh+64))*4;
-    steps.forEach((s,i)=>s.classList.toggle('on',i===Math.min(3,Math.floor(pp))));
-    groups.forEach((g,i)=>{const k=cl(pp-i);g.querySelectorAll('.ln').forEach(l=>l.style.strokeDashoffset=1-k);g.querySelectorAll('.fade').forEach(f=>f.style.opacity=k>.6?1:0)});
-    $('#s0 circle').style.opacity=pp>3.4?.25:1;
+    orange(procR,vh);
     // giant type: slides and widens as it crosses the screen
 
   }
@@ -636,7 +967,16 @@ function frame(){
 addEventListener('resize',sizeHz);
 // cut log: cards slide in from the left when the board is reached
 const board=$('#board'),shade=document.createElement('div');shade.className='logshade';document.body.append(shade);
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){board.classList.add('in');o.disconnect()}},{threshold:.25}).observe(board);
+// pinned: the frame holds while scroll slides each card in, leftmost first
+const logsec=$('#log');let lgp=0,lgt=0,lgRun=false;
+const lgEase=t=>1-Math.pow(1-t,3);
+function lgApply(){const cs=board.querySelectorAll('.lc'),n=cs.length||1;
+  cs.forEach(c=>{const k=+c.dataset.k||0,st=.06+k*(.7/n),t=Math.min(1,Math.max(0,(lgp-st)/(.7/n*1.6))),e=lgEase(t);
+    c.style.translate=t>=1?'none':`${((1-e)*-120).toFixed(2)}vw ${((1-e)*-6).toFixed(2)}vh`;c.style.opacity=Math.min(1,t*2.5).toFixed(3)})}
+function lgTarget(){if(reduce){lgt=1;return}const r=logsec.getBoundingClientRect();lgt=Math.min(1,Math.max(0,(64-r.top)/Math.max(1,r.height-innerHeight+64)))}
+function lgLoop(){lgp+=(lgt-lgp)*.14;if(Math.abs(lgt-lgp)<.0005)lgp=lgt;lgApply();if(lgp!==lgt)requestAnimationFrame(lgLoop);else lgRun=false}
+window.__logScrub=()=>{lgTarget();if(!lgRun){lgRun=true;requestAnimationFrame(lgLoop)}};
+addEventListener('scroll',window.__logScrub,{passive:true});addEventListener('resize',window.__logScrub);window.__logScrub();
 const unzoom=()=>{const zc=$('.lc.zoom');if(zc){zc.classList.remove('zoom');shade.classList.remove('on')}};shade.addEventListener('click',unzoom);let zy=0;addEventListener('scroll',()=>{if($('.lc.zoom')&&Math.abs(scrollY-zy)>80)unzoom();if(!$('.lc.zoom'))zy=scrollY},{passive:true});addEventListener('keydown',e=>{if(e.key==='Escape')unzoom()});
 // draggable cut-log cards; a click without a drag opens a closer look
 let z=10;document.addEventListener('pointerdown',e=>{const c=e.target.closest('.lc');if(!c)return;if(c.classList.contains('zoom')){unzoom();return}e.preventDefault();c.setPointerCapture(e.pointerId);c.style.zIndex=++z;
@@ -661,7 +1001,8 @@ function rng(seed){let s=Math.abs(seed)%2147483647||1;return()=>{s=s*16807%21474
 function canvas(){const c=document.createElement('canvas');c.width=c.height=T;return c}
 function fill(x,c){x.fillStyle=c;x.fillRect(0,0,T,T)}
 function blotch(x,R,cols,n,r0,r1,a){for(let i=0;i<n;i++){const cx=R()*T,cy=R()*T,r=r0+R()*(r1-r0),c=cols[i%cols.length];const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,c);g.addColorStop(1,c+'00');x.globalAlpha=a;x.fillStyle=g;x.fillRect(cx-r,cy-r,r*2,r*2)}x.globalAlpha=1}
-function grain(x,R,amt){const d=x.getImageData(0,0,T,T),p=d.data;for(let i=0;i<p.length;i+=4){const n=(R()-.5)*amt;p[i]+=n;p[i+1]+=n;p[i+2]+=n}x.putImageData(d,0,0)}
+function grain(){}
+function grainPx(x,R,amt){const d=x.getImageData(0,0,T,T),p=d.data;for(let i=0;i<p.length;i+=4){const n=(R()-.5)*amt;p[i]+=n;p[i+1]+=n;p[i+2]+=n}x.putImageData(d,0,0)}
 function line(x,pts,w,c,a,blur){x.save();x.filter=blur?`blur(${blur}px)`:'none';x.globalAlpha=a;x.strokeStyle=c;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)x.lineTo(pts[i][0],pts[i][1]);x.stroke();x.restore()}
 function ell(x,cx,cy,rx,ry,rot,c,a,blur){x.save();x.filter=blur?`blur(${blur}px)`:'none';x.globalAlpha=a;x.fillStyle=c;x.beginPath();x.ellipse(cx,cy,rx,ry,rot,0,Math.PI*2);x.fill();x.restore()}
 function rings(x,R,cx,cy,step,cols,w,wob,blur){for(let r=step*.6,k=0;r<T*2.2;r+=step*(.8+R()*.4),k++){x.save();x.filter=`blur(${blur}px)`;x.strokeStyle=cols[k%cols.length];x.lineWidth=w*(.7+R()*.6);x.globalAlpha=.85;x.beginPath();for(let a=0;a<=Math.PI*2+.01;a+=.02){const rr=r+Math.sin(a*3+k)*wob+Math.sin(a*7+k*2)*wob*.4;const px=cx+Math.cos(a)*rr,py=cy+Math.sin(a)*rr;a?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.restore()}}
@@ -746,11 +1087,33 @@ const DRAW={
 };
 const SKIN={apple:1,cuc:1,pine:1};
 
-function tex(f,face,seed,renderer){const c=canvas(),x=c.getContext('2d',{willReadFrequently:true});DRAW[f.id](x,rng(seed),face);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
+function stylize(src,face){const c=canvas(),x=c.getContext('2d');
+  x.filter='blur(4px) saturate(1.5) brightness(1.06)';x.drawImage(src,-10,-10,T+20,T+20);x.filter='none';
+  let g;
+  if(face==='end'){g=x.createRadialGradient(T*.5,T*.5,0,T*.5,T*.5,T*.66);g.addColorStop(0,'rgba(255,248,236,.6)');g.addColorStop(.42,'rgba(255,248,236,.16)');g.addColorStop(1,'rgba(255,248,236,0)')}
+  else{g=x.createLinearGradient(0,0,0,T);g.addColorStop(0,'rgba(255,248,236,.34)');g.addColorStop(.45,'rgba(255,248,236,0)');g.addColorStop(1,'rgba(255,248,236,0)')}
+  x.fillStyle=g;x.fillRect(0,0,T,T);
+  // soft airbrushed falloff toward the edges
+  x.globalCompositeOperation='multiply';g=x.createRadialGradient(T*.45,T*.4,T*.25,T*.5,T*.5,T*.78);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(175,135,150,1)');x.fillStyle=g;x.fillRect(0,0,T,T);x.globalCompositeOperation='source-over';
+  return c}
+// drop-in textures: put files at textures/<food>_<face>.png and list them here, e.g. TEX_FILES.add('kiwi_end')
+const TEX_FILES=new Set([]);
+function tex(f,face,seed,renderer){if(TEX_FILES.has(f.id+'_'+face)){const t=new THREE.TextureLoader().load(`textures/${f.id}_${face}.png`);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}const c0=canvas(),x=c0.getContext('2d');DRAW[f.id](x,rng(seed),face);const c=stylize(c0,face);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
 const matCache=new Map();
+// noisy airbrush look: stochastic grain that thickens in the shade, and a soft pale rim on the bevels
+function grainShader(sh){
+  sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>',`#include <dithering_fragment>
+  {float n=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453);
+   float l=dot(gl_FragColor.rgb,vec3(.299,.587,.114));
+   float rim=pow(1.-clamp(abs(dot(normalize(vNormal),normalize(vViewPosition))),0.,1.),2.2);
+   float n2=fract(sin(dot(floor(gl_FragCoord.xy),vec2(39.346,11.135)))*24634.6345);
+   gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(1.,.97,.94),rim*.5);
+   gl_FragColor.rgb+=(n-.5)*.07;
+   gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(1.,.98,.95),step(1.-smoothstep(.5,1.,l)*.42,n2)*.5);
+   gl_FragColor.rgb*=1.-step(n,(1.-l)*.16)*.12;}`)}
 function materials(f,renderer){const key=f.id+renderer.id;if(matCache.has(key))return matCache.get(key);
   const seed=[...f.id].reduce((a,c)=>(a*31+c.charCodeAt(0))%2147483647,7);
-  const mk=(face,s)=>{const map=tex(f,face,s,renderer);return new THREE.MeshPhysicalMaterial({map,bumpMap:map,bumpScale:.6,roughness:f.rough,clearcoat:f.coat,clearcoatRoughness:.28,sheen:.25,sheenRoughness:.6,sheenColor:new THREE.Color('#ffffff')})};
+  const mk=(face,s)=>{const map=tex(f,face,s,renderer);const m=new THREE.MeshStandardMaterial({map,roughness:.92,metalness:0,envMapIntensity:.8});m.onBeforeCompile=grainShader;m.customProgramCacheKey=()=>'grain1';return m};
   const end=mk('end',seed),s1=mk('side',seed+1),s2=mk(SKIN[f.id]?'skin':'side',seed+2),s3=mk('side',seed+3);
   const m=[s1,s3,end,end,s2,s1];matCache.set(key,m);return m} // +x,-x,+y,-y,+z,-z
 
@@ -759,13 +1122,13 @@ function shadowTex(){const c=document.createElement('canvas');c.width=c.height=1
 let rid=0;
 function setup(canvasEl,w,h,opts={}){
   const renderer=new THREE.WebGLRenderer({canvas:canvasEl,antialias:true,alpha:true,preserveDrawingBuffer:!!opts.keep});renderer.id=rid++;
-  renderer.setPixelRatio(opts.dpr||Math.min(devicePixelRatio,2));renderer.setSize(w,h,false);
+  renderer.setPixelRatio(opts.dpr||Math.min(devicePixelRatio,innerWidth<760?1.5:1.6));renderer.setSize(w,h,false);
   renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=.92;renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
   const scene=new THREE.Scene();
-  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.42;
+  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;pm.dispose();scene.environmentIntensity=.42;
   const key=new THREE.DirectionalLight('#fff6ea',2.6);key.position.set(-5,11,7);key.castShadow=true;
-  key.shadow.mapSize.set(2048,2048);key.shadow.radius=5;key.shadow.bias=-.0004;key.shadow.normalBias=.02;
+  key.shadow.mapSize.set(opts.shadow||1024,opts.shadow||1024);key.shadow.radius=5;key.shadow.bias=-.0004;key.shadow.normalBias=.02;
   Object.assign(key.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:1,far:30});scene.add(key);
   const fillL=new THREE.DirectionalLight('#e6ecff',.5);fillL.position.set(8,4,-2);scene.add(fillL);
   scene.add(new THREE.HemisphereLight('#ffffff','#e8dccb',.3));
@@ -786,49 +1149,71 @@ const INFO={salmon:[17,1.6,'Norway'],beef:[14,1.7,'Ireland'],chicken:[10,1.9,'Fr
 const stage=document.getElementById('stage');
 let webgl=false;try{webgl=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
 const track=document.getElementById('track');
-const endCard=`<div class="card end"><p class="hint" style="color:#cdbcc8">(13 / 12)</p><h3>Mix any twelve. 144 to a tray.</h3><a class="btn p" href="#plans">Choose a box <span class="ar">→</span></a></div>`;
-function cardHTML(f,i,img){const [kc,pr,from]=INFO[f.id];return `<article class="card"><div class="no"><span>${String(i+1).padStart(2,'0')}</span><span>${from}</span></div><div class="im">${img?`<img src="${img}" alt="A 20 mm cube of ${f.n.toLowerCase()}">`:''}</div><h3>${f.n}</h3><dl><dt>Cook</dt><dd>${f.t.replace('Cooks in ','')}</dd><dt>Per cube</dt><dd>${kc} kcal · ${pr} g protein</dd></dl></article>`}
+const endCard=`<div class="card end"><p class="hint" style="color:#cdbcc8">(13 / 12)</p><h3>Mix them however you like. A tray holds 144.</h3><a class="btn p" href="#plans">Choose a box <span class="ar">→</span></a></div>`;
+function cardHTML(f,i,img){const [kc,pr,from]=INFO[f.id];return `<article class="card"><div class="no"><span>${String(i+1).padStart(2,'0')}</span><span>${from}</span></div><div class="im">${img?`<img src="${img}" alt="A clear bag of 18 cubes of ${f.n.toLowerCase()}">`:''}</div><h3>${f.n}</h3><dl><dt>Cook</dt><dd>${f.t.replace('Cooks in ','')}</dd><dt>Per cube</dt><dd>${kc} kcal · ${pr} g protein</dd></dl></article>`}
 
 if(webgl){
-  /* ---------- hero ---------- */
+  /* ---------- hero: cubes float, then fly together into a 4 x 4 square on scroll ---------- */
   const cv=document.createElement('canvas');stage.prepend(cv);
+  const heroSec=document.getElementById('hero'),wm=document.getElementById('wordmark');
   let W=stage.clientWidth,H=stage.clientHeight;
-  const {renderer,scene}=setup(cv,W,H);
-  const span=()=>Math.max(2.7,(W<600?3.7:3.6)/(W/H));
-  let cam=isoCam(W/H,span());
-  const world=new THREE.Group();world.position.set(-.2,0,.2);scene.add(world);
-  const order=['onion','pine','melon','salmon','cuc','orange','beef','kiwi','chicken','beet','apple','carrot'];
-  const gap=1.3,cubes=[];
-  order.forEach((id,i)=>{const r=Math.floor(i/4),c=i%4;const m=cubeMesh(FB[id],renderer);m.position.set((c-1.5)*gap,0,(r-1)*gap);m.userData.delay=(r+c)*110;world.add(m);cubes.push(m)});
-  const hero=cubes[3];hero.userData.lift=.35;cubes.forEach(m=>m.userData.h=0);
+  const {renderer,scene}=setup(cv,W,H,{shadow:2048});
+  const ground=scene.children.find(o=>o.material&&o.material.isShadowMaterial);
+  const span=()=>W/H<1?7.4:4.2;const mob=()=>W/H<1;
+  let cam=isoCam(W/H,span(),.6);
+  const world=new THREE.Group();scene.add(world);
+  const order=['salmon','kiwi','orange','beef','melon','carrot','onion','pine','chicken','beet','apple','cuc','orange','salmon','kiwi','melon'];
+  const N=4,gap=1.04,cubes=[];const HR=rng(77);
+  // float positions: jittered cells across the screen, kept off the copy in the bottom-left
+  const cells=[];for(let r=0;r<3;r++)for(let c=0;c<6;c++)if(!(r===2&&c<2))cells.push([c,r]);
+  cells.sort(()=>HR()-.5);
+  const v=new THREE.Vector3();
+  const placed=[];
+  function floatPos(i){const [c,r]=cells[i%cells.length];let best=null,bd=-1;
+    for(let t=0;t<80;t++){const u=-.92+(c+.1+HR()*.8)/6*1.84,vv=mob()?.9-(r+.1+HR()*.8)/3*1.05:.82-(r+.1+HR()*.8)/3*1.5;v.set(u,vv,(HR()-.5)*.5).unproject(cam);
+      const d=placed.reduce((m,q)=>Math.min(m,q.distanceTo(v)),99);if(d>bd){bd=d;best=v.clone()}if(d>3.1)break}
+    placed.push(best);return best}
+  const camDir=new THREE.Vector3(10,8.8,10).normalize();
+  order.forEach((id,i)=>{const m=cubeMesh(FB[id],renderer);m.userData.cube.receiveShadow=false;world.add(m);const r=Math.floor(i/N),c=i%N;
+    m.userData.sq=new THREE.Vector3((c-(N-1)/2)*gap,0,(r-(N-1)/2)*gap);
+    m.userData.rot=[HR()*6.28,HR()*6.28,HR()*6.28];m.userData.spin=[(HR()-.5)*.5,(HR()-.5)*.6,(HR()-.5)*.5];
+    m.userData.ph=HR()*6.28;m.userData.d=(r*N+c)/(N*N)*.5;m.userData.rank=r*N+c;m.userData.h=0;cubes.push(m)});
+  function layout(){cam.updateMatrixWorld(true);placed.length=0;cubes.forEach((m,i)=>{m.userData.fl=floatPos(i)})}
+  // the assembled square sits right of centre on wide screens
+  const right=new THREE.Vector3(1,0,-1).normalize();
+  const sqOffset=()=>W/H>1.1?right.clone().multiplyScalar(span()*(W/H)*.3):new THREE.Vector3(-1.1,0,-1.1);
+  let off=sqOffset();layout();
   const target=new THREE.Vector2(),cur=new THREE.Vector2();
   const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let hover=null;
-  stage.addEventListener('pointermove',e=>{const b=stage.getBoundingClientRect();const u=(e.clientX-b.left)/b.width,v=(e.clientY-b.top)/b.height;target.set(u-.5,v-.5);
-    mp.set(u*2-1,-(v*2-1));ray.setFromCamera(mp,cam);const hit=ray.intersectObjects(cubes.map(c=>c.userData.cube))[0];hover=hit?hit.object.parent:null;stage.style.cursor=hover?'pointer':'';});
+  stage.addEventListener('pointermove',e=>{const b=stage.getBoundingClientRect();const u=(e.clientX-b.left)/b.width,vv=(e.clientY-b.top)/b.height;target.set(u-.5,vv-.5);
+    mp.set(u*2-1,-(vv*2-1));ray.setFromCamera(mp,cam);const hit=ray.intersectObjects(cubes.map(c=>c.userData.cube))[0];hover=hit?hit.object.parent:null;stage.style.cursor=hover?'pointer':''});
   stage.addEventListener('pointerleave',()=>{target.set(0,0);hover=null});
-  addEventListener('resize',()=>{W=stage.clientWidth;H=stage.clientHeight;renderer.setSize(W,H,false);cam=isoCam(W/H,span())});
-  
-  const v3=new THREE.Vector3(),wp=new THREE.Vector3();const proj=p=>{v3.copy(p).project(cam);return[(v3.x+1)/2*W,(1-v3.y)/2*H]};
-  function _unusedDim(){const c=hero.userData.cube;c.updateWorldMatrix(true,false);
-    const a=proj(wp.set(.5,-.5,-.5).applyMatrix4(c.matrixWorld)),b=proj(wp.set(.5,.5,-.5).applyMatrix4(c.matrixWorld));const ox=30;
-    dsvg.setAttribute('width',W);dsvg.setAttribute('height',H);
-    dsvg.innerHTML=`<g stroke="#1b1519" stroke-width="1.5"><line x1="${a[0]+ox}" y1="${a[1]}" x2="${b[0]+ox}" y2="${b[1]}"/><line x1="${a[0]+ox-6}" y1="${a[1]}" x2="${a[0]+ox+6}" y2="${a[1]}"/><line x1="${b[0]+ox-6}" y1="${b[1]}" x2="${b[0]+ox+6}" y2="${b[1]}"/><line x1="${a[0]+8}" y1="${a[1]}" x2="${a[0]+ox-8}" y2="${a[1]}" stroke-dasharray="2 3" stroke-width="1"/><line x1="${b[0]+8}" y1="${b[1]}" x2="${b[0]+ox-8}" y2="${b[1]}" stroke-dasharray="2 3" stroke-width="1"/></g>`;
-    dtxt.style.left=(a[0]+ox+12)+'px';dtxt.style.top=((a[1]+b[1])/2)+'px'}
-  const t0=performance.now();let visible=true;
+  addEventListener('resize',()=>{W=stage.clientWidth;H=stage.clientHeight;renderer.setSize(W,H,false);cam=isoCam(W/H,span(),.6);off=sqOffset();layout()});
+  const sm=t=>t*t*(3-2*t);let hp=reduce?1:0,visible=true;
   new IntersectionObserver(e=>{const was=visible;visible=e[0].isIntersecting;if(visible&&!was)requestAnimationFrame(loop)}).observe(stage);
-  const ease=t=>1-Math.pow(1-t,3);
-  function loop(now){if(!visible)return;const t=now-t0;
-    cur.lerp(target,.06);world.rotation.y=cur.x*.16;
-    // scroll: lattice drifts up and the lifted cube rises further as you leave the hero
-    const sp=Math.min(1,scrollY/Math.max(1,H));
-    for(const m of cubes){const d=reduce?1:Math.min(1,Math.max(0,(t-m.userData.delay)/800));const k=ease(d);
-      const bob=reduce?0:Math.sin(now/900+m.userData.delay)*.02;m.userData.h+=((m===hover?1:0)-m.userData.h)*.12;const lift=(m.userData.lift||0)*(1+sp*1.4)+m.userData.h*.75;
-      const c=m.userData.cube,goal=.5+lift*k+bob+(1-k)*3;c.position.y=d<1?goal:c.position.y+(goal-c.position.y)*.12;
-      c.rotation.y=(m===hero&&!reduce?Math.sin(now/2600)*.1+sp*.8:0)+m.userData.h*.35;
-      const h=c.position.y-.5;m.userData.shadow.material.opacity=Math.max(.3,1-h*.8)*Math.min(1,d*1.5);m.userData.shadow.scale.setScalar(1+h*.4)}
+  const q0=new THREE.Quaternion(),qf=new THREE.Quaternion(),eul=new THREE.Euler();
+  function loop(now){if(!visible)return;const t=now/1000;
+    const r=heroSec.getBoundingClientRect();const tp=reduce?1:Math.min(1,Math.max(0,(64-r.top)/Math.max(1,r.height-innerHeight+64)/.8));hp+=(tp-hp)*.1;
+    cur.lerp(target,.05);world.rotation.y=cur.x*.12*hp;
+    let gather=0;
+    for(const m of cubes){const ud=m.userData,c=ud.cube;
+      const k=Math.min(1,Math.max(0,(hp-ud.d)/.48));gather+=k;
+      // floating pose: drifting, bobbing, tumbling
+      const fx=ud.fl.x+Math.sin(t*.4+ud.ph)*.25+cur.x*.6,fy=ud.fl.y+Math.sin(t*.7+ud.ph)*.22-cur.y*.4,fz=ud.fl.z+Math.cos(t*.35+ud.ph)*.25;
+      const sx=ud.sq.x+off.x,sz=ud.sq.z+off.z;
+      ud.h+=((m===hover&&k>.95?1:0)-ud.h)*.12;
+      const kx=sm(Math.min(1,k/.7)),kd=sm(Math.max(0,(k-.7)/.3)),alt=2.2+(N*N-ud.rank)*.38;
+      const pop=ud.h;
+      m.position.set(fx+(sx-fx)*kx+camDir.x*pop*3,camDir.y*pop*3,fz+(sz-fz)*kx+camDir.z*pop*3);
+      c.position.y=(fy+.5)+(alt-fy)*kx+(.5-alt)*kd+pop*.5;
+      eul.set(ud.rot[0]+t*ud.spin[0],ud.rot[1]+t*ud.spin[1],ud.rot[2]+t*ud.spin[2]);q0.setFromEuler(eul);qf.setFromEuler(eul.set(0,pop*.3,0));c.quaternion.slerpQuaternions(q0,qf,kx);
+      const sc=((mob()?1.05:1.45)-(mob()?.05:.45)*kx)*(1+pop*.18);c.scale.setScalar(sc);
+      ud.shadow.material.opacity=kd*kd*(1-pop*.6);ud.shadow.position.set(-camDir.x*pop*3,.002-camDir.y*pop*3+.002*0,-camDir.z*pop*3);ud.shadow.position.y=.002}
+    gather/=cubes.length;if(ground)ground.material.opacity=.16*gather;
+    // the wordmark steps back as the square forms
+    wm.style.opacity=String(1-gather*.88);wm.style.transform=`translate(-50%,-50%) scale(${1-gather*.12})`;
     renderer.render(scene,cam);
-    
-    if(!(reduce&&t>200))requestAnimationFrame(loop)}
+    if(!(reduce&&now>500))requestAnimationFrame(loop)}
   requestAnimationFrame(loop);
 
   /* ---------- range cards + taste box, one offscreen renderer ---------- */
@@ -836,7 +1221,30 @@ if(webgl){
   const th=setup(tc,S,S,{keep:true,dpr:1});
   const tcam=isoCam(1,.86,.62);
   let html='';
-  const TH={};FOODS.forEach((f,i)=>{const m=cubeMesh(f,th.renderer);th.scene.add(m);th.renderer.render(th.scene,tcam);TH[f.id]=tc.toDataURL('image/png');html+=cardHTML(f,i,TH[f.id]);th.scene.remove(m)});
+  const TH={};FOODS.forEach((f,i)=>{const m=cubeMesh(f,th.renderer);th.scene.add(m);th.renderer.render(th.scene,tcam);TH[f.id]=tc.toDataURL('image/png');th.scene.remove(m)});
+  dispatchEvent(new CustomEvent('isocut:thumbs',{detail:TH}));
+  // a pillow-shaped bag of clear film, sealed at the top, with a paper label
+  const bagGeo=(()=>{const g=new THREE.BoxGeometry(1.7,2,.9,28,28,10),a=g.attributes.position;
+    for(let i=0;i<a.count;i++){const nx=a.getX(i)/.85,ny=a.getY(i)/1,k=Math.sqrt(Math.max(0,(1-Math.pow(Math.abs(nx),6))*(1-Math.pow(Math.abs(ny),5))));a.setZ(i,a.getZ(i)*(.12+.88*k))}
+    g.computeVertexNormals();return g})();
+  const film=new THREE.MeshPhysicalMaterial({color:'#ffffff',transparent:true,opacity:.16,roughness:.08,clearcoat:1,clearcoatRoughness:.05,specularIntensity:1,envMapIntensity:2.2,side:THREE.DoubleSide,depthWrite:false});
+  const sealMat=new THREE.MeshStandardMaterial({color:'#f7f4ee',roughness:.6,transparent:true,opacity:.82});sealMat.onBeforeCompile=grainShader;sealMat.customProgramCacheKey=()=>'grainseal';
+  const sealGeo=new RoundedBoxGeometry(1.74,.26,.07,2,.02),cubeS=.4;
+  function labelTex(f){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');
+    x.fillStyle='#fbf8f1';x.fillRect(0,0,512,256);x.fillStyle='#d23a24';x.fillRect(0,0,512,18);
+    x.fillStyle='#1b1519';x.fontStretch='expanded';x.font='800 66px Archivo';x.fillText(f.n.replace(' sirloin','').replace(' breast',''),28,112);
+    x.fillStyle='#62585e';x.font='500 30px "JetBrains Mono", monospace';x.fillText('18 × 20 mm · 144 g',28,170);x.fillText('cut 05:42 · keep ≤4 °C',28,214);
+    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+  const bcam=isoCam(1,1.42,1.02);const BAG={};
+  FOODS.forEach(f=>{const g=new THREE.Group();const R=rng([...f.id].reduce((a,c)=>a+c.charCodeAt(0),3));
+    // 18 cubes settled in the bottom of the bag: 3 across, 3 high, 2 deep
+    for(let yy=0;yy<3;yy++)for(let xx=0;xx<3;xx++)for(let zz=0;zz<2;zz++){const m=new THREE.Mesh(geo,materials(f,th.renderer));m.scale.setScalar(cubeS);
+      m.position.set((xx-1)*(cubeS+.03)+(R()-.5)*.04,.24+yy*(cubeS+.01),(zz-.5)*(cubeS+.02));m.rotation.set((R()-.5)*.12,(R()-.5)*.3,(R()-.5)*.12);m.castShadow=true;g.add(m)}
+    const bag=new THREE.Mesh(bagGeo,film);bag.position.y=1.02;g.add(bag);
+    const seal=new THREE.Mesh(sealGeo,sealMat);seal.position.y=2.02;g.add(seal);
+    const lab=new THREE.Mesh(new THREE.PlaneGeometry(1.05,.525),new THREE.MeshStandardMaterial({map:labelTex(f),roughness:.8}));lab.position.set(0,1.62,.36);lab.rotation.x=-.12;g.add(lab);
+    g.rotation.y=Math.PI/4;th.scene.add(g);th.renderer.render(th.scene,bcam);BAG[f.id]=tc.toDataURL('image/png');th.scene.remove(g)});
+  FOODS.forEach((f,i)=>{html+=cardHTML(f,i,BAG[f.id])});
   track.innerHTML=html+endCard;window.__sizeHz&&window.__sizeHz();
 
 
@@ -848,7 +1256,21 @@ if(webgl){
     {n:'Chicken, cucumber, apple',m:'7 min · lunch box',it:[['chicken',12],['cuc',9],['apple',6]]},
     {n:'Kids’ snack, quartered',m:'0 min · under-fours: cut each cube in 4',it:[['apple',4],['melon',4],['cuc',4]]}];
   const rg=document.getElementById('rgrid');
-  rg.innerHTML=RECIPES.map((r,i)=>{const tot=r.it.reduce((a,b)=>a+b[1],0);return `<article class="rc rise" data-speed="${[.04,-.06,.08,-.03,.05][i]}"><div class="num">${tot}</div><h3>${r.n}</h3><p class="meta">${r.m}</p><div class="rows">${r.it.map(([id,n])=>`<div class="r"><span>${n} × ${FB[id].n.toLowerCase().replace(' sirloin','').replace(' breast','')}</span><div class="cs">${Array.from({length:n},()=>`<img src="${TH[id]}" alt="">`).join('')}</div></div>`).join('')}</div></article>`}).join('')+`<p class="rnote rise">${RECIPES.reduce((a,r)=>a+r.it.reduce((x,y)=>x+y[1],0),0)} cubes, five meals, <span>zero scales.</span></p>`;
+  rg.innerHTML=RECIPES.map((r,i)=>{const tot=r.it.reduce((a,b)=>a+b[1],0),cols=Math.ceil(Math.sqrt(tot));const cubes=r.it.flatMap(([id,n])=>Array.from({length:n},()=>id));
+    const nm=id=>FB[id].n.toLowerCase().replace(' sirloin','').replace(' breast','');
+    return `<article class="rc"><header><h3 class="rc-t"><span>${r.n}</span></h3><p class="rc-tags">${r.m.split(' · ').map(t=>`<span>#${t}</span>`).join('')}</p></header>
+      <div class="rc-sq"><div class="rc-g" style="--c:${cols}">${cubes.map(id=>`<img src="${TH[id]}" alt="">`).join('')}</div></div>
+      <footer><div class="rc-n">${tot}<small>cubes</small></div><ul>${r.it.map(([id,n])=>`<li><b>${n}</b> ${nm(id)}</li>`).join('')}</ul></footer></article>`}).join('');
+  {const rp=document.getElementById('rprev'),rn=document.getElementById('rnext'),rb=document.getElementById('rbar'),rc=document.getElementById('rcount'),n=RECIPES.length;
+   const step=()=>{const c=rg.querySelector('.rc');return c?c.offsetWidth+24:320};
+   rp.onclick=()=>rg.scrollBy({left:-step(),behavior:'smooth'});rn.onclick=()=>rg.scrollBy({left:step(),behavior:'smooth'});
+   const upd=()=>{const m=rg.scrollWidth-rg.clientWidth,k=m>0?rg.scrollLeft/m:0;rb.style.transform=`scaleX(${.2+k*.8})`;rc.textContent=String(1+Math.round(k*(n-1))).padStart(2,'0')+' / '+String(n).padStart(2,'0')};
+   rg.addEventListener('scroll',upd,{passive:true});upd();
+   // drag to scroll with a mouse
+   let dx=null,sl=0;rg.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=e.clientX;sl=rg.scrollLeft;rg.classList.add('drag')});
+   addEventListener('pointermove',e=>{if(dx!==null)rg.scrollLeft=sl-(e.clientX-dx)});addEventListener('pointerup',()=>{dx=null;rg.classList.remove('drag')});
+   // carousel entrance: cards slide in from the right, one after another
+   new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){rg.classList.add('in');o.disconnect()}},{threshold:.2}).observe(rg)}
   rg.querySelectorAll('.rise').forEach(e=>window.__io&&window.__io.observe(e));
   const LOG=[
     {t:'05:00',f:'FIG. 01',n:'Crates in',p:'412 kg whole produce, 1 to 4 °C. Sirloin from Ireland, kiwi from Italy.',img:'kiwi',c:'',x:2,y:6,r:-4},
@@ -858,8 +1280,8 @@ if(webgl){
     {t:'07:30',f:'FIG. 05',n:'Boxed',p:'144 to a tray, 3 trays to a box. Sealed at 2 °C.',img:'orange',c:'',x:44,y:46,r:-6},
     {t:'THU 08:00',f:'FIG. 06',n:'Your door',p:'A box, a broth, a cut record. Nothing to weigh.',img:'melon',c:'t',x:70,y:52,r:4}];
   const bd=document.getElementById('board');
-  bd.innerHTML=LOG.map((l,i)=>`<div class="lc ${l.c}" data-r="${l.r}" style="left:${l.x}%;top:${l.y}%;rotate:${l.r}deg;transition-delay:${i*.12}s,${i*.12}s,${i*.12}s"><div class="hd"><span>${l.t}</span><span>${l.f}</span></div><img src="${TH[l.img]}" alt=""><h3>${l.n}</h3><p>${l.p}</p></div>`).join('');
-  if(innerWidth<860)bd.querySelectorAll('.lc').forEach((c,i)=>{c.style.left=(i%2?38:2)+'%';c.style.top=(i*15)+'%'});
+  bd.innerHTML=LOG.map((l,i)=>`<div class="lc ${l.c}" data-r="${l.r}" style="left:${l.x}%;top:${l.y}%;rotate:${l.r}deg" data-k="${[...LOG].sort((a,b)=>a.x-b.x).indexOf(l)}"><div class="hd"><span>${l.t}</span><span>${l.f}</span></div><img src="${TH[l.img]}" alt=""><h3>${l.n}</h3><p>${l.p}</p></div>`).join('');
+  if(innerWidth<860)bd.querySelectorAll('.lc').forEach((c,i)=>{c.style.left=(i%2?52:2)+'%';c.style.top=(i*14+2)+'%';c.dataset.k=i});window.__logScrub&&window.__logScrub()
 
 
   /* ---------- cook clock ---------- */
@@ -876,7 +1298,9 @@ if(webgl){
     ckdone.classList.toggle('on',p>=1)}
   addEventListener('scroll',clockTick,{passive:true});addEventListener('resize',clockTick);clockTick();
 
+  function lazy(el,fn){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();fn()}},{rootMargin:'150% 0px'});o.observe(el)}
   /* ---------- the split: sirloin block -> 3 slices -> 27 cubes ---------- */
+  lazy(document.getElementById('split'),()=>{
   const exSec=document.getElementById('split'),exStage=document.getElementById('exstage'),tags=document.getElementById('extags');
   const ecv=document.createElement('canvas');exStage.prepend(ecv);
   let EW=exStage.clientWidth,EH=exStage.clientHeight;
@@ -899,65 +1323,206 @@ if(webgl){
   const exn=document.getElementById('exn'),exl=document.getElementById('exl'),ph=[...document.querySelectorAll('#phase p')];
   const ev=new THREE.Vector3();const eproj=o=>{ev.setFromMatrixPosition(o.matrixWorld);ev.y+=.5;ev.project(ecam);return[(ev.x+1)/2*EW,(1-ev.y)/2*EH]};
   let exVis=false;new IntersectionObserver(e=>{const was=exVis;exVis=e[0].isIntersecting;if(exVis&&!was)requestAnimationFrame(exLoop)}).observe(exSec);
-  addEventListener('resize',()=>{EW=exStage.clientWidth;EH=exStage.clientHeight;E.renderer.setSize(EW,EH,false);ecam=isoCam(EW/EH,espan(),ety())});
-  let ep=0;
+  addEventListener('resize',()=>{EW=exStage.clientWidth;EH=exStage.clientHeight;E.renderer.setSize(EW,EH,false);exDone=false;ecam=isoCam(EW/EH,espan(),ety())});
+  let ep=0,exDone=false;
   function exLoop(now){if(!exVis)return;
-    const r=exSec.getBoundingClientRect(),target=reduce?1:Math.min(1,Math.max(0,(64-r.top)/Math.max(1,r.height-innerHeight+64)));ep+=(target-ep)*.14;const p=ep;
+    const r=exSec.getBoundingClientRect(),target=reduce?1:Math.min(1,Math.max(0,(64-r.top)/Math.max(1,r.height-innerHeight+64)));if(exDone&&Math.abs(target-ep)<.0003){requestAnimationFrame(exLoop);return}exDone=true;ep+=(target-ep)*.14;const p=ep;
     const a=sh(.1,.36,p),b=sh(.42,.78,p),fl=reduce?0:Math.sin(now/1100);
-    eg.rotation.y=-.35+p*.9;
-    block.visible=p<.1;slabs.forEach((m,i)=>{m.visible=p>=.1&&p<.42;m.position.set(0,.5+i+a*(i*.9+.5),0);m.rotation.y=a*(i-1)*.12});
+    eg.rotation.y=-.2+p*.35;
+    block.visible=p<.1;slabs.forEach((m,i)=>{m.visible=p>=.1&&p<.42;m.position.set(0,.5+i+a*(i*.9+.5),0);m.rotation.y=0});
     for(const c of ec){c.m.visible=p>=.42;const sy=.5+c.y+a*(c.y*.9+.5);const k=1+b*.95;
-      c.m.position.set(c.x*k+c.jx*b,sy+b*c.jy*.5+fl*.04*b*(c.y+1),c.z*k+c.jz*b);c.m.rotation.set(c.rx*b,a*(c.y-1)*.12+c.ry*b,c.rz*b);
+      c.m.position.set(c.x*k,sy,c.z*k);c.m.rotation.set(0,0,0);
       if(c.rej){c.m.scale.setScalar(1-b*.05)}}
     const n=p<.1?1:p<.42?3:27;exn.textContent=n;exl.textContent=n===1?'piece':n===3?'slices':'cubes';
     ph.forEach((e,i)=>e.classList.toggle('on',i===(p<.1?0:p<.42?1:2)));
     E.renderer.render(E.scene,ecam);
     eg.updateMatrixWorld(true);
-    tagEls.forEach((t,i)=>{let o,show;if(i<3){o=slabs[i];show=p>.2&&p<.42}else{const c=ec[cubeTagIdx[i-3]];o=c.m;show=b>.55+((i-3)%6)*.05}
+    if(0)tagEls.forEach((t,i)=>{let o,show;if(i<3){o=slabs[i];show=p>.2&&p<.42}else{const c=ec[cubeTagIdx[i-3]];o=c.m;show=b>.55+((i-3)%6)*.05}
       if(show){const [x,y]=eproj(o);t.style.left=x+'px';t.style.top=y+'px'}t.classList.toggle('on',!!show)});
     requestAnimationFrame(exLoop)}
   requestAnimationFrame(exLoop);
+  });
 
   // squares built from cubes, one per plan
   const mixSq=['kiwi','orange','melon','pine','carrot','beet','salmon','apple','cuc','beef','onion','chicken'];
   for(const im of document.querySelectorAll('.plan .sq')){const n=+im.dataset.sq,sc=2.6/n,gp=sc*1.02;const grp=new THREE.Group();
     for(let r=0;r<n;r++)for(let c=0;c<n;c++){const f=FB[mixSq[(r+c*2+(r>>1))%(n===6?9:12)]];const m=new THREE.Mesh(geo,materials(f,th.renderer));m.scale.setScalar(sc*.98);m.position.set((c-(n-1)/2)*gp,sc/2,(r-(n-1)/2)*gp);m.castShadow=true;grp.add(m)}
     th.scene.add(grp);th.renderer.render(th.scene,isoCam(1,1.6,.1));im.src=tc.toDataURL('image/png');th.scene.remove(grp)}
-  th.renderer.dispose();
 
-  /* ---------- live box: closed, lid lifts off, cubes hop, then the plans print ---------- */
-  const bl=document.getElementById('boxlive'),bcv=document.createElement('canvas');bl.append(bcv);
-  let BW=bl.clientWidth,BH=bl.clientHeight;const B=setup(bcv,BW,BH);const bcam=isoCam(BW/BH,1.95,.5);
+  // merch renders (same offscreen renderer, before it is released)
+  {const scn=th.scene,mcam=isoCam(1,1.05,.55),out={};
+   const metal=new THREE.MeshStandardMaterial({color:'#c9ccd1',metalness:1,roughness:.32});metal.onBeforeCompile=grainShader;metal.customProgramCacheKey=()=>'grainmetal';
+   const cvs=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
+   const shot=(g,cam)=>{scn.add(g);th.renderer.render(scn,cam||mcam);const u=tc.toDataURL('image/png');scn.remove(g);return u};
+   // the gauge: steel cube + ring
+   {const g=new THREE.Group();const engr=cvs(256,256,(x,w)=>{x.fillStyle='#c9ccd1';x.fillRect(0,0,w,w);x.fillStyle='#6d7178';x.font='700 70px "JetBrains Mono",monospace';x.textAlign='center';x.fillText('20.0',w/2,w/2+24)});
+    const m=new THREE.MeshStandardMaterial({color:'#ffffff',map:engr,metalness:1,roughness:.3});m.onBeforeCompile=grainShader;m.customProgramCacheKey=()=>'grainmetal2';
+    const c=new THREE.Mesh(new RoundedBoxGeometry(1,1,1,4,.06),[metal,metal,metal,metal,m,metal]);c.position.y=.5;c.castShadow=true;g.add(c);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(.42,.05,16,48),metal);ring.position.set(-.5,1.25,-.5);ring.rotation.set(.3,.8,.6);ring.castShadow=true;g.add(ring);
+    const link=new THREE.Mesh(new THREE.TorusGeometry(.12,.03,12,24),metal);link.position.set(-.42,1.0,-.42);link.rotation.y=.8;g.add(link);
+    g.rotation.y=.25;out.gauge=shot(g)}
+   // dinner dice: one food per face
+   {const ids=['kiwi','orange','melon','salmon','beet','pine'];const mats=ids.map(id=>materials(FB[id],th.renderer)[2]);
+    const g=new THREE.Group();const d=new THREE.Mesh(new RoundedBoxGeometry(1,1,1,6,.16),mats);d.position.y=.62;d.rotation.set(.5,.6,.25);d.castShadow=true;g.add(d);out.dice=shot(g)}
+   // grid board: oak with a burned 20 mm grid, three cubes on top
+   {const wood=cvs(1024,768,(x,w,h)=>{x.fillStyle='#d9a96b';x.fillRect(0,0,w,h);for(let i=0;i<90;i++){x.strokeStyle=`rgba(${120+Math.random()*40|0},70,30,${.08+Math.random()*.12})`;x.lineWidth=1+Math.random()*3;x.beginPath();const y=Math.random()*h;x.moveTo(0,y);for(let k=0;k<=10;k++)x.lineTo(k*w/10,y+Math.sin(k+i)*6);x.stroke()}
+      x.strokeStyle='rgba(70,35,10,.55)';x.lineWidth=2;for(let gx=64;gx<w;gx+=64){x.beginPath();x.moveTo(gx,40);x.lineTo(gx,h-40);x.stroke()}for(let gy=40;gy<h;gy+=64){x.beginPath();x.moveTo(40,gy);x.lineTo(w-40,gy);x.stroke()}});
+    const bm=new THREE.MeshStandardMaterial({map:wood,roughness:.8});bm.onBeforeCompile=grainShader;bm.customProgramCacheKey=()=>'grainwood';
+    const g=new THREE.Group();const bd=new THREE.Mesh(new RoundedBoxGeometry(2.4,.16,1.8,3,.05),bm);bd.position.y=.08;bd.castShadow=true;bd.receiveShadow=true;g.add(bd);
+    [['carrot',-.5,.1],['kiwi',.05,-.3],['beef',.5,.35]].forEach(([id,x,z])=>{const m=new THREE.Mesh(geo,materials(FB[id],th.renderer));m.scale.setScalar(.36);m.position.set(x,.16+.18,z);m.rotation.y=Math.random();m.castShadow=true;g.add(m)});
+    out.board=shot(g,isoCam(1,1.15,.2))}
+   // 144 tote: canvas bag printed with a 12x12 tray
+   {const cols=['#86ad21','#f78f1e','#ec6e3f','#e5404f','#8e1f5a','#f3c93e','#e8701a','#ecbcaa','#9a1f31','#f3e9c3','#9c5a8a','#cfe3a8'];
+    const pr=cvs(768,896,(x,w,h)=>{x.fillStyle='#efe6d2';x.fillRect(0,0,w,h);const s=40,ox=(w-12*s)/2,oy=150;for(let r=0;r<12;r++)for(let c=0;c<12;c++){x.fillStyle=cols[(r*5+c*7+(r>>2))%12];x.fillRect(ox+c*s+2,oy+r*s+2,s-4,s-4)}
+      x.fillStyle='#1b1519';x.font='120px Blocky';x.textAlign='center';x.fillText('ISOCUT',w/2,h-90)});
+    const tm=new THREE.MeshStandardMaterial({map:pr,roughness:.95});tm.onBeforeCompile=grainShader;tm.customProgramCacheKey=()=>'graintote';
+    const side=new THREE.MeshStandardMaterial({color:'#e3d8c1',roughness:.95});
+    const g=new THREE.Group();const bag=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.85,.12),[side,side,side,side,tm,side]);bag.position.y=.95;bag.castShadow=true;g.add(bag);
+    const hm=new THREE.MeshStandardMaterial({color:'#e3d8c1',roughness:.95});[-.38,.38].forEach(x=>{const h=new THREE.Mesh(new THREE.TorusGeometry(.32,.04,10,32,Math.PI),hm);h.position.set(x,1.86,0);g.add(h)});
+    g.rotation.y=Math.PI/4;out.tote=shot(g,isoCam(1,1.25,.95))}
+   document.querySelectorAll('.mi[data-m]').forEach(el=>{const u=out[el.dataset.m];if(u)el.innerHTML=`<img src="${u}" alt="">`})}
+  th.renderer.dispose();th.renderer.forceContextLoss();
+
+  /* ---------- box scene, pinned and scrubbed by scroll:
+     close-up of the closed box -> lid lifts off -> cubes hop -> box pulls back -> plans print ---------- */
+  lazy(document.getElementById('plans'),()=>{
+  const bl=document.getElementById('boxlive'),bsec=document.getElementById('plans'),bcv=document.createElement('canvas');bl.append(bcv);
+  let BW=bl.clientWidth,BH=bl.clientHeight;const B=setup(bcv,BW,BH);let bcam=isoCam(BW/BH,1,.4);
   const bx=new THREE.Group();B.scene.add(bx);const sc=.34,g2=.39,mix=['kiwi','orange','melon','pine','carrot','beet','salmon','apple','cuc'],bc=[];
-  for(let r=0;r<6;r++)for(let c=0;c<6;c++){const f=FB[mix[(r*6+c*5+r)%9]];const m=new THREE.Mesh(geo,materials(f,B.renderer));m.scale.setScalar(sc);m.position.set((c-2.5)*g2,.1+sc/2,(r-2.5)*g2);m.castShadow=true;m.userData.d=(r+c)*45;bx.add(m);bc.push(m)}
+  for(let r=0;r<6;r++)for(let c=0;c<6;c++){const f=FB[mix[(r*6+c*5+r)%9]];const m=new THREE.Mesh(geo,materials(f,B.renderer));m.scale.setScalar(sc);m.position.set((c-2.5)*g2,.1+sc/2,(r-2.5)*g2);m.castShadow=true;m.userData.d=(r+c)/10;bx.add(m);bc.push(m)}
   const glass=new THREE.MeshPhysicalMaterial({color:'#ffffff',transmission:1,roughness:.45,thickness:.5,ior:1.45,clearcoat:.6,clearcoatRoughness:.3});
   const base=new THREE.Mesh(new RoundedBoxGeometry(2.7,.1,2.7,4,.04),new THREE.MeshPhysicalMaterial({color:'#f3efe8',roughness:.6}));base.position.y=.05;base.receiveShadow=true;bx.add(base);
-  const wallG=[[2.7,.62,.08,0,-1.31],[2.7,.62,.08,0,1.31],[.08,.62,2.7,-1.31,0],[.08,.62,2.7,1.31,0]];
-  wallG.forEach(([w,h,d,x,z])=>{const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,.03),glass);m.position.set(x,.41,z);bx.add(m)});
-  const lid=new THREE.Group();const lidTop=new THREE.Mesh(new RoundedBoxGeometry(2.78,.1,2.78,6,.05),glass);lid.add(lidTop);
-  const lidSkirt=[[2.78,.18,.06,0,-1.36],[2.78,.18,.06,0,1.36],[.06,.18,2.78,-1.36,0],[.06,.18,2.78,1.36,0]];lidSkirt.forEach(([w,h,d,x,z])=>{const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,2,.02),glass);m.position.set(x,-.08,z);lid.add(m)});
+  [[2.7,.62,.08,0,-1.31],[2.7,.62,.08,0,1.31],[.08,.62,2.7,-1.31,0],[.08,.62,2.7,1.31,0]].forEach(([w,h,d,x,z])=>{const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,.03),glass);m.position.set(x,.41,z);bx.add(m)});
+  const lid=new THREE.Group();lid.add(new THREE.Mesh(new RoundedBoxGeometry(2.78,.1,2.78,6,.05),glass));
+  [[2.78,.18,.06,0,-1.36],[2.78,.18,.06,0,1.36],[.06,.18,2.78,-1.36,0],[.06,.18,2.78,1.36,0]].forEach(([w,h,d,x,z])=>{const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,2,.02),glass);m.position.set(x,-.08,z);lid.add(m)});
   lid.position.y=.76;bx.add(lid);
-  let bt0=null,bvis=false,printed=false;const plansEl=document.getElementById('plans-list');
-  function bframe(now){if(!bvis)return;let k=0;if(bt0!==null)k=Math.min(1,(now-bt0)/1800);
-    const e=t=>1-Math.pow(1-t,3);const a1=e(Math.min(1,k/.45)),a2=e(Math.max(0,(k-.3)/.7));
-    lid.position.set(-a2*3.4,.76+a1*.9,a2*1.2);lid.visible=a2<.98;lid.rotation.set(a2*.5,0,-a1*.35-a2*.25);
-    for(const m of bc){const h=bt0===null?0:Math.max(0,Math.sin(Math.min(1,Math.max(0,(now-bt0-900-m.userData.d)/420))*Math.PI));m.position.y=.1+sc/2+h*.35;m.rotation.y=h*.6}
+  addEventListener('resize',()=>{BW=bl.clientWidth;BH=bl.clientHeight;B.renderer.setSize(BW,BH,false);bDone=false});
+  let bvis=false,bp=0,bDone=false;
+  const bsm=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+  const rightV=new THREE.Vector3(1,0,-1).normalize(),backV=new THREE.Vector3(-1,0,-1).normalize();
+  new IntersectionObserver(es=>{const was=bvis;bvis=es[0].isIntersecting;if(bvis&&!was)requestAnimationFrame(bframe)}).observe(bl);
+  function bframe(now){if(!bvis)return;
+    const r=bsec.getBoundingClientRect(),tp=reduce?1:Math.min(1,Math.max(0,(64-r.top)/Math.max(1,r.height-innerHeight+64)));if(bDone&&Math.abs(tp-bp)<.0003){requestAnimationFrame(bframe);return}bDone=true;bp+=(tp-bp)*.12;const p=bp;
+    const mobile=BW/BH<1,asp=BW/BH;
+    // 1 lid: lifts (.12-.3) then slides away (.24-.42)
+    const a1=bsm((p-.12)/.18),a2=bsm((p-.24)/.18);
+    lid.position.set(-a2*3.6,.76+a1*.9,a2*1.4);lid.rotation.set(a2*.5,0,-a1*.3-a2*.2);lid.visible=a2<.99;
+    // 2 cubes hop in a wave (.34-.56)
+    for(const m of bc){const h=Math.max(0,Math.sin(bsm((p-.34-m.userData.d*.12)/.1)*Math.PI));m.position.y=.1+sc/2+h*.4;m.rotation.y=h*.5}
+    // 3 camera pulls back and the box moves aside (.56-.74)
+    const z=bsm((p-.56)/.18);
+    const span0=mobile?2.6:Math.max(1.25,2.4/asp),span1=mobile?4.4:2.5;
+    const span=span0+(span1-span0)*z;
+    bcam=isoCam(asp,span,.4);
+    if(mobile)bx.position.copy(backV).multiplyScalar(z*2.3);
+    else bx.position.copy(rightV).multiplyScalar(-z*span1*asp*.42);
     B.renderer.render(B.scene,bcam);
-    if(k>=.75&&!printed){printed=true;printPlans()}
-    if(bt0===null||now-bt0<900+11*45+600||k<1)requestAnimationFrame(bframe)}
-  new IntersectionObserver(es=>{bvis=es[0].isIntersecting;if(bvis){if(bt0===null)setTimeout(()=>{bt0=performance.now()},reduce?0:500);requestAnimationFrame(bframe)}},{threshold:.45}).observe(bl);
+    // 4 copy slides in, plans print (.7+)
+    requestAnimationFrame(bframe)}
+  });
+
+  // ---------- clear edition: giant type seen through crystal candy ----------
+  lazy(document.getElementById('clear'),()=>{const cl=document.getElementById('clearlive'),csec=document.getElementById('clear'),ccv=document.createElement('canvas');cl.append(ccv);
+  let CW=cl.clientWidth,CH=cl.clientHeight;const C=setup(ccv,CW,CH);C.renderer.shadowMap.enabled=false;if('transmissionResolutionScale' in C.renderer)C.renderer.transmissionResolutionScale=.6;C.scene.background=new THREE.Color('#140c17');C.scene.environmentIntensity=1;
+  C.scene.children.filter(o=>o.isMesh).forEach(o=>o.visible=false);
+  const rim=new THREE.DirectionalLight('#ffd9cc',2.4);rim.position.set(4,3,-6);C.scene.add(rim);
+  const rim2=new THREE.DirectionalLight('#cfe0ff',1.6);rim2.position.set(-6,2,-3);C.scene.add(rim2);
+  // the word, drawn on a canvas and placed behind the candy so the candy refracts it
+  const tc=document.createElement('canvas');tc.width=4096;tc.height=1024;const tx=tc.getContext('2d');
+  const ttex=new THREE.CanvasTexture(tc);ttex.colorSpace=THREE.SRGBColorSpace;ttex.anisotropy=8;
+  function drawWord(){tx.clearRect(0,0,4096,1024);tx.fontStretch='expanded';tx.font='700px Blocky';tx.textBaseline='middle';tx.textAlign='center';
+    tx.fillStyle='#f3eef1';tx.fillText('CLEAR',2048,560);ttex.needsUpdate=true}
+  drawWord();document.fonts.load('700px Blocky').then(drawWord);
+  const word=new THREE.Mesh(new THREE.PlaneGeometry(16,4),new THREE.MeshBasicMaterial({map:ttex,transparent:true,toneMapped:false}));word.position.set(0,.35,-2.6);C.scene.add(word);
+  const ccam=new THREE.PerspectiveCamera(30,CW/CH,.1,60);
+  const candyGeo=new RoundedBoxGeometry(1,1,1,8,.16),stickGeo=new THREE.CylinderGeometry(.045,.045,1.9,16);
+  const stickMat=new THREE.MeshStandardMaterial({color:'#f4efe6',roughness:.85});
+  const pops=['kiwi','orange','melon','pine','beet'].map((id,i)=>{const g=new THREE.Group();
+    const cm=new THREE.MeshPhysicalMaterial({color:'#ffffff',transmission:1,roughness:0,ior:1.5,thickness:1.1,dispersion:.8,clearcoat:1,clearcoatRoughness:0,specularIntensity:1,envMapIntensity:1.3});
+    const candy=new THREE.Mesh(candyGeo,cm);g.add(candy);
+    const fruit=new THREE.Mesh(geo,materials(FB[id],C.renderer));fruit.scale.setScalar(.5);fruit.rotation.set(.35,.6,.2);g.add(fruit);
+    const st=new THREE.Mesh(stickGeo,stickMat);st.position.y=-1.4;g.add(st);
+    g.userData={i,fruit,vy:0,y:7};C.scene.add(g);return g});
+  addEventListener('resize',()=>{CW=cl.clientWidth;CH=cl.clientHeight;C.renderer.setSize(CW,CH,false)});
+  const clhead=document.getElementById('clhead'),clno=document.getElementById('clno'),line=document.getElementById('clline');let cvis=false,cp=0,last=0;
+  const csm=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+  // drop-in with a springy bounce: each candy falls in on its turn and settles
+  const ORDER=[2,1,3,0,4];
+  new IntersectionObserver(es=>{const was=cvis;cvis=es[0].isIntersecting;if(cvis&&!was){last=0;requestAnimationFrame(cframe)}}).observe(cl);
+  function cframe(now){if(!cvis)return;const t=now/1000,dt=Math.min(.05,last?t-last:.016);last=t;
+    const r=csec.getBoundingClientRect(),tp=reduce?1:Math.min(1,Math.max(0,(64-r.top)/Math.max(1,r.height-innerHeight+64)));cp+=(tp-cp)*.1;const p=cp;
+    const mobile=CW/CH<1;ccam.aspect=CW/CH;
+    csec.classList.toggle('on',p>.26);csec.classList.toggle('buy',p>.6);const hd=csm(p/.2);clhead.style.opacity=1-hd;word.material.opacity=csm((p-.12)/.14);clhead.style.transform=`translate(-50%,-50%) scale(${1-hd*.25})`;
+    // the word slides and the line of copy widens as you scroll
+    word.position.x=(.5-p)*(mobile?6:2.6);word.scale.setScalar(mobile?.62:1);word.position.y=mobile?1.7:.35;
+    line.style.fontVariationSettings=`"wdth" ${Math.round(62+63*csm(p/.6))}`;
+    // camera: wide row, then pushes in on the middle candy
+    const z=csm((p-.55)/.35);
+    ccam.position.set(Math.sin(p*1.4-.7)*1.2,.5+z*.1,(mobile?15:9.2)-z*(mobile?3.5:4.6));ccam.lookAt(0,mobile?1:.15,0);
+    if(mobile)ccam.setViewOffset(CW,CH,0,CH*.06,CW,CH);else ccam.clearViewOffset();ccam.updateProjectionMatrix();
+    pops.forEach(g=>{const i=g.userData.i,o=ORDER.indexOf(i),u=g.userData;
+      const arr=p>.2+o*.06;const ty=arr?(mobile?(i%2?.2:1.7):(i===2?.25:(i%2?-.05:.1))):7;
+      // spring toward the target height
+      u.vy+=((ty-u.y)*90-u.vy*9)*dt;u.y+=u.vy*dt;
+      const x=mobile?(i-2)*.95:(i-2)*1.55*(1+z*.25);
+      g.position.set(x,u.y+Math.sin(t*1.1+i)*.05,(i===2?.7:-Math.abs(i-2)*.25)+(i===2?z*.4:-z*.6));
+      g.rotation.set(.1*Math.sin(t*.7+i)+Math.min(.6,Math.abs(u.vy)*.05),.7+i*.5+t*.35+p*3,(i-2)*.06);
+      g.scale.setScalar((mobile?.8:1)*(i===2?1.25:1))});
+    clno.textContent=String(Math.max(1,Math.round(p*147))).padStart(3,'0');
+    C.renderer.render(C.scene,ccam);requestAnimationFrame(cframe)}});
+
+}else{
+  document.getElementById('clear').classList.add('on','buy');
+  stage.innerHTML='<p style="padding:40px;color:var(--mute)">The 3D cubes need WebGL, which is turned off in this browser.</p>';
+  track.innerHTML=FOODS.map((f,i)=>cardHTML(f,i,'')).join('')+endCard;window.__sizeHz&&window.__sizeHz();
+}
+</script>
+<script>
+/* box copy: revealed by scroll position alone, so it shows even without WebGL */
+(()=>{const bsec=document.getElementById('plans'),plansEl=document.getElementById('plans-list'),cp=document.getElementById('bxcopy');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let printed=false;
   function printPlans(){plansEl.classList.add('go');
     plansEl.querySelectorAll('.plan').forEach((pl,pi)=>{const d0=pi*700;const h=pl.querySelector('[data-type]'),full=h.textContent;h.textContent='';
       setTimeout(()=>{h.classList.add('typing');let i=0;const iv=setInterval(()=>{h.textContent=full.slice(0,++i);if(i>=full.length){clearInterval(iv);setTimeout(()=>h.classList.remove('typing'),500)}},55)},d0+500);
       const ro=pl.querySelector('.roll'),to=+ro.dataset.to;setTimeout(()=>{let n=0;const iv=setInterval(()=>{n++;ro.textContent='€'+(n<14?Math.floor(Math.random()*90+1):to);if(n>=14)clearInterval(iv)},55)},d0+700);
       pl.querySelectorAll('li').forEach((li,j)=>setTimeout(()=>li.classList.add('on'),d0+1300+j*220));
       setTimeout(()=>pl.querySelector('.btn').classList.add('on'),d0+2100)})}
-  if(reduce){plansEl.classList.add('go');plansEl.querySelectorAll('li,.btn').forEach(e=>e.classList.add('on'))}
-
-}else{
-  stage.innerHTML='<p style="padding:40px;color:var(--mute)">The 3D cubes need WebGL, which is turned off in this browser.</p>';
-  track.innerHTML=FOODS.map((f,i)=>cardHTML(f,i,'')).join('')+endCard;window.__sizeHz&&window.__sizeHz();
-}
+  if(reduce){bsec.classList.add('rev');plansEl.classList.add('go');plansEl.querySelectorAll('li,.btn').forEach(e=>e.classList.add('on'))}
+  function fit(){cp.style.setProperty('--s',1);if(reduce)return;const pin=bsec.querySelector('.pin').clientHeight,h=cp.offsetHeight,room=pin-(innerWidth<=860?28:48);cp.style.setProperty('--s',Math.min(1,room/h).toFixed(3))}
+  function chk(){const r=bsec.getBoundingClientRect(),p=Math.min(1,Math.max(0,(64-r.top)/Math.max(1,r.height-innerHeight+64)));
+    bsec.classList.toggle('rev',p>.62||r.top<-r.height+innerHeight*.9);if((p>.64||r.bottom<innerHeight)&&!printed){printed=true;printPlans()}}
+  fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+  if(!reduce){addEventListener('scroll',chk,{passive:true});chk()}
+})();
+</script>
+<script>
+/* header logo: an iso cube made of 8 small cubes that cycles through variations */
+(()=>{const sv=document.getElementById('logocube');if(!sv)return;const NS='http://www.w3.org/2000/svg';
+  const P=(a,b,c)=>[(a-b)*.866,(a+b)*.5-c];const pts=a=>a.map(q=>P(...q).map(v=>v.toFixed(3)).join(',')).join(' ');
+  const cells=[];for(let k=0;k<2;k++)for(let j=0;j<2;j++)for(let i=0;i<2;i++)cells.push([i,j,k]);
+  cells.sort((a,b)=>(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2]));
+  const sh=(c,f)=>{const n=parseInt(c.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.min(255,r*f)|0;g=Math.min(255,g*f)|0;b=Math.min(255,b*f)|0;return'#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)};
+  const G=cells.map(([i,j,k])=>{const g=document.createElementNS(NS,'g');const o=[i-1,j-1,k-1];
+    const top=document.createElementNS(NS,'polygon'),fi=document.createElementNS(NS,'polygon'),fj=document.createElementNS(NS,'polygon');
+    top.setAttribute('points',pts([[o[0],o[1],o[2]+1],[o[0]+1,o[1],o[2]+1],[o[0]+1,o[1]+1,o[2]+1],[o[0],o[1]+1,o[2]+1]]));
+    fi.setAttribute('points',pts([[o[0]+1,o[1],o[2]],[o[0]+1,o[1]+1,o[2]],[o[0]+1,o[1]+1,o[2]+1],[o[0]+1,o[1],o[2]+1]]));
+    fj.setAttribute('points',pts([[o[0],o[1]+1,o[2]],[o[0]+1,o[1]+1,o[2]],[o[0]+1,o[1]+1,o[2]+1],[o[0],o[1]+1,o[2]+1]]));
+    g.append(top,fi,fj);sv.append(g);return{g,i,j,k,top,fi,fj}});
+  const FOOD=['#d23a24','#86ad21','#f78f1e','#ec6e3f','#e5404f','#8e1f5a','#f3c93e','#2350ff'];
+  const paint=(c,col)=>{c.top.style.fill=sh(col,1.25);c.fi.style.fill=sh(col,.78);c.fj.style.fill=col};
+  const V=[
+    c=>({gap:0,col:'#d23a24'}),                                   // solid tomato cube
+    c=>({gap:.38,col:'#d23a24'}),                                 // cut into 8
+    c=>({gap:.38,col:FOOD[(c.i+c.j*2+c.k*4)%8]}),                 // 8 foods
+    c=>({gap:0,col:c.k?'#86ad21':'#f3c93e',lift:c.k?.35:0}),      // two layers, top lifted
+    c=>({gap:.1,col:'#ec6e3f',hide:c.i&&c.j&&c.k}),               // a bite out of the corner
+    c=>({gap:0,col:c.i?'#e5404f':'#8e1f5a',slide:c.i?.45:0}),     // sliced in half
+    c=>({gap:.6,col:'#2350ff',hide:(c.i+c.j+c.k)%2})              // checkerboard, exploded
+  ];
+  let n=0;function show(){const f=V[n%V.length];G.forEach(c=>{const v=f(c);const e=[c.i-.5,c.j-.5,c.k-.5].map(t=>t*v.gap);const [x,y]=P(e[0]+(v.slide||0),e[1],e[2]+(v.lift||0));
+    c.g.style.transform=`translate(${x.toFixed(3)}px,${y.toFixed(3)}px)`;c.g.style.opacity=v.hide?0:1;paint(c,v.col)});n++}
+  show();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  setInterval(()=>{if(!document.hidden)show()},1500)})();
 </script>
 </body>
 </html>
