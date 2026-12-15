@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>isocut · Food, cut to one size</title>
+<meta name="claude:search" content="Design-fiction landing page for isocut, an invented brand delivering fruit, vegetables and meat as exact 20 mm cubes. Rendered 3D food cubes, a range of twelve foods with cook times, three-step how it works, two plans and a short FAQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#f6f3ec;--paper:#fbfaf6;--ink:#1b1519;--mute:#5f565c;--line:#e3ddd3;--aub:#2a1530;--tom:#d23a24;--tomh:#b72e1a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-variation-settings:"wdth" 125;font-weight:800;line-height:1.02;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(44px,5.6vw,80px)}
+h2{font-size:clamp(34px,4.4vw,58px)}
+h3{font-size:20px;line-height:1.15}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(5vw,20px)}
+.band{padding-block:clamp(72px,10vw,140px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 26px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.p{background:var(--tom);border-color:var(--tom);color:#fff}
+.btn.p:hover{background:var(--tomh)}
+
+.fbar{background:var(--ink);color:#f3eef1;font-size:13px;text-align:center;padding:7px 16px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-variation-settings:"wdth" 125;font-size:23px;text-decoration:none;letter-spacing:-.02em}
+.logo i{width:18px;height:18px;background:var(--tom);display:block;box-shadow:inset -4px -4px 0 rgba(0,0,0,.18)}
+nav .links{display:flex;gap:24px;flex:1}
+nav .links a{text-decoration:none;color:var(--mute);font-size:16px}
+nav .links a:hover{color:var(--ink)}
+nav .btn{min-height:44px;padding:8px 18px;font-size:16px}
+@media(max-width:720px){nav .links{display:none}nav .wrap{justify-content:space-between}}
+
+/* hero */
+.hero{background:var(--bg);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:center;min-height:min(820px,calc(100vh - 100px));padding-block:24px 48px}
+.hero .lead{font-size:clamp(19px,1.7vw,23px);color:var(--mute);margin:24px 0 36px;max-width:24ch}
+.acts{display:flex;gap:14px;flex-wrap:wrap}
+.facts{display:flex;gap:36px;margin-top:48px;flex-wrap:wrap}
+.facts b{display:block;font-size:28px;font-variation-settings:"wdth" 125;line-height:1;font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:var(--mute)}
+.stage{position:relative;height:clamp(420px,52vw,760px);margin-right:calc(-1 * max(5vw,20px) - max(0px,(100vw - 1280px) / 2))}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.dim{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s}
+.dim.on{opacity:1}
+.dim svg{overflow:visible;position:absolute;left:0;top:0}
+.dim span{position:absolute;font-weight:700;font-size:15px;white-space:nowrap;transform:translateY(-50%);font-variant-numeric:tabular-nums}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:0}.stage{order:-1;height:84vw;max-height:560px;margin-inline:calc(-1 * max(5vw,20px))}.hero .lead{margin:16px 0 28px}.facts{margin-top:36px;gap:24px}.facts b{font-size:24px}}
+@media(max-width:600px){.dim{display:none}}
+
+/* range */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.head p{color:var(--mute);font-size:19px;max-width:32ch}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--paper);padding:14px 16px 18px;display:flex;flex-direction:column}
+.tile .im{aspect-ratio:1;display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .im{transform:translateY(-8px)}
+.tile img{width:100%;height:100%;object-fit:contain;display:block}
+.tile h3{font-size:16px;margin-top:4px}
+.tile p{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* strip */
+.dark{background:var(--aub);color:#f6eef3}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px;border-top:2px solid rgba(255,255,255,.9);padding-top:28px}
+.stats b{display:block;font-size:clamp(44px,5vw,72px);font-variation-settings:"wdth" 125;line-height:1;color:#ff9a86;font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:10px;font-size:18px;color:#d8c8d3;max-width:22ch}
+@media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr);gap:28px}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);margin-top:8px}
+.steps div{background:var(--paper);padding:32px 32px 36px 0}
+.steps div+div{padding-left:32px}
+.steps em{font-style:normal;display:block;font-size:15px;font-weight:700;color:var(--tom);margin-bottom:56px}
+.steps p{color:var(--mute);margin-top:10px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.steps div,.steps div+div{padding:24px 0}.steps em{margin-bottom:20px}}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.plan{background:var(--paper);border:2px solid var(--ink);padding:36px;display:flex;flex-direction:column;gap:18px}
+.plan.main{background:var(--ink);color:#f6eef3}
+.plan .price{font-size:clamp(44px,5vw,64px);font-variation-settings:"wdth" 125;font-weight:800;line-height:1}
+.plan .price small{font-size:18px;font-weight:600;font-variation-settings:"wdth" 100;opacity:.75}
+.plan ul{margin:0;padding:0;list-style:none}
+.plan li{padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.plan.main .btn{border-color:var(--tom)}
+.note{margin-top:20px;color:var(--mute);font-size:15px}
+@media(max-width:760px){.plans{grid-template-columns:minmax(0,1fr)}.plan{padding:28px}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:26px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--mute);max-width:56ch}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr);gap:24px}}
+
+footer{border-top:1px solid var(--line);padding-block:40px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+
+dialog{border:2px solid var(--ink);padding:32px;max-width:min(460px,calc(100vw - 32px));background:var(--paper);color:var(--ink);box-shadow:12px 12px 0 rgba(42,21,48,.2)}
+dialog::backdrop{background:rgba(19,11,20,.5)}
+dialog h3{font-size:24px;margin-bottom:10px}
+dialog p{color:var(--mute);margin-bottom:24px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="fbar">Design fiction: isocut is invented. Nothing here is for sale.</div>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>isocut</a>
+    <div class="links"><a href="#range">The range</a><a href="#how">How it works</a><a href="#plans">Pricing</a></div>
+    <a class="btn p" href="#plans">Choose a box</a>
+  </div>
+</nav>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">Food, cut to one size.</h1>
+      <p class="lead">Fruit, vegetables and meat in exact 20 mm cubes. Count it. Don’t weigh it.</p>
+      <div class="acts">
+        <a class="btn p" href="#plans">Choose a box</a>
+        <button class="btn" type="button" data-sim>Try 36 cubes for €6</button>
+      </div>
+      <div class="facts">
+        <div><b>20 mm</b><span>every cube</span></div>
+        <div><b>8 g</b><span>per cube</span></div>
+        <div><b>4–12 min</b><span>to cook</span></div>
+      </div>
+    </div>
+    <div class="stage" id="stage" role="img" aria-label="Twelve rendered food cubes on a pale surface: salmon, beef, chicken, kiwi, orange, watermelon, pineapple, apple, carrot, beetroot, red onion and cucumber.">
+      <div class="dim" id="dim"><svg id="dimsvg"></svg><span id="dimtxt">20 mm</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="range" aria-labelledby="h-range">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-range">Twelve foods.<br>One size.</h2>
+      <p>Same edge, same weight, so every recipe becomes a count.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band dark" aria-labelledby="h-same">
+  <div class="wrap">
+    <h2 id="h-same">Same size. Same heat.<br>Same minute.</h2>
+    <div class="stats">
+      <div><b>10 mm</b><span>from surface to centre, in every cube</span></div>
+      <div><b>0</b><span>knives, boards or scales needed</span></div>
+      <div><b>0.4 mm</b><span>most a cube can be off, checked on the line</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="head"><h2 id="h-how">How it works</h2></div>
+    <div class="steps">
+      <div><em>01</em><h3>Fill a tray</h3><p>144 cubes. Pick by the row.</p></div>
+      <div><em>02</em><h3>We cut at 5 a.m.</h3><p>Chilled and on your door by Thursday.</p></div>
+      <div><em>03</em><h3>Count, cook, eat</h3><p>Twelve cubes is a portion. No maths.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="plans" aria-labelledby="h-plans" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="head"><h2 id="h-plans">Pick a box</h2><p>Pause or cancel any week, until Tuesday 18:00.</p></div>
+    <div class="plans">
+      <div class="plan main">
+        <h3>Weekly Grid</h3>
+        <div class="price">€30 <small>/ week and up</small></div>
+        <ul><li>3 trays, 432 cubes</li><li>Your mix, changed any week</li><li>No minimum term</li></ul>
+        <button class="btn p" type="button" data-sim>Start my Grid</button>
+      </div>
+      <div class="plan">
+        <h3>Taste tray</h3>
+        <div class="price">€6 <small>once</small></div>
+        <ul><li>36 cubes, nine foods</li><li>No account, no subscription</li><li>Pay at the door</li></ul>
+        <button class="btn" type="button" data-sim>Order a taste tray</button>
+      </div>
+    </div>
+    <p class="note">Cubes cost about 2.3× the same food bought whole. You’re paying for the cutting.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-faq">
+  <div class="wrap faq">
+    <h2 id="h-faq">Questions</h2>
+    <div>
+      <details><summary>How long do cubes keep?</summary><p>72 hours in the fridge. Nothing is added, so eat the fruit first.</p></details>
+      <details><summary>Why 20 mm?</summary><p>Big enough to sear, small enough to cook through in under 12 minutes.</p></details>
+      <details><summary>Where do the offcuts go?</summary><p>Into the broth in your box, or compost. None of it goes to landfill.</p></details>
+      <details><summary>Is it safe for small children?</summary><p>A firm 20 mm cube is a choking size for under-fours. Quarter it first.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>isocut</a>
+    <p>A design fiction. Brand, prices and figures are invented. Cubes are real-time 3D renders.</p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <h3 id="dlg-h">This is a design fiction</h3>
+  <p>isocut isn’t a real company, so there’s nothing to order. Thanks for wanting a box.</p>
+  <form method="dialog"><button class="btn p">Close</button></form>
+</dialog>
+
+<script>
+document.querySelectorAll('[data-sim]').forEach(b=>b.addEventListener('click',()=>document.getElementById('dlg').showModal()));
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=512;
+
+/* ---------- procedural food textures ---------- */
+function rng(seed){let s=Math.abs(seed)%2147483647||1;return()=>{s=s*16807%2147483647;return(s-1)/2147483646}}
+function canvas(){const c=document.createElement('canvas');c.width=c.height=T;return c}
+function fill(x,c){x.fillStyle=c;x.fillRect(0,0,T,T)}
+function blotch(x,R,cols,n,r0,r1,a){for(let i=0;i<n;i++){const cx=R()*T,cy=R()*T,r=r0+R()*(r1-r0),c=cols[i%cols.length];const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,c);g.addColorStop(1,c+'00');x.globalAlpha=a;x.fillStyle=g;x.fillRect(cx-r,cy-r,r*2,r*2)}x.globalAlpha=1}
+function grain(x,R,amt){const d=x.getImageData(0,0,T,T),p=d.data;for(let i=0;i<p.length;i+=4){const n=(R()-.5)*amt;p[i]+=n;p[i+1]+=n;p[i+2]+=n}x.putImageData(d,0,0)}
+function line(x,pts,w,c,a,blur){x.save();x.filter=blur?`blur(${blur}px)`:'none';x.globalAlpha=a;x.strokeStyle=c;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)x.lineTo(pts[i][0],pts[i][1]);x.stroke();x.restore()}
+function ell(x,cx,cy,rx,ry,rot,c,a,blur){x.save();x.filter=blur?`blur(${blur}px)`:'none';x.globalAlpha=a;x.fillStyle=c;x.beginPath();x.ellipse(cx,cy,rx,ry,rot,0,Math.PI*2);x.fill();x.restore()}
+function rings(x,R,cx,cy,step,cols,w,wob,blur){for(let r=step*.6,k=0;r<T*2.2;r+=step*(.8+R()*.4),k++){x.save();x.filter=`blur(${blur}px)`;x.strokeStyle=cols[k%cols.length];x.lineWidth=w*(.7+R()*.6);x.globalAlpha=.85;x.beginPath();for(let a=0;a<=Math.PI*2+.01;a+=.02){const rr=r+Math.sin(a*3+k)*wob+Math.sin(a*7+k*2)*wob*.4;const px=cx+Math.cos(a)*rr,py=cy+Math.sin(a)*rr;a?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.restore()}}
+function walk(x,R,n,steps,w,c,a,blur,dir=0,spread=Math.PI){for(let i=0;i<n;i++){let px=R()*T,py=R()*T,an=dir+(R()-.5)*spread;const pts=[[px,py]];const s=steps*(.5+R());for(let k=0;k<s;k++){an+=(R()-.5)*.7;px+=Math.cos(an)*7;py+=Math.sin(an)*7;pts.push([px,py])}line(x,pts,w*(.4+R()),c,a,blur)}}
+
+const FOODS=[
+ {id:'salmon',n:'Salmon',t:'Cooks in 4 min',rough:.42,coat:.5},
+ {id:'beef',n:'Beef sirloin',t:'Cooks in 4 min',rough:.5,coat:.35},
+ {id:'chicken',n:'Chicken breast',t:'Cooks in 7 min',rough:.55,coat:.25},
+ {id:'kiwi',n:'Kiwi',t:'Eat raw',rough:.32,coat:.8},
+ {id:'orange',n:'Orange',t:'Eat raw',rough:.3,coat:.85},
+ {id:'melon',n:'Watermelon',t:'Eat raw',rough:.3,coat:.85},
+ {id:'pine',n:'Pineapple',t:'Eat raw or sear 3 min',rough:.38,coat:.7},
+ {id:'apple',n:'Apple',t:'Eat raw',rough:.4,coat:.5},
+ {id:'carrot',n:'Carrot',t:'Cooks in 9 min',rough:.45,coat:.45},
+ {id:'beet',n:'Beetroot',t:'Cooks in 12 min',rough:.35,coat:.6},
+ {id:'onion',n:'Red onion',t:'Cooks in 6 min',rough:.35,coat:.6},
+ {id:'cuc',n:'Cucumber',t:'Eat raw',rough:.3,coat:.8},
+];
+
+// face: 'end' (top), 'side', 'skin' (a side with peel)
+const DRAW={
+ salmon(x,R,f){fill(x,'#ec6e3f');blotch(x,R,['#f58a58','#de5a2c','#f27c4a'],40,60,160,.5);
+   const n=f==='end'?7:9;for(let i=-1;i<=n;i++){const y0=i*T/(n-1)+R()*14;const pts=[];for(let k=0;k<=24;k++){const xx=k*T/24;const yy=y0+(f==='end'?Math.sin(k/24*Math.PI)*-60:Math.abs(Math.sin(k/24*Math.PI*1.5))*38)+(R()-.5)*5;pts.push([xx,yy])}
+     line(x,pts,22,'#d14d22',.28,6);line(x,pts,6+R()*5,'#fff0e4',.9,1.4);line(x,pts.map(p=>[p[0],p[1]+5]),2,'#ffd4bd',.6,.6)}
+   grain(x,R,14)},
+ beef(x,R,f){fill(x,'#9a1f31');blotch(x,R,['#b3303f','#7a1626','#a52638','#8a1b2c'],50,40,140,.55);
+   for(let i=0;i<180;i++){const y=R()*T;line(x,[[0,y],[T,y+(R()-.5)*40]],1,'#5e0f1c',.12,0)}
+   walk(x,R,14,30,9,'#e7a9ad',.45,4,f==='end'?0:.2,f==='end'?6.28:1.2);walk(x,R,14,30,4,'#f3d6d4',.75,1.6,f==='end'?0:.2,f==='end'?6.28:1.2);walk(x,R,30,10,1.6,'#efc9c9',.5,.8);
+   for(let i=0;i<4;i++)ell(x,R()*T,R()*T,8+R()*18,4+R()*8,R()*3,'#f2dcd8',.7,4);grain(x,R,16)},
+ chicken(x,R,f){fill(x,'#ecbcaa');blotch(x,R,['#f4d2c3','#dea08c','#efc6b5'],40,60,180,.6);
+   if(f==='end'){for(let i=0;i<1400;i++)ell(x,R()*T,R()*T,1.2+R()*1.6,1+R(),0,R()<.5?'#e2a896':'#fbe6dc',.5,0)}
+   else for(let i=0;i<260;i++){const y=R()*T,a=(R()-.5)*.08;const pts=[];for(let k=0;k<=8;k++)pts.push([k*T/8,y+Math.sin(k+i)*3+k*T/8*a]);line(x,pts,1+R()*1.5,R()<.5?'#d99a87':'#fff0e8',.35,.4)}
+   grain(x,R,10)},
+ kiwi(x,R,f){fill(x,'#86ad21');blotch(x,R,['#9cc12f','#6f9419','#a6c83b'],40,40,140,.5);
+   const cx=T*.5,cy=T*.5;
+   if(f==='end'){const g=x.createRadialGradient(cx,cy,0,cx,cy,T*.55);g.addColorStop(0,'#eef0c6');g.addColorStop(.25,'#d7e68a');g.addColorStop(.34,'#a9cb3d');g.addColorStop(1,'#77a01b');x.fillStyle=g;x.globalAlpha=.9;x.fillRect(0,0,T,T);x.globalAlpha=1;
+     for(let i=0;i<90;i++){const a=i/90*6.283+R()*.05;line(x,[[cx+Math.cos(a)*50,cy+Math.sin(a)*50],[cx+Math.cos(a)*(250+R()*60),cy+Math.sin(a)*(250+R()*60)]],2+R()*2,'#e9f2b4',.35,1.2)}
+     for(let i=0;i<110;i++){const a=R()*6.283,r=T*(.16+R()*.08);const px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;ell(x,px,py,7,3.6,a,'#1c140b',.95,.5);ell(x,px-1.5,py-1.5,2,1,a,'#6b5a3a',.8,0)}
+     ell(x,cx,cy,T*.1,T*.09,0,'#f4f3d8',.95,6)}
+   else{const g=x.createLinearGradient(0,0,T,0);g.addColorStop(0,'#7aa21c');g.addColorStop(.38,'#a8c93e');g.addColorStop(.5,'#eef0c6');g.addColorStop(.62,'#a8c93e');g.addColorStop(1,'#7aa21c');x.fillStyle=g;x.globalAlpha=.85;x.fillRect(0,0,T,T);x.globalAlpha=1;
+     for(let i=0;i<90;i++){const s=R()<.5?-1:1,px=T*.5+s*T*(.12+R()*.06),py=R()*T;ell(x,px,py,3.4,7,R()*.4-.2,'#1c140b',.95,.5)}
+     for(let i=0;i<40;i++){const xx=R()*T;line(x,[[xx,0],[xx+(R()-.5)*20,T]],2,'#dfecaa',.25,1)}}
+   grain(x,R,12)},
+ orange(x,R,f){fill(x,'#f78f1e');
+   const cx=f==='end'?T*.45:T*.5,cy=f==='end'?T*.55:T*1.4;
+   for(let i=0;i<1500;i++){const a=R()*6.283,r=R()*T*1.3;const px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;if(px<-20||px>T+20||py<-20||py>T+20)continue;ell(x,px,py,f==='end'?10+R()*8:6+R()*4,f==='end'?4+R()*2:12+R()*8,f==='end'?a:(R()-.5)*.4,R()<.5?'#fdb040':'#f07c0e',.55,1.5)}
+   const segs=11;for(let i=0;i<segs;i++){const a=i/segs*6.283+R()*.1;line(x,[[cx,cy],[cx+Math.cos(a)*T*1.6,cy+Math.sin(a)*T*1.6]],4,'#fff2d6',.75,1.5)}
+   if(f==='end')ell(x,cx,cy,22,18,0,'#fff4de',.9,4);
+   blotch(x,R,['#ffc067','#e8760a'],20,40,120,.25);grain(x,R,10)},
+ melon(x,R,f){fill(x,'#e5404f');blotch(x,R,['#f25d6c','#d42c40','#ef5060'],50,40,140,.55);
+   for(let i=0;i<2600;i++)ell(x,R()*T,R()*T,1+R()*2.2,1+R()*2.2,0,R()<.6?'#ff9aa4':'#c42335',.35,0);
+   const ns=f==='end'?2:1;for(let i=0;i<ns;i++){const px=80+R()*350,py=80+R()*350,a=R()*3;ell(x,px,py,13,22,a,'#1a0f0c',1,.8);ell(x,px-4,py-6,3,6,a,'#7d5a4a',.8,1)}
+   grain(x,R,12)},
+ pine(x,R,f){fill(x,'#f3c93e');blotch(x,R,['#f8db6a','#e6b22a','#f5d055'],40,50,150,.5);
+   if(f==='end'){const cx=-T*.15,cy=-T*.1;for(let i=0;i<160;i++){const a=R()*1.6,r0=R()*T*.3;line(x,[[cx+Math.cos(a)*r0,cy+Math.sin(a)*r0],[cx+Math.cos(a)*T*1.5,cy+Math.sin(a)*T*1.5]],1.5+R()*2,R()<.5?'#d9a21f':'#fff0a6',.4,.8)}ell(x,cx,cy,T*.4,T*.4,0,'#f9e9a6',.9,10)}
+   else{for(let i=0;i<220;i++){const xx=R()*T;const pts=[];for(let k=0;k<=8;k++)pts.push([xx+Math.sin(k*.9+i)*4,k*T/8]);line(x,pts,1.5+R()*2.5,R()<.5?'#d9a21f':'#fff0a6',.45,.6)}if(f==='skin')line(x,[[0,0],[0,T]],40,'#f8e8a4',.9,8)}
+   grain(x,R,12)},
+ apple(x,R,f){fill(x,'#f3e9c3');blotch(x,R,['#f7f0d4','#e9dca8','#efe2b6'],40,60,180,.6);
+   for(let i=0;i<900;i++)ell(x,R()*T,R()*T,1+R()*1.5,1+R()*1.5,0,'#ddcc94',.5,0);
+   if(f==='end'){for(let i=0;i<10;i++){const a=i/10*6.283;ell(x,T*1.1+Math.cos(a)*T*.55,T*1.1+Math.sin(a)*T*.55,6,6,0,'#cdb979',.6,2)}}
+   if(f==='skin'){x.save();x.filter='blur(2px)';x.fillStyle='#a4161f';x.fillRect(0,-10,T,44);x.fillStyle='#d34a2e';x.globalAlpha=.6;x.fillRect(0,30,T,10);x.restore();for(let i=0;i<40;i++)ell(x,R()*T,4+R()*24,2,1,0,'#f2c66b',.7,0)}
+   grain(x,R,8)},
+ carrot(x,R,f){fill(x,'#e8701a');blotch(x,R,['#f08326','#d9600f'],40,50,140,.5);
+   if(f==='end'){const cx=T*.52,cy=T*.48;const g=x.createRadialGradient(cx,cy,0,cx,cy,T*.3);g.addColorStop(0,'#f7a64c');g.addColorStop(.75,'#f59a3c');g.addColorStop(1,'#f59a3c00');x.fillStyle=g;x.fillRect(0,0,T,T);
+     for(let i=0;i<60;i++){const a=i/60*6.283;line(x,[[cx+Math.cos(a)*20,cy+Math.sin(a)*20],[cx+Math.cos(a)*T*.75,cy+Math.sin(a)*T*.75]],1.5,'#ffd59a',.3,.8)}
+     x.save();x.filter='blur(3px)';x.strokeStyle='#d35a0a';x.globalAlpha=.6;x.lineWidth=5;x.beginPath();x.arc(cx,cy,T*.27,0,6.283);x.stroke();x.restore()}
+   else{const g=x.createLinearGradient(0,0,T,0);g.addColorStop(0,'#e5691500');g.addColorStop(.3,'#f59a3c');g.addColorStop(.7,'#f59a3c');g.addColorStop(1,'#e5691500');x.fillStyle=g;x.globalAlpha=.85;x.fillRect(0,0,T,T);x.globalAlpha=1;
+     for(let i=0;i<120;i++){const xx=R()*T;line(x,[[xx,0],[xx+(R()-.5)*14,T]],1+R()*2,R()<.5?'#ffc27a':'#c9540a',.3,.6)}}
+   grain(x,R,12)},
+ beet(x,R,f){fill(x,'#7a1548');if(f==='end')rings(x,R,T*.42,T*.58,30,['#a83a75','#5c0d35','#c04f8a'],9,4,2.5);else rings(x,R,T*.5,T*1.9,34,['#a83a75','#5c0d35','#c04f8a'],9,3,2.5);
+   blotch(x,R,['#8f1d58','#4f0a2d'],30,40,130,.3);grain(x,R,12)},
+ onion(x,R,f){fill(x,'#f7eff4');const cx=f==='end'?-T*.35:T*.5,cy=f==='end'?T*1.3:T*2.2;
+   for(let r=40,k=0;r<T*2.4;r+=52+R()*22,k++){x.save();x.filter='blur(5px)';x.strokeStyle='#cf8fc2';x.globalAlpha=.75;x.lineWidth=26;x.beginPath();x.arc(cx,cy,r+8,0,6.283);x.stroke();x.restore();
+     x.save();x.filter='blur(1.2px)';x.strokeStyle='#6e1f66';x.globalAlpha=.95;x.lineWidth=4+R()*5;x.beginPath();x.arc(cx,cy,r,0,6.283);x.stroke();x.restore()}
+   blotch(x,R,['#ffffff','#efdbe9'],30,40,120,.35);grain(x,R,8)},
+ cuc(x,R,f){fill(x,'#cddf86');blotch(x,R,['#dfeaa8','#b9d06c','#d6e597'],40,50,150,.55);
+   if(f==='end'){const cx=T*.55,cy=T*.45;ell(x,cx,cy,T*.3,T*.28,0,'#eef3cf',.85,18);for(let i=0;i<3;i++){const a=i/3*6.283+.5;for(let k=0;k<6;k++){const r=T*(.06+k*.035);ell(x,cx+Math.cos(a)*r,cy+Math.sin(a)*r,9,5,a,'#fbfbe8',.9,1);ell(x,cx+Math.cos(a)*r,cy+Math.sin(a)*r,4,2,a,'#c8d79b',.6,0)}}}
+   else{for(let i=0;i<40;i++){const xx=R()*T;line(x,[[xx,0],[xx,T]],3+R()*4,'#edf3cc',.35,2)}}
+   if(f==='skin'){x.save();x.filter='blur(2px)';const g=x.createLinearGradient(0,0,0,T);g.addColorStop(0,'#24461a');g.addColorStop(1,'#2f5a20');x.fillStyle=g;x.fillRect(T*.84,0,T*.2,T);x.restore();for(let i=0;i<14;i++){const y=R()*T;line(x,[[T*.86,y],[T,y+(R()-.5)*8]],3,'#6b8f3a',.6,1.2)}x.fillStyle='#b9cf74';x.globalAlpha=.6;x.fillRect(T*.8,0,T*.04,T);x.globalAlpha=1}
+   grain(x,R,10)},
+};
+const SKIN={apple:1,cuc:1,pine:1};
+
+function tex(f,face,seed,renderer){const c=canvas(),x=c.getContext('2d',{willReadFrequently:true});DRAW[f.id](x,rng(seed),face);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
+const matCache=new Map();
+function materials(f,renderer){const key=f.id+renderer.id;if(matCache.has(key))return matCache.get(key);
+  const seed=[...f.id].reduce((a,c)=>(a*31+c.charCodeAt(0))%2147483647,7);
+  const mk=(face,s)=>{const map=tex(f,face,s,renderer);return new THREE.MeshPhysicalMaterial({map,bumpMap:map,bumpScale:.6,roughness:f.rough,clearcoat:f.coat,clearcoatRoughness:.28,sheen:.25,sheenRoughness:.6,sheenColor:new THREE.Color('#ffffff')})};
+  const end=mk('end',seed),s1=mk('side',seed+1),s2=mk(SKIN[f.id]?'skin':'side',seed+2),s3=mk('side',seed+3);
+  const m=[s1,s3,end,end,s2,s1];matCache.set(key,m);return m} // +x,-x,+y,-y,+z,-z
+
+function shadowTex(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,8,64,64,64);g.addColorStop(0,'rgba(40,20,30,.5)');g.addColorStop(.5,'rgba(40,20,30,.22)');g.addColorStop(1,'rgba(40,20,30,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
+
+let rid=0;
+function setup(canvasEl,w,h,opts={}){
+  const renderer=new THREE.WebGLRenderer({canvas:canvasEl,antialias:true,alpha:true,preserveDrawingBuffer:!!opts.keep});renderer.id=rid++;
+  renderer.setPixelRatio(opts.dpr||Math.min(devicePixelRatio,2));renderer.setSize(w,h,false);
+  renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=.92;renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.42;
+  const key=new THREE.DirectionalLight('#fff6ea',2.6);key.position.set(-5,11,7);key.castShadow=true;
+  key.shadow.mapSize.set(2048,2048);key.shadow.radius=5;key.shadow.bias=-.0004;key.shadow.normalBias=.02;
+  Object.assign(key.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:1,far:30});scene.add(key);
+  const fillL=new THREE.DirectionalLight('#e6ecff',.5);fillL.position.set(8,4,-2);scene.add(fillL);
+  scene.add(new THREE.HemisphereLight('#ffffff','#e8dccb',.3));
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:.16}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+  return {renderer,scene}}
+
+const geo=new RoundedBoxGeometry(1,1,1,5,.07);
+const sTex=shadowTex();
+function cubeMesh(f,renderer){const g=new THREE.Group();const m=new THREE.Mesh(geo,materials(f,renderer));m.castShadow=true;m.receiveShadow=true;m.position.y=.5;g.add(m);
+  const s=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.7),new THREE.MeshBasicMaterial({map:sTex,transparent:true,depthWrite:false}));s.rotation.x=-Math.PI/2;s.position.y=.002;g.add(s);g.userData={cube:m,shadow:s};return g}
+
+function isoCam(aspect,span,ty=.4){const c=new THREE.OrthographicCamera(-span*aspect,span*aspect,span,-span,.1,100);c.position.set(10,8.2+ty,10);c.lookAt(0,ty,0);return c}
+
+const FB=Object.fromEntries(FOODS.map(f=>[f.id,f]));
+const stage=document.getElementById('stage');
+let webgl=false;try{webgl=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
+
+if(webgl){
+  /* ---------- hero ---------- */
+  const cv=document.createElement('canvas');stage.prepend(cv);
+  let W=stage.clientWidth,H=stage.clientHeight;
+  const {renderer,scene}=setup(cv,W,H);
+  const span=()=>Math.max(2.7,(W<600?3.7:3.6)/(W/H));
+  let cam=isoCam(W/H,span());
+  const world=new THREE.Group();world.position.set(-.2,0,.2);scene.add(world);
+  const order=['onion','pine','melon','salmon','cuc','orange','beef','kiwi','chicken','beet','apple','carrot'];
+  const gap=1.3,cubes=[];
+  order.forEach((id,i)=>{const r=Math.floor(i/4),c=i%4;const m=cubeMesh(FB[id],renderer);m.position.set((c-1.5)*gap,0,(r-1)*gap);m.userData.delay=(r+c)*110;world.add(m);cubes.push(m)});
+  const hero=cubes[3];hero.userData.lift=.6;
+  const target=new THREE.Vector2(),cur=new THREE.Vector2();
+  const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let hover=null;
+  stage.addEventListener('pointermove',e=>{const b=stage.getBoundingClientRect();const u=(e.clientX-b.left)/b.width,v=(e.clientY-b.top)/b.height;target.set(u-.5,v-.5);
+    mp.set(u*2-1,-(v*2-1));ray.setFromCamera(mp,cam);const hit=ray.intersectObjects(cubes.map(c=>c.userData.cube))[0];hover=hit?hit.object.parent:null;stage.style.cursor=hover?'pointer':''});
+  stage.addEventListener('pointerleave',()=>{target.set(0,0);hover=null});
+  addEventListener('resize',()=>{W=stage.clientWidth;H=stage.clientHeight;renderer.setSize(W,H,false);cam=isoCam(W/H,span())});
+  // dimension line on the lifted cube
+  const dim=document.getElementById('dim'),dsvg=document.getElementById('dimsvg'),dtxt=document.getElementById('dimtxt');
+  const v3=new THREE.Vector3(),wp=new THREE.Vector3();const proj=p=>{v3.copy(p).project(cam);return[(v3.x+1)/2*W,(1-v3.y)/2*H]};
+  function drawDim(){const c=hero.userData.cube;c.updateWorldMatrix(true,false);
+    const a=proj(wp.set(.5,-.5,-.5).applyMatrix4(c.matrixWorld)),b=proj(wp.set(.5,.5,-.5).applyMatrix4(c.matrixWorld));const ox=30;
+    dsvg.setAttribute('width',W);dsvg.setAttribute('height',H);
+    dsvg.innerHTML=`<g stroke="#1b1519" stroke-width="1.5"><line x1="${a[0]+ox}" y1="${a[1]}" x2="${b[0]+ox}" y2="${b[1]}"/><line x1="${a[0]+ox-6}" y1="${a[1]}" x2="${a[0]+ox+6}" y2="${a[1]}"/><line x1="${b[0]+ox-6}" y1="${b[1]}" x2="${b[0]+ox+6}" y2="${b[1]}"/><line x1="${a[0]+8}" y1="${a[1]}" x2="${a[0]+ox-8}" y2="${a[1]}" stroke-dasharray="2 3" stroke-width="1"/><line x1="${b[0]+8}" y1="${b[1]}" x2="${b[0]+ox-8}" y2="${b[1]}" stroke-dasharray="2 3" stroke-width="1"/></g>`;
+    dtxt.style.left=(a[0]+ox+12)+'px';dtxt.style.top=((a[1]+b[1])/2)+'px'}
+  const t0=performance.now();let visible=true;
+  new IntersectionObserver(e=>{const was=visible;visible=e[0].isIntersecting;if(visible&&!was)requestAnimationFrame(loop)}).observe(stage);
+  const ease=t=>1-Math.pow(1-t,3);
+  function loop(now){if(!visible)return;const t=now-t0;
+    cur.lerp(target,.06);world.rotation.y=cur.x*.16;
+    let settled=true;
+    for(const m of cubes){const d=reduce?1:Math.min(1,Math.max(0,(t-m.userData.delay)/800));if(d<1)settled=false;const k=ease(d);
+      const bob=reduce?0:Math.sin(now/900+m.userData.delay)*.02;const lift=(m.userData.lift||0)+(m===hover&&m!==hero?.22:0);
+      const c=m.userData.cube,goal=.5+lift*k+bob+(1-k)*3;c.position.y=d<1?goal:c.position.y+(goal-c.position.y)*.12;
+      if(m===hero&&!reduce)c.rotation.y=Math.sin(now/2600)*.1;
+      const h=c.position.y-.5;m.userData.shadow.material.opacity=Math.max(.3,1-h*.8)*Math.min(1,d*1.5);m.userData.shadow.scale.setScalar(1+h*.4)}
+    renderer.render(scene,cam);
+    if(t>1300){dim.classList.add('on');drawDim()}
+    if(!(reduce&&t>200))requestAnimationFrame(loop)}
+  requestAnimationFrame(loop);
+
+  /* ---------- range thumbnails, one offscreen renderer ---------- */
+  const S=440,tc=document.createElement('canvas');
+  const th=setup(tc,S,S,{keep:true,dpr:1});
+  const tcam=isoCam(1,.86,.62);
+  const grid=document.getElementById('grid');let html='';
+  for(const f of FOODS){const m=cubeMesh(f,th.renderer);th.scene.add(m);th.renderer.render(th.scene,tcam);
+    html+=`<div class="tile"><div class="im"><img src="${tc.toDataURL('image/png')}" alt="A 20 mm cube of ${f.n.toLowerCase()}"></div><h3>${f.n}</h3><p>${f.t}</p></div>`;th.scene.remove(m)}
+  grid.innerHTML=html;th.renderer.dispose();
+}else{
+  stage.innerHTML='<p style="padding:40px;color:var(--mute)">The 3D cubes need WebGL, which is turned off in this browser.</p>';
+  document.getElementById('grid').innerHTML=FOODS.map(f=>`<div class="tile"><h3>${f.n}</h3><p>${f.t}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
