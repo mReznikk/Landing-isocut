@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>isocut · Food, cut to one size</title>
-<meta name="claude:search" content="Design-fiction landing page for isocut, an invented brand delivering fruit, vegetables and meat as exact 20 mm cubes. Real-time 3D food cubes, animated variable-width typography, a scroll ticker, a sideways-scrolling range of twelve foods with a scroll indicator, a scroll-drawn technical cutting diagram, count-up figures, a frosted taste box, two plans and a short FAQ.">
+<meta name="claude:search" content="Design-fiction landing page for isocut, an invented brand delivering fruit, vegetables and meat as exact 20 mm cubes. Real-time 3D food cubes, blocky animated type, a sirloin split into 27 cubes, a sideways range of twelve foods, an orange cut into nine cubes, cube-counted recipes, a draggable cut log, a pan timer, a clear candy special, two plans, merch and a short FAQ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -628,6 +628,12 @@ h2{font-size:clamp(28px,3.4vw,54px)}
 
 .rc footer{background:none!important;padding:12px 0 0!important;content-visibility:visible!important;color:inherit;overflow:visible}
 .clock h2{font-size:clamp(26px,2.8vw,44px)!important}
+
+/* quiet pass: no decorative labels, counters or underlines */
+.tapes,.dots,.hfacts,.hzbar,.rfoot,.cl-no,.down,.sticker,.ar{display:none!important}
+nav .links a::after,.sl::after,.tag::after{display:none!important}
+.plan ul li::before,.rc-sq::before{content:none!important}
+.plan ul{padding-left:0;list-style:none}
 </style>
 </head>
 <body>
@@ -656,7 +662,6 @@ document.documentElement.classList.add('loading');window.__loading=true;
     L.classList.add('split');
     await wait(750);
     // 4 cubes pop into the gap one by one
-    cap.textContent='20 mm · 8 g · every cube';
     ids.forEach((id,i)=>{const el=thumbs&&thumbs[id]?Object.assign(new Image(),{src:thumbs[id],alt:''}):Object.assign(document.createElement('b'),{style:'background:'+cols[i]});gap.append(el);setTimeout(()=>el.classList.add('on'),i*170)});
     setTimeout(()=>L.classList.add('fill'),N*170+250);
     await wait(N*170+1000);
@@ -691,7 +696,7 @@ document.documentElement.classList.add('loading');window.__loading=true;
       <h1 id="h1" class="split" aria-label="Groceries, already cubed.">Groceries, already cubed.</h1>
       <p class="lead rise" style="transition-delay:.7s">Sirloin, salmon, carrot, melon and eight more, cut to 20 mm and at your door on Thursday. Recipes say how many cubes, not how many grams.</p>
       <div class="acts rise" style="transition-delay:.85s">
-        <a class="btn p pill" href="#plans">Choose a box <span class="ar">↗</span></a>
+        <a class="btn p pill" href="#plans">Choose a box</a>
         <button class="btn pill" type="button" data-sim>Try 36 cubes for €6</button>
       </div>
     </div>
@@ -706,11 +711,11 @@ document.documentElement.classList.add('loading');window.__loading=true;
     <div id="exstage" role="img" aria-label="A block of beef sirloin splits into three 20 mm slices, then breaks into 27 labelled cubes."></div>
     <div id="extags"></div>
     <div class="copy">
-            <h2 id="h-split" class="words" style="margin-top:10px">What we do to one sirloin</h2>
+            <h2 id="h-split" class="words">What we do to one sirloin</h2>
       <div class="phase" id="phase">
-        <p><b>01</b> We trim it to a 60 mm block.</p>
-        <p><b>02</b> Three slices, 20.0 mm each.</p>
-        <p><b>03</b> 27 cubes, about 8 g each. The fat we trim goes into your broth.</p>
+        <p>We trim it to a 60 mm block.</p>
+        <p>Three slices, 20.0 mm each.</p>
+        <p>27 cubes, about 8 g each. The fat we trim goes into your broth.</p>
       </div>
     </div>
     <div class="bign" aria-hidden="true"><span id="exn">1</span><small id="exl">piece</small></div>
@@ -743,13 +748,12 @@ document.documentElement.classList.add('loading');window.__loading=true;
       </div>
     </div>
     <div class="or-copy">
-      <p class="hint">(the cut, 01 to 04)</p>
-      <h2 id="h-proc" class="words">How an orange turns into nine cubes</h2>
+            <h2 id="h-proc" class="words">How an orange turns into nine cubes</h2>
       <ol id="psteps">
-        <li class="on"><b><em>01</em> Whole</b><p>An orange arrives, 74 mm across.</p></li>
-        <li><b><em>02</em> Square off</b><p>Four cuts follow a 20 mm grid, not the fruit.</p></li>
-        <li><b><em>03</em> Grid</b><p>Two more cuts each way. Nine columns.</p></li>
-        <li><b><em>04</em> Gauge</b><p>Each cube is checked. Anything more than 0.4 mm off goes to broth, with the rounds.</p></li>
+        <li class="on"><b>Whole</b><p>An orange arrives, 74 mm across.</p></li>
+        <li><b>Square off</b><p>Four cuts follow a 20 mm grid, not the fruit.</p></li>
+        <li><b>Grid</b><p>Two more cuts each way. Nine columns.</p></li>
+        <li><b>Gauge</b><p>Each cube is checked. Anything more than 0.4 mm off goes to broth, with the rounds.</p></li>
       </ol>
     </div>
   </div>
@@ -757,7 +761,7 @@ document.documentElement.classList.add('loading');window.__loading=true;
 
 <section class="recipes" id="recipes" data-sec aria-labelledby="h-rec">
   <div class="wrap rhead">
-    <div><p class="hint">(five recipes, measured in cubes)</p><h2 id="h-rec" class="words">Recipes count cubes, not grams</h2></div>
+    <div><h2 id="h-rec" class="words">Recipes count cubes, not grams</h2></div>
     <div class="rnav"><button type="button" class="rarr" id="rprev" aria-label="Previous recipe">←</button><button type="button" class="rarr" id="rnext" aria-label="Next recipe">→</button></div>
   </div>
   <div class="rtrack" id="rgrid" tabindex="0" aria-label="Recipes, scroll sideways"></div>
@@ -771,8 +775,7 @@ document.documentElement.classList.add('loading');window.__loading=true;
       <div class="tl"><span>05:00</span><span>05:42</span><span>06:10</span><span>07:30</span><span>Thu 08:00</span></div>
     </div>
     <div class="logside">
-      <div><p class="hint">(drag the cards around, click one to look closer)</p><h2 id="h-log" class="words" style="margin-top:10px">Cut log, lot 2612.</h2></div>
-      <p class="hint">A day on line 2, from a crate of whole food to a box at your door. Times are from the fiction, not a factory.</p>
+      <div><h2 id="h-log" class="words">Cut log, lot 2612.</h2></div>
     </div>
   </div></div>
 </section>
@@ -792,12 +795,11 @@ document.documentElement.classList.add('loading');window.__loading=true;
 <section class="clear" id="clear" data-sec aria-labelledby="h-clear">
   <div class="pin">
     <div class="clearlive" id="clearlive" role="img" aria-label="The word CLEAR in giant letters, seen through five clear hard-candy cubes on sticks. Each candy has a cube of fruit inside and bends the letters behind it."></div>
-    <div class="cl-head" id="clhead"><p class="cl-kick">Website orders only</p><h2 id="h-clear">A special for people who order on our site</h2><p class="cl-sub">Scroll to unwrap it ↓</p></div>
-    <p class="cl-tag">Clear edition <span>· December · 300 tins · design fiction</span></p>
+    <div class="cl-head" id="clhead"><h2 id="h-clear">A special for people who order on our site</h2></div>
     <p class="cl-line" id="clline"><span>Fruit</span> <span>in</span> <span>glass.</span></p>
     <div class="cl-buy">
       <p><b>€18</b> a tin of 10<br><small>9 g sugar each · not for under-fives</small></p>
-      <button class="btn p" type="button" data-sim>Add a tin <span class="ar">→</span></button>
+      <button class="btn p" type="button" data-sim>Add a tin</button>
     </div>
     <div class="cl-no" aria-hidden="true">N° <span id="clno">001</span>/300</div>
   </div>
@@ -824,7 +826,7 @@ document.documentElement.classList.add('loading');window.__loading=true;
           <h3 data-type>Weekly Grid</h3>
           <div class="price"><span class="roll" data-to="30">€30</span><small>/ week and up</small></div>
           <ul><li>3 trays of 144 cubes</li><li>Your mix</li><li>No minimum term</li></ul>
-          <button class="btn p" type="button" data-sim>Start my Grid <span class="ar">→</span></button>
+          <button class="btn p" type="button" data-sim>Start my Grid</button>
         </div>
       </div>
       <div class="plan">
@@ -843,7 +845,7 @@ document.documentElement.classList.add('loading');window.__loading=true;
 
 <section class="merch" id="merch" data-sec aria-labelledby="h-merch">
   <div class="wrap">
-    <div class="mtop"><div><p class="hint">(merch · also design fiction)</p><h2 id="h-merch" class="words">Things we’d sell you that aren’t food</h2></div><p class="mnote">Same 20 mm idea, in steel, oak, cotton and dice. None of it exists, so none of it ships.</p></div>
+    <div class="mtop"><div><h2 id="h-merch" class="words">Things we’d sell you that aren’t food</h2></div><p class="mnote">Same 20 mm idea, in steel, oak, cotton and dice. None of it exists, so none of it ships.</p></div>
     <div class="mgrid" id="mgrid">
       <article class="mc rise"><div class="mi" data-m="gauge"></div><h3>The gauge</h3><p>A 20.0 mm steel cube on a key ring. Check any cube against it, or just fidget.</p><span class="mp">€14</span></article>
       <article class="mc rise" style="transition-delay:.08s"><div class="mi" data-m="dice"></div><h3>Dinner dice</h3><p>Six foods, one on each face. Roll it when nobody can decide.</p><span class="mp">€9</span></article>
@@ -870,7 +872,7 @@ document.documentElement.classList.add('loading');window.__loading=true;
 </main>
 
 <footer>
-  <div class="wrap"><span>A design fiction. Brand, prices and figures are invented.</span><span>Cubes are real-time 3D renders.</span></div>
+  <div class="wrap"><span>A design fiction. Brand, prices and figures are invented.</span></div>
   <div class="big" aria-hidden="true">isocut<span>.</span></div>
 </footer>
 
@@ -1149,8 +1151,8 @@ const INFO={salmon:[17,1.6,'Norway'],beef:[14,1.7,'Ireland'],chicken:[10,1.9,'Fr
 const stage=document.getElementById('stage');
 let webgl=false;try{webgl=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
 const track=document.getElementById('track');
-const endCard=`<div class="card end"><p class="hint" style="color:#cdbcc8">(13 / 12)</p><h3>Mix them however you like. A tray holds 144.</h3><a class="btn p" href="#plans">Choose a box <span class="ar">→</span></a></div>`;
-function cardHTML(f,i,img){const [kc,pr,from]=INFO[f.id];return `<article class="card"><div class="no"><span>${String(i+1).padStart(2,'0')}</span><span>${from}</span></div><div class="im">${img?`<img src="${img}" alt="A clear bag of 18 cubes of ${f.n.toLowerCase()}">`:''}</div><h3>${f.n}</h3><dl><dt>Cook</dt><dd>${f.t.replace('Cooks in ','')}</dd><dt>Per cube</dt><dd>${kc} kcal · ${pr} g protein</dd></dl></article>`}
+const endCard=`<div class="card end"><h3>Mix them however you like. A tray holds 144.</h3><a class="btn p" href="#plans">Choose a box</a></div>`;
+function cardHTML(f,i,img){const [kc,pr,from]=INFO[f.id];return `<article class="card"><div class="no"><span>${from}</span></div><div class="im">${img?`<img src="${img}" alt="A clear bag of 18 cubes of ${f.n.toLowerCase()}">`:''}</div><h3>${f.n}</h3><dl><dt>Cook</dt><dd>${f.t.replace('Cooks in ','')}</dd><dt>Per cube</dt><dd>${kc} kcal · ${pr} g protein</dd></dl></article>`}
 
 if(webgl){
   /* ---------- hero: cubes float, then fly together into a 4 x 4 square on scroll ---------- */
@@ -1258,7 +1260,7 @@ if(webgl){
   const rg=document.getElementById('rgrid');
   rg.innerHTML=RECIPES.map((r,i)=>{const tot=r.it.reduce((a,b)=>a+b[1],0),cols=Math.ceil(Math.sqrt(tot));const cubes=r.it.flatMap(([id,n])=>Array.from({length:n},()=>id));
     const nm=id=>FB[id].n.toLowerCase().replace(' sirloin','').replace(' breast','');
-    return `<article class="rc"><header><h3 class="rc-t"><span>${r.n}</span></h3><p class="rc-tags">${r.m.split(' · ').map(t=>`<span>#${t}</span>`).join('')}</p></header>
+    return `<article class="rc"><header><h3 class="rc-t"><span>${r.n}</span></h3></header>
       <div class="rc-sq"><div class="rc-g" style="--c:${cols}">${cubes.map(id=>`<img src="${TH[id]}" alt="">`).join('')}</div></div>
       <footer><div class="rc-n">${tot}<small>cubes</small></div><ul>${r.it.map(([id,n])=>`<li><b>${n}</b> ${nm(id)}</li>`).join('')}</ul></footer></article>`}).join('');
   {const rp=document.getElementById('rprev'),rn=document.getElementById('rnext'),rb=document.getElementById('rbar'),rc=document.getElementById('rcount'),n=RECIPES.length;
