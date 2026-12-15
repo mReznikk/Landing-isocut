@@ -634,6 +634,57 @@ h2{font-size:clamp(28px,3.4vw,54px)}
 nav .links a::after,.sl::after,.tag::after{display:none!important}
 .plan ul li::before,.rc-sq::before{content:none!important}
 .plan ul{padding-left:0;list-style:none}
+
+/* batch 2 */
+.ld-cap,.ld-count{display:none!important}
+.board{border:0!important;background:none!important}.tl,.lc .hd{display:none!important}.logside{border-left:0!important}
+.recipes .rc footer,.recipes .rc ul{border-color:transparent!important}
+.cl-head h2 .sp{display:inline-block;margin:0 .32em;color:var(--butter,#f6d34a);transform-origin:50% 60%;animation:spc 2.6s cubic-bezier(.45,0,.3,1) infinite}
+@keyframes spc{0%,100%{transform:scale(1) rotate(0)}20%{transform:scale(1.22) rotate(-4deg)}40%{transform:scale(1.16) rotate(3.5deg)}60%{transform:scale(1.22) rotate(-2.5deg)}80%{transform:scale(1.08) rotate(1.5deg)}}
+.boxsec{height:300vh!important;background:var(--bg)}
+.merch{height:420vh;padding:0!important;position:relative}
+.sw2,.mx{position:sticky!important;top:64px;height:calc(100vh - 64px)!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
+.sw-l,.mx-r{position:relative;overflow:hidden}
+.sw-s{position:absolute;inset:0;display:grid;place-items:center;will-change:transform}
+.sw-s+.sw-s{transform:translateY(100%)}
+.sw-l .sq{width:min(78%,66vh);height:auto;aspect-ratio:1;object-fit:contain}
+.sw-l .boxlive{position:absolute!important;inset:0!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important}
+.sw-r{display:flex;flex-direction:column;justify-content:center;padding:0 max(5vw,20px) 0 clamp(24px,4vw,64px);gap:28px}
+.sw-r h2{margin:0}
+.sw-ts{display:grid}
+.sw-t{grid-area:1/1;display:grid;gap:14px;justify-items:start;max-width:46ch}
+.sw-t+.sw-t{opacity:0;transform:translateY(36px)}
+.sw-t h3{margin:0;font-size:var(--t-h3,28px)}
+.sw-t .price{font-size:clamp(48px,5.4vw,80px);font-weight:800;line-height:1}
+.sw-t .price small{font-size:16px;font-weight:500;color:var(--mute);margin-left:12px}
+.sw-t p{margin:0;font-size:18px;color:var(--mute)}
+.sw-t ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.sw-note{margin:0;font-size:15px;color:var(--mute)}
+.mx-l{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:0 clamp(24px,4vw,64px) 0 max(5vw,20px)}
+.mx-l h2{margin:0}
+.mlist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.mlist button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:16px;width:100%;padding:6px 0;font-family:Blocky,Archivo,system-ui,sans-serif;font-size:clamp(22px,2.2vw,30px);line-height:1.1;color:rgba(27,21,25,.32);transition:color .3s,font-size .35s cubic-bezier(.2,.8,.2,1)}
+.mlist button b{font:600 15px Archivo,system-ui,sans-serif;color:inherit}
+.mlist button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.mlist li.on button{color:var(--ink);font-size:clamp(30px,3.2vw,50px)}
+.mlist button span{white-space:nowrap}
+.mlist p{margin:0;max-width:40ch;color:#4a3f2a;display:grid;grid-template-rows:0fr;overflow:hidden;opacity:0;max-height:0;transition:opacity .35s,max-height .45s}
+.mlist li.on p{opacity:1;max-height:6em;margin:4px 0 8px}
+.mx-r .mi{width:min(80%,68vh);aspect-ratio:1;margin:0}
+.mnote{margin:0}
+@media(max-width:860px){
+ .sw2,.mx{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+ .sw-r{padding:12px 20px 24px;gap:12px}.sw-t .price{font-size:40px}.sw-t p{font-size:15px}.sw-note{display:none}
+ .mx-l{order:-1;padding:16px 20px 8px;gap:10px;justify-content:start}.mx-l h2{font-size:26px!important}.mnote{display:none}
+ .mlist{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.mlist button{font-size:18px;gap:8px}.mlist li.on button{font-size:22px}.mlist p{display:none}
+ .sw-l .sq{width:min(80%,40vh)}.mx-r .mi{width:min(76%,44vh)}}
+.flat.boxsec,.flat.merch{height:auto!important}
+.flat .sw2,.flat .mx{position:relative!important;height:auto!important}
+.flat .sw-s{position:relative;transform:none!important;min-height:60vh}
+.flat .sw-t{grid-area:auto;opacity:1!important;transform:none!important;margin-bottom:40px}
+
+.recipes .rc-n{display:none!important}.recipes .rc footer{grid-template-columns:minmax(0,1fr)!important;border-top:0!important}.recipes .rc ul{padding-left:0!important;border-left:0!important}
+@media(max-width:860px){.mx{grid-template-rows:auto minmax(0,1fr)!important}.mlist{display:flex!important;flex-wrap:wrap;gap:2px 16px!important}.mlist li{flex:none}.mlist button{width:auto;font-size:17px!important}.mlist li.on button{font-size:21px!important}.cl-head h2 .sp{margin:0 .2em}}
 </style>
 </head>
 <body>
@@ -795,7 +846,7 @@ document.documentElement.classList.add('loading');window.__loading=true;
 <section class="clear" id="clear" data-sec aria-labelledby="h-clear">
   <div class="pin">
     <div class="clearlive" id="clearlive" role="img" aria-label="The word CLEAR in giant letters, seen through five clear hard-candy cubes on sticks. Each candy has a cube of fruit inside and bends the letters behind it."></div>
-    <div class="cl-head" id="clhead"><h2 id="h-clear">A special for people who order on our site</h2></div>
+    <div class="cl-head" id="clhead"><h2 id="h-clear">A <span class="sp">special</span> for people who order on our site</h2></div>
     <p class="cl-line" id="clline"><span>Fruit</span> <span>in</span> <span>glass.</span></p>
     <div class="cl-buy">
       <p><b>€18</b> a tin of 10<br><small>9 g sugar each · not for under-fives</small></p>
@@ -815,42 +866,51 @@ document.documentElement.classList.add('loading');window.__loading=true;
 </section>
 
 <section class="boxsec" id="plans" data-sec aria-labelledby="h-plans">
-  <div class="pin">
-    <div class="boxlive" id="boxlive" role="img" aria-label="A frosted glass box, seen close up. As you scroll the lid lifts off, the 36 cubes inside hop, and the box pulls back to make room for the plans."></div>
-    <div class="bx-copy" id="bxcopy">
-      <h2 id="h-plans" aria-label="Pick a box"><span class="wd" aria-hidden="true"><span>Pick</span></span> <span class="wd" aria-hidden="true"><span style="transition-delay:.07s">a</span></span> <span class="wd" aria-hidden="true"><span style="transition-delay:.14s">box</span></span></h2>
-      <div class="plans" id="plans-list">
-      <div class="plan main">
-        <img class="sq" data-sq="12" alt="A 12 by 12 square of 144 cubes">
-        <div class="pt">
-          <h3 data-type>Weekly Grid</h3>
-          <div class="price"><span class="roll" data-to="30">€30</span><small>/ week and up</small></div>
-          <ul><li>3 trays of 144 cubes</li><li>Your mix</li><li>No minimum term</li></ul>
+  <div class="pin sw2">
+    <div class="sw-l">
+      <div class="sw-s"><img class="sq" data-sq="12" alt="A 12 by 12 square of 144 cubes"></div>
+      <div class="sw-s"><div class="boxlive" id="boxlive" role="img" aria-label="A frosted glass box of 36 cubes. As you scroll its lid lifts off and the cubes inside hop."></div></div>
+    </div>
+    <div class="sw-r">
+      <h2 id="h-plans">Pick a box</h2>
+      <div class="sw-ts">
+        <div class="sw-t">
+          <h3>Weekly Grid</h3>
+          <div class="price">€30<small>a week and up</small></div>
+          <p>Three trays of 144 cubes in the mix you choose, at your door every Thursday.</p>
+          <ul><li>No minimum term</li><li>Pause or cancel until Tuesday 18:00</li></ul>
           <button class="btn p" type="button" data-sim>Start my Grid</button>
         </div>
-      </div>
-      <div class="plan">
-        <img class="sq" data-sq="6" alt="A 6 by 6 square of 36 cubes">
-        <div class="pt">
-          <h3 data-type>Taste box</h3>
-          <div class="price"><span class="roll" data-to="6">€6</span><small>once</small></div>
-          <ul><li>36 cubes, nine foods</li><li>No account</li><li>Pay at the door</li></ul>
+        <div class="sw-t">
+          <h3>Taste box</h3>
+          <div class="price">€6<small>once</small></div>
+          <p>36 cubes of nine foods in one glass box. Try it before you commit to anything.</p>
+          <ul><li>No account</li><li>Pay at the door</li></ul>
           <button class="btn" type="button" data-sim>Order a taste box</button>
         </div>
       </div>
-      <p class="note">Pause or cancel any week until Tuesday 18:00. Cubes cost about 2.3× the same food bought whole.</p>
+      <p class="sw-note">Cubes cost about 2.3× the same food bought whole.</p>
     </div>
   </div>
 </section>
 
 <section class="merch" id="merch" data-sec aria-labelledby="h-merch">
-  <div class="wrap">
-    <div class="mtop"><div><h2 id="h-merch" class="words">Things we’d sell you that aren’t food</h2></div><p class="mnote">Same 20 mm idea, in steel, oak, cotton and dice. None of it exists, so none of it ships.</p></div>
-    <div class="mgrid" id="mgrid">
-      <article class="mc rise"><div class="mi" data-m="gauge"></div><h3>The gauge</h3><p>A 20.0 mm steel cube on a key ring. Check any cube against it, or just fidget.</p><span class="mp">€14</span></article>
-      <article class="mc rise" style="transition-delay:.08s"><div class="mi" data-m="dice"></div><h3>Dinner dice</h3><p>Six foods, one on each face. Roll it when nobody can decide.</p><span class="mp">€9</span></article>
-      <article class="mc rise" style="transition-delay:.16s"><div class="mi" data-m="board"></div><h3>Grid board</h3><p>Oak, with a 20 mm grid burned in. For the days you cut it yourself.</p><span class="mp">€48</span></article>
-      <article class="mc rise" style="transition-delay:.24s"><div class="mi" data-m="tote"></div><h3>144 tote</h3><p>Printed with one full tray, 12 by 12. Holds about three boxes.</p><span class="mp">€22</span></article>
+  <div class="pin mx">
+    <div class="mx-l">
+      <h2 id="h-merch">Things we’d sell you that aren’t food</h2>
+      <ol class="mlist">
+        <li><button type="button"><span>The gauge</span><b>€14</b></button><p>A 20.0 mm steel cube on a key ring. Check any cube against it, or just fidget.</p></li>
+        <li><button type="button"><span>Dinner dice</span><b>€9</b></button><p>Six foods, one on each face. Roll it when nobody can decide.</p></li>
+        <li><button type="button"><span>Grid board</span><b>€48</b></button><p>Oak, with a 20 mm grid burned in. For the days you cut it yourself.</p></li>
+        <li><button type="button"><span>144 tote</span><b>€22</b></button><p>Printed with one full tray, 12 by 12. Holds about three boxes.</p></li>
+      </ol>
+      <p class="mnote">None of it exists, so none of it ships.</p>
+    </div>
+    <div class="mx-r">
+      <div class="sw-s"><div class="mi" data-m="gauge" role="img" aria-label="The gauge"></div></div>
+      <div class="sw-s"><div class="mi" data-m="dice" role="img" aria-label="Dinner dice"></div></div>
+      <div class="sw-s"><div class="mi" data-m="board" role="img" aria-label="Grid board"></div></div>
+      <div class="sw-s"><div class="mi" data-m="tote" role="img" aria-label="144 tote"></div></div>
     </div>
   </div>
 </section>
@@ -859,12 +919,12 @@ document.documentElement.classList.add('loading');window.__loading=true;
   <div class="wrap faq">
     <h2 id="h-faq" class="words">Questions</h2>
     <div class="qs rise">
-      <details><summary>How long do cubes keep?</summary><p>72 hours in the fridge. Eat fruit and fish first. Apples brown within a day.</p></details>
-      <details><summary>Why 20 mm?</summary><p>Big enough to sear, small enough to cook through in 12 minutes.</p></details>
-      <details><summary>Can I pick foods or skip a week?</summary><p>Yes, until Tuesday 18:00, on one screen. No phone call.</p></details>
-      <details><summary>What if something arrives wrong?</summary><p>Send a photo and we refund that tray the same day.</p></details>
-      <details><summary>What’s the packaging?</summary><p>Hard trays you hand back next delivery. Only the film lid is thrown away.</p></details>
-      <details><summary>Safe for small children?</summary><p>A 20 mm cube is a choking size for under-fours. Quarter it first.</p></details>
+      <details name="faq"><summary>How long do cubes keep?</summary><p>72 hours in the fridge. Eat fruit and fish first. Apples brown within a day.</p></details>
+      <details name="faq"><summary>Why 20 mm?</summary><p>Big enough to sear, small enough to cook through in 12 minutes.</p></details>
+      <details name="faq"><summary>Can I pick foods or skip a week?</summary><p>Yes, until Tuesday 18:00, on one screen. No phone call.</p></details>
+      <details name="faq"><summary>What if something arrives wrong?</summary><p>Send a photo and we refund that tray the same day.</p></details>
+      <details name="faq"><summary>What’s the packaging?</summary><p>Hard trays you hand back next delivery. Only the film lid is thrown away.</p></details>
+      <details name="faq"><summary>Safe for small children?</summary><p>A 20 mm cube is a choking size for under-fours. Quarter it first.</p></details>
     </div>
   </div>
 </section>
@@ -1223,8 +1283,8 @@ if(webgl){
   const th=setup(tc,S,S,{keep:true,dpr:1});
   const tcam=isoCam(1,.86,.62);
   let html='';
-  const TH={};FOODS.forEach((f,i)=>{const m=cubeMesh(f,th.renderer);th.scene.add(m);th.renderer.render(th.scene,tcam);TH[f.id]=tc.toDataURL('image/png');th.scene.remove(m)});
-  dispatchEvent(new CustomEvent('isocut:thumbs',{detail:TH}));
+  const TH={},TH0={};FOODS.forEach((f,i)=>{const m=cubeMesh(f,th.renderer);th.scene.add(m);th.renderer.render(th.scene,tcam);TH[f.id]=tc.toDataURL('image/png');m.userData.shadow.visible=false;m.userData.cube.castShadow=false;th.renderer.render(th.scene,tcam);TH0[f.id]=tc.toDataURL('image/png');th.scene.remove(m)});
+  dispatchEvent(new CustomEvent('isocut:thumbs',{detail:TH0}));
   // a pillow-shaped bag of clear film, sealed at the top, with a paper label
   const bagGeo=(()=>{const g=new THREE.BoxGeometry(1.7,2,.9,28,28,10),a=g.attributes.position;
     for(let i=0;i<a.count;i++){const nx=a.getX(i)/.85,ny=a.getY(i)/1,k=Math.sqrt(Math.max(0,(1-Math.pow(Math.abs(nx),6))*(1-Math.pow(Math.abs(ny),5))));a.setZ(i,a.getZ(i)*(.12+.88*k))}
@@ -1347,7 +1407,7 @@ if(webgl){
 
   // squares built from cubes, one per plan
   const mixSq=['kiwi','orange','melon','pine','carrot','beet','salmon','apple','cuc','beef','onion','chicken'];
-  for(const im of document.querySelectorAll('.plan .sq')){const n=+im.dataset.sq,sc=2.6/n,gp=sc*1.02;const grp=new THREE.Group();
+  for(const im of document.querySelectorAll('.sq[data-sq]')){const n=+im.dataset.sq,sc=2.6/n,gp=sc*1.02;const grp=new THREE.Group();
     for(let r=0;r<n;r++)for(let c=0;c<n;c++){const f=FB[mixSq[(r+c*2+(r>>1))%(n===6?9:12)]];const m=new THREE.Mesh(geo,materials(f,th.renderer));m.scale.setScalar(sc*.98);m.position.set((c-(n-1)/2)*gp,sc/2,(r-(n-1)/2)*gp);m.castShadow=true;grp.add(m)}
     th.scene.add(grp);th.renderer.render(th.scene,isoCam(1,1.6,.1));im.src=tc.toDataURL('image/png');th.scene.remove(grp)}
 
@@ -1407,12 +1467,12 @@ if(webgl){
     const r=bsec.getBoundingClientRect(),tp=reduce?1:Math.min(1,Math.max(0,(64-r.top)/Math.max(1,r.height-innerHeight+64)));if(bDone&&Math.abs(tp-bp)<.0003){requestAnimationFrame(bframe);return}bDone=true;bp+=(tp-bp)*.12;const p=bp;
     const mobile=BW/BH<1,asp=BW/BH;
     // 1 lid: lifts (.12-.3) then slides away (.24-.42)
-    const a1=bsm((p-.12)/.18),a2=bsm((p-.24)/.18);
+    const a1=bsm((p-.62)/.12),a2=bsm((p-.7)/.12);
     lid.position.set(-a2*3.6,.76+a1*.9,a2*1.4);lid.rotation.set(a2*.5,0,-a1*.3-a2*.2);lid.visible=a2<.99;
     // 2 cubes hop in a wave (.34-.56)
-    for(const m of bc){const h=Math.max(0,Math.sin(bsm((p-.34-m.userData.d*.12)/.1)*Math.PI));m.position.y=.1+sc/2+h*.4;m.rotation.y=h*.5}
+    for(const m of bc){const h=Math.max(0,Math.sin(bsm((p-.78-m.userData.d*.1)/.08)*Math.PI));m.position.y=.1+sc/2+h*.4;m.rotation.y=h*.5}
     // 3 camera pulls back and the box moves aside (.56-.74)
-    const z=bsm((p-.56)/.18);
+    const z=0;
     const span0=mobile?2.6:Math.max(1.25,2.4/asp),span1=mobile?4.4:2.5;
     const span=span0+(span1-span0)*z;
     bcam=isoCam(asp,span,.4);
@@ -1480,21 +1540,23 @@ if(webgl){
 }
 </script>
 <script>
-/* box copy: revealed by scroll position alone, so it shows even without WebGL */
-(()=>{const bsec=document.getElementById('plans'),plansEl=document.getElementById('plans-list'),cp=document.getElementById('bxcopy');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let printed=false;
-  function printPlans(){plansEl.classList.add('go');
-    plansEl.querySelectorAll('.plan').forEach((pl,pi)=>{const d0=pi*700;const h=pl.querySelector('[data-type]'),full=h.textContent;h.textContent='';
-      setTimeout(()=>{h.classList.add('typing');let i=0;const iv=setInterval(()=>{h.textContent=full.slice(0,++i);if(i>=full.length){clearInterval(iv);setTimeout(()=>h.classList.remove('typing'),500)}},55)},d0+500);
-      const ro=pl.querySelector('.roll'),to=+ro.dataset.to;setTimeout(()=>{let n=0;const iv=setInterval(()=>{n++;ro.textContent='€'+(n<14?Math.floor(Math.random()*90+1):to);if(n>=14)clearInterval(iv)},55)},d0+700);
-      pl.querySelectorAll('li').forEach((li,j)=>setTimeout(()=>li.classList.add('on'),d0+1300+j*220));
-      setTimeout(()=>pl.querySelector('.btn').classList.add('on'),d0+2100)})}
-  if(reduce){bsec.classList.add('rev');plansEl.classList.add('go');plansEl.querySelectorAll('li,.btn').forEach(e=>e.classList.add('on'))}
-  function fit(){cp.style.setProperty('--s',1);if(reduce)return;const pin=bsec.querySelector('.pin').clientHeight,h=cp.offsetHeight,room=pin-(innerWidth<=860?28:48);cp.style.setProperty('--s',Math.min(1,room/h).toFixed(3))}
-  function chk(){const r=bsec.getBoundingClientRect(),p=Math.min(1,Math.max(0,(64-r.top)/Math.max(1,r.height-innerHeight+64)));
-    bsec.classList.toggle('rev',p>.62||r.top<-r.height+innerHeight*.9);if((p>.64||r.bottom<innerHeight)&&!printed){printed=true;printPlans()}}
-  fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
-  if(!reduce){addEventListener('scroll',chk,{passive:true});chk()}
+/* pinned split screens: slides swap upward as you scroll (boxes, merch) */
+(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=v=>Math.min(1,Math.max(0,v)),sm=t=>{t=cl(t);return t*t*(3-2*t)};
+function pinSwap(sec,slides,texts,onIdx){const n=slides.length;let last=-1;
+  function prog(){const r=sec.getBoundingClientRect();return cl((64-r.top)/Math.max(1,r.height-innerHeight+64))}
+  function f(){const t=prog()*(n-1),i0=Math.min(n-1,Math.floor(t)),fr=t-i0,tt=i0+sm((fr-.3)/.4);
+    slides.forEach((s,i)=>{const d=Math.max(-1,Math.min(1,i-tt));s.style.transform=`translateY(${d*100}%)`;s.style.visibility=Math.abs(d)>=1?'hidden':'visible'});
+    texts&&texts.forEach((x,i)=>{const d=Math.max(-1,Math.min(1,i-tt));x.style.opacity=String(1-Math.abs(d)*2.2);x.style.transform=`translateY(${d*36}px)`;x.inert=Math.abs(d)>.5});
+    const a=Math.round(tt);if(a!==last){last=a;onIdx&&onIdx(a)}}
+  if(reduce){sec.classList.add('flat');onIdx&&onIdx(0);return}
+  addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
+  return i=>{const r=sec.getBoundingClientRect(),top=scrollY+r.top-64,len=r.height-innerHeight+64;scrollTo({top:top+len*(i/(n-1)),behavior:'smooth'})}}
+const bs=document.getElementById('plans');pinSwap(bs,[...bs.querySelectorAll('.sw-s')],[...bs.querySelectorAll('.sw-t')]);
+const ms=document.getElementById('merch'),li=[...ms.querySelectorAll('.mlist li')];
+const go=pinSwap(ms,[...ms.querySelectorAll('.sw-s')],null,a=>li.forEach((l,i)=>{l.classList.toggle('on',i===a);l.querySelector('button').setAttribute('aria-current',i===a?'true':'false')}));
+li.forEach((l,i)=>l.querySelector('button').addEventListener('click',()=>{if(go)go(i);else li.forEach((x,j)=>x.classList.toggle('on',j===i))}));
+document.querySelectorAll('details[name="faq"]').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details[name="faq"]').forEach(o=>{if(o!==d)o.open=false})}));
 })();
 </script>
 <script>
