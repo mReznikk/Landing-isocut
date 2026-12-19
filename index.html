@@ -753,6 +753,26 @@ h2{line-height:.98!important}
 @media(max-width:760px){.rj{width:36px;height:36px}}
 .ck2 b{font-size:clamp(40px,4.6vw,84px)!important;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.rj,.rj.gone,.rj-toast{transition:none}}
+/* batch 6 */
+.tray{display:none!important}
+.hero2 .lead{background:none!important;color:#fff!important;padding:0!important;margin:12px 0 20px!important;text-shadow:0 1px 14px rgba(10,20,90,.45)}
+.hz .card,.hz .card:nth-child(n){transform:none!important;rotate:0deg!important;width:clamp(320px,31vw,460px)!important;background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.hz .card:nth-child(n) .no,.hz .card:nth-child(n) dt{color:var(--mute)!important}.hz .card:nth-child(n) dl{border-color:var(--line)!important}
+.hz .card.end{background:var(--ink)!important;color:#f6eef3!important}
+.hz .card .im{background:#efe9df;margin:12px -8px 14px}
+.track{align-items:stretch!important;padding-block:0}
+.rtrack .rc header{height:4.3em;display:flex;align-items:flex-start}
+.rtrack .rc-t{line-height:1.6}
+.rtrack .rc footer{align-items:start}
+.rwrap{position:relative}
+.rwrap .rnav{position:absolute;left:0;right:0;top:46%;display:flex;justify-content:space-between;padding:0 max(3vw,16px);pointer-events:none;z-index:5;transform:translateY(-50%)}
+.rwrap .rarr{pointer-events:auto;background:#140c17!important;color:#fff!important;border:0!important;width:60px!important;height:60px!important;font-size:24px;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);transition:transform .2s,background .2s}
+.rwrap .rarr:hover{background:var(--tom)!important;transform:scale(1.06)}
+.rwrap .rarr:disabled{opacity:.25}
+@media(max-width:760px){.rwrap .rnav{display:flex!important}.rwrap .rarr{width:46px!important;height:46px!important}}
+.cl-head h2 .sp{background:var(--tom);color:#fff!important;padding:.02em .2em .08em;font-size:1.35em;line-height:1;margin:0 .28em .1em!important;vertical-align:-.12em;box-shadow:.12em .12em 0 #f6d34a;animation:spc2 2.4s cubic-bezier(.45,0,.3,1) infinite!important}
+@keyframes spc2{0%,100%{transform:scale(1) rotate(-2deg)}18%{transform:scale(1.32) rotate(-6deg)}36%{transform:scale(1.24) rotate(5deg)}54%{transform:scale(1.32) rotate(-4deg)}72%{transform:scale(1.12) rotate(2deg)}}
+.faq details>p{overflow:hidden}
 </style>
 </head>
 <body>
@@ -791,7 +811,6 @@ document.documentElement.classList.add('loading');window.__loading=true;
   run()})();
 </script>
 
-<div class="fbar">Design fiction: isocut is invented. Nothing here is for sale.</div>
 
 <nav aria-label="Main" id="nav">
   <div class="wrap">
@@ -868,7 +887,7 @@ document.documentElement.classList.add('loading');window.__loading=true;
       </div>
     </div>
     <div class="or-copy">
-            <h2 id="h-proc" aria-label="How an orange turns into nine cubes">How an orange turns into <span class="nine" id="nine" aria-hidden="true">nine</span> cubes</h2>
+            <h2 id="h-proc" aria-label="How an orange turns into nine cubes">How an orange turns into <span class="nine num" id="nine" aria-hidden="true">1</span> cubes</h2>
       <ol id="psteps">
         <li class="on"><b>Whole</b><p>An orange arrives, 74 mm across.</p></li>
         <li><b>Square off</b><p>Four cuts follow a 20 mm grid, not the fruit.</p></li>
@@ -882,9 +901,8 @@ document.documentElement.classList.add('loading');window.__loading=true;
 <section class="recipes" id="recipes" data-sec aria-labelledby="h-rec">
   <div class="wrap rhead">
     <div><h2 id="h-rec" class="words">Recipes count cubes, not grams</h2></div>
-    <div class="rnav"><button type="button" class="rarr" id="rprev" aria-label="Previous recipe">←</button><button type="button" class="rarr" id="rnext" aria-label="Next recipe">→</button></div>
   </div>
-  <div class="rtrack" id="rgrid" tabindex="0" aria-label="Recipes, scroll sideways"></div>
+  <div class="rwrap"><div class="rtrack" id="rgrid" tabindex="0" aria-label="Recipes, scroll sideways"></div><div class="rnav"><button type="button" class="rarr" id="rprev" aria-label="Previous recipe">←</button><button type="button" class="rarr" id="rnext" aria-label="Next recipe">→</button></div></div>
   <div class="wrap rfoot"><span class="hint" id="rcount">01 / 05</span><div class="rbar"><b id="rbar"></b></div><span class="hint">Drag or scroll sideways</span></div>
 </section>
 
@@ -1620,9 +1638,19 @@ li.forEach((l,i)=>l.querySelector('button').addEventListener('click',()=>{if(go)
  const upd=()=>{const max=document.documentElement.scrollHeight-innerHeight,n=Math.round(12*Math.min(1,scrollY/Math.max(1,max)));ti.forEach((c,i)=>{const on=i<n;c.classList.toggle('on',on);c.style.background=on?cols[i]:''});
    let cur=null;links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t){const r=t.getBoundingClientRect();if(r.top<innerHeight*.4&&r.bottom>innerHeight*.4)cur=a}});links.forEach(a=>a.classList.toggle('cur',a===cur))};
  addEventListener('scroll',upd,{passive:true});upd()}
-{const nine=document.getElementById('nine');if(nine&&!reduce){let done=false;const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting||done)return;done=true;io.disconnect();let k=1;nine.classList.add('num');nine.textContent='1';
-  const iv=setInterval(()=>{k++;nine.textContent=String(k);nine.classList.remove('pop');void nine.offsetWidth;nine.classList.add('pop');if(k>=9){clearInterval(iv);setTimeout(()=>{nine.classList.remove('num','pop');void nine.offsetWidth;nine.textContent='nine';nine.classList.add('pop')},650)}},170)},{threshold:.6});io.observe(nine)}}
-document.querySelectorAll('details[name="faq"]').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details[name="faq"]').forEach(o=>{if(o!==d)o.open=false})}));
+
+{const lanes=document.getElementById('lanes');if(lanes){let run=false;const go=()=>{if(run)return;const bs=[...lanes.querySelectorAll('b')];if(!bs.length)return;run=true;
+  bs.forEach((b,i)=>{const to=+b.dataset.to||+b.textContent;b.dataset.to=to;if(reduce){b.textContent=to;return}b.textContent='1';let k=1;setTimeout(()=>{const iv=setInterval(()=>{k++;b.textContent=String(k);if(k>=to)clearInterval(iv)},Math.max(70,900/to))},i*90+300)})};
+  const lio2=new IntersectionObserver(es=>{if(es[0].isIntersecting){go();lio2.disconnect()}},{threshold:.3});lio2.observe(lanes)}}
+{const nine=document.getElementById('nine');if(nine&&!reduce){let iv,to2;nine.textContent='1';nine.classList.add('num');
+  const play=()=>{clearInterval(iv);clearTimeout(to2);let k=1;nine.classList.add('num');nine.textContent='1';iv=setInterval(()=>{k++;nine.textContent=String(k);nine.classList.remove('pop');void nine.offsetWidth;nine.classList.add('pop');if(k>=9){clearInterval(iv);to2=setTimeout(()=>{nine.classList.remove('num','pop');void nine.offsetWidth;nine.textContent='nine';nine.classList.add('pop')},600)}},220)};
+  const reset=()=>{clearInterval(iv);clearTimeout(to2);nine.classList.add('num');nine.textContent='1'};
+  new IntersectionObserver(es=>{es[0].isIntersecting?play():reset()},{threshold:0,rootMargin:'-15% 0px -15% 0px'}).observe(nine)}}
+{const all=[...document.querySelectorAll('.faq details')];const D=380,E='cubic-bezier(.4,0,.2,1)';
+ const close=d=>{const p=d.querySelector('p');if(!d.open||!p)return;if(reduce){d.open=false;return}const h=p.offsetHeight;d.classList.add('closing');p.animate([{height:h+'px',opacity:1,marginTop:getComputedStyle(p).marginTop},{height:'0px',opacity:0,marginTop:'0px'}],{duration:D,easing:E}).onfinish=()=>{d.open=false;d.classList.remove('closing')}};
+ const open=d=>{const p=d.querySelector('p');d.open=true;if(reduce||!p)return;const h=p.offsetHeight;p.animate([{height:'0px',opacity:0,marginTop:'0px'},{height:h+'px',opacity:1,marginTop:getComputedStyle(p).marginTop}],{duration:D,easing:E})};
+ all.forEach(d=>{d.removeAttribute('name');d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();if(d.classList.contains('closing'))return;if(d.open)close(d);else{all.forEach(o=>{if(o!==d)close(o)});open(d)}})})}
+
 })();
 </script>
 <script>
