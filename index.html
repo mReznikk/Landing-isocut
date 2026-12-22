@@ -1682,5 +1682,20 @@ li.forEach((l,i)=>l.querySelector('button').addEventListener('click',()=>{if(go)
   show();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   setInterval(()=>{if(!document.hidden)show()},1500)})();
 </script>
+<script>
+(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let raf=0;
+const stop=()=>{cancelAnimationFrame(raf);raf=0};
+['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,stop,{passive:true}));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
+const id=a.getAttribute('href').slice(1);const el=id==='top'||id===''?document.body:document.getElementById(id);if(!el)return;e.preventDefault();
+const to=Math.max(0,Math.min(el===document.body?0:el.getBoundingClientRect().top+scrollY,document.documentElement.scrollHeight-innerHeight));
+history.replaceState(null,'','#'+id);
+if(reduce){scrollTo(0,to);return}
+stop();const from=scrollY,d=to-from;if(Math.abs(d)<2)return;
+const dur=Math.min(1600,Math.max(650,Math.sqrt(Math.abs(d))*9));const t0=performance.now();
+document.documentElement.style.scrollBehavior='auto';
+const step=n=>{const t=Math.min(1,(n-t0)/dur);scrollTo(0,from+d*ease(t));if(t<1)raf=requestAnimationFrame(step);else raf=0};raf=requestAnimationFrame(step)},true)})();
+</script>
 </body>
 </html>
