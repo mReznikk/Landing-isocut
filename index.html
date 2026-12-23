@@ -987,13 +987,38 @@ section h2{font-size:clamp(32px,3.9vw,64px)!important;line-height:1.02!important
 section h2,.ex .copy h2,.or-copy h2,.cl-head h2{line-height:1.22!important}
 .promo .pr-cards{display:block!important}
 
-@media (max-width:860px){section h2{font-size:clamp(24px,7.4vw,38px)!important;overflow-wrap:anywhere}.cl-head h2{font-size:clamp(30px,9vw,48px)!important}
+@media (max-width:860px){section h2{font-size:clamp(24px,7.4vw,38px)!important}.cl-head h2{font-size:clamp(30px,9vw,48px)!important}
 .pr-cards li{overflow:hidden}.pr-cards .b1{font-size:22px}.pr-cards .b2{font-size:24px}.pr-cards .b3{font-size:16px}.pr-cards .b4{font-size:30px}.pr-cards .b5{font-size:14px}.pr-cards .b6{font-size:20px}}
 
 /* batch 15: rubles, plush, mug */
 .mlist .bk{font-family:Blocky,Cygre,sans-serif!important;font-weight:400!important;letter-spacing:.02em;font-size:.74em;vertical-align:.04em}
 .mx-r .wb{background:#fff!important}
 .price,.cl-buy b,.mlist p b,.ben b{white-space:nowrap}
+
+/* batch 17: buttons + spacing */
+.btn,button.btn,a.btn,.cl-buy .btn,dialog .btn{border-radius:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;line-height:1!important;white-space:nowrap!important;box-sizing:border-box}
+.rarr{border-radius:0!important;line-height:1!important;padding:0!important}
+section h2{overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
+.phase{margin-top:clamp(18px,2vw,28px)!important}
+.ck2-head{gap:24px}
+@media (max-width:860px){
+ .promo .pr-stats{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+ .promo .pr-stats>div{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+ .promo .pr-stats b{font-size:clamp(34px,10vw,48px)!important}
+ .promo .pr-stats span{margin-top:0!important}
+}
+
+@media (max-width:860px){
+ .ex .copy{position:relative;z-index:3;background:linear-gradient(var(--bg,#f4f0e8) 78%,rgba(244,240,232,0));padding-bottom:28px!important;margin-inline:-20px;padding-inline:20px!important}
+ .pr-cards .b1{font-size:17px!important}.pr-cards .b3{font-size:14px!important}
+ .cl-head h2{line-height:1.4!important}
+ .cl-head h2 .sp{display:inline-block;margin-bottom:.15em!important}
+}
+.cl-head h2{line-height:1.3!important}
+.cl-head h2 .sp{display:inline-block;margin-bottom:.12em!important}
+
+.or-copy h2 .nine{margin-right:.32em!important;margin-left:.1em}
+.or-copy h2{line-height:1.3!important}
 </style>
 </head>
 <body>
@@ -1312,7 +1337,7 @@ function orange(q,vh){const W=proc.clientWidth,H=q.height?Math.min(vh-64,q.heigh
   blades.forEach((b,i)=>{const st=i<4?.5+i*.03:.62+(i-4)*.03,k=cl((p-st)/.06);b.style.transform=(b.classList.contains('v')?'scaleY(':'scaleX(')+k+')';b.style.opacity=p>.86?0:1});
   const pe=cl((p-.6)/.1);orpeel.style.opacity=1-pe;orpeel.style.transform=`scale(${1+pe*.15})`;orgrid.style.opacity=cl((p-.58)/.06);
   const gap=cl((p-.74)/.16);orgrid.style.gap=(gap*D*.05)+'px';orgrid.style.transform=`scale(${1+gap*.12})`;
-  ocells.forEach((c,i)=>{const cx=i%3,cy=Math.floor(i/3);c.style.backgroundSize=(D*1.307)+'px';c.style.backgroundPosition=`${-D*(.3535+.2*cx)}px ${-D*(.3535+.2*cy)}px`;const bad=i===5;c.style.transform=bad&&p>.9?`translate(${cl((p-.9)/.1)*D*.5}px,${cl((p-.9)/.1)*D*.2}px) rotate(${cl((p-.9)/.1)*25}deg)`:'';c.style.opacity=bad&&p>.97?.3:1});
+  ocells.forEach((c,i)=>{const cx=i%3,cy=Math.floor(i/3);c.style.backgroundSize=(D*1.307)+'px';c.style.backgroundPosition=`${-D*(.3535+.2*cx)}px ${-D*(.3535+.2*cy)}px`;const bad=i===5;c.style.transform=bad&&p>.9?`translate(${cl((p-.9)/.1)*D*.16}px,${cl((p-.9)/.1)*D*.42}px) rotate(${cl((p-.9)/.1)*25}deg)`:'';c.style.opacity=bad&&p>.97?.3:1});
   steps.forEach((s,i)=>s.classList.toggle('on',i===(p<.48?0:p<.6?1:p<.76?2:3)))}
 
 let tx=0,lastY=scrollY,vel=0,hzDone=null,doneY=null,doneH=0,tapesOn=true;
@@ -1960,6 +1985,15 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)re
 fig.addEventListener('pointermove',e=>{const r=fig.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
   tilt.style.transform=`rotateX(${(-y*12).toFixed(2)}deg) rotateY(${(x*16).toFixed(2)}deg) translateZ(24px) scale(1.03)`;gl.style.opacity=1;gl.style.background=`radial-gradient(circle at ${(50+x*90).toFixed(1)}% ${(50+y*90).toFixed(1)}%,rgba(255,255,255,.55),rgba(255,255,255,0) 45%)`});
 fig.addEventListener('pointerleave',()=>{tilt.style.transform='';gl.style.opacity=0})})();
+</script>
+<script>
+/* keep every word of a heading on one line: shrink the heading if its longest word is wider than the box */
+(()=>{const c=document.createElement('canvas').getContext('2d');
+const fit=()=>document.querySelectorAll('section h2').forEach(h=>{h.style.fontSize='';const cs=getComputedStyle(h),w=h.clientWidth;if(!w)return;
+  const fs=parseFloat(cs.fontSize),ls=parseFloat(cs.letterSpacing)||0;c.font=`${cs.fontStyle} ${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+  const txt=(h.getAttribute('aria-label')||h.textContent).trim();let m=0;for(const x of txt.split(/\s+/))m=Math.max(m,c.measureText(x).width+ls*x.length);
+  if(m>w)h.style.setProperty('font-size',Math.floor(fs*w/m*.97)+'px','important')});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('load',fit);let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120)})})();
 </script>
 </body>
 </html>
