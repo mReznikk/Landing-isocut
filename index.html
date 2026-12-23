@@ -1042,6 +1042,11 @@ section h2{overflow-wrap:normal!important;word-break:normal!important;hyphens:no
 .promo .pr-stats>div:nth-child(2){text-align:center}
 .promo .pr-stats>div:nth-child(3){text-align:right}
 @media (max-width:860px){.promo .pr-stats{flex-direction:column}.promo .pr-stats>div:nth-child(n){text-align:left}}
+
+/* batch 19: tray always fully visible, clearer button rounding */
+.cv-a .card:not(.end) .im{position:relative!important;flex:1 1 0!important;min-height:90px!important;overflow:visible!important}
+.cv-a .card:not(.end) .im img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important}
+.btn,button.btn,a.btn,.cl-buy .btn,dialog .btn,.rarr{border-radius:12px!important}
 </style>
 </head>
 <body>
