@@ -954,6 +954,49 @@ section h2{font-size:clamp(40px,5.2vw,88px)!important;line-height:.98!important;
 @media (max-width:860px){.promo .pr-brands{grid-template-columns:minmax(0,1fr)!important}.merch .mx-l h2{font-size:30px!important}}
 
 .cv-b .card:not(.end) dl{justify-content:flex-start!important;flex-wrap:wrap}
+
+/* ===== batch 13 ===== */
+/* 3 headings in the title font */
+section h2,section h2 *,.cl-head h2,.or-copy h2,.mx-l h2,.promo h2,.pr-cards h3{font-family:Blocky,Cygre,system-ui,sans-serif!important;font-weight:400!important;letter-spacing:.01em!important;word-spacing:.12em!important;font-variation-settings:normal!important}
+section h2{font-size:clamp(32px,3.9vw,64px)!important;line-height:1.02!important}
+.ex .copy h2{font-size:clamp(30px,3.3vw,54px)!important;max-width:14ch}
+.or-copy h2{font-size:clamp(28px,2.8vw,46px)!important}
+.cl-head h2{font-size:clamp(40px,7.4vw,140px)!important;line-height:1!important}
+.cl-head h2 .sp{font-size:1em!important}
+.or-copy h2 .nine{font-family:inherit!important}
+/* 4 recipes centred */
+.rtrack{scroll-snap-type:x mandatory}
+.rtrack .rc{scroll-snap-align:center!important}
+.rtrack::before,.rtrack::after{content:"";flex:none;width:calc(50% - clamp(280px,27vw,380px)/2 - 24px)!important}
+@media (max-width:860px){.rtrack::before,.rtrack::after{width:calc(11vw - 24px)!important}}
+/* 5 promo numbers in the square font */
+.promo .pr-stats b{font:400 clamp(40px,4.6vw,78px)/1 Blocky,sans-serif!important;letter-spacing:.01em!important;color:var(--butter);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 6 brand cards */
+.pr-cards h3{font-size:clamp(24px,2.4vw,38px)!important;color:#fff;margin:0 0 24px}
+.pr-cards ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pr-cards li{background:#1e171b;border-radius:18px;min-height:clamp(150px,14vw,210px);padding:22px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transform:translateX(-90px);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s,background .3s}
+.pr-cards li:hover{background:#2a2026}
+.pr-cards.in li,.pr-cards ul.in li{opacity:1;transform:none}
+.pr-cards ul.in li:nth-child(2){transition-delay:.08s}.pr-cards ul.in li:nth-child(3){transition-delay:.16s}.pr-cards ul.in li:nth-child(4){transition-delay:.24s}.pr-cards ul.in li:nth-child(5){transition-delay:.32s}.pr-cards ul.in li:nth-child(6){transition-delay:.4s}
+.pr-cards li b{color:#f3ecef;align-self:flex-start}
+.pr-cards li span{font-size:16px;color:#a99ca4}
+.pr-cards .b1{font-size:34px}.pr-cards .b2{font-size:36px}.pr-cards .b3{font-size:24px}.pr-cards .b4{font-size:44px}.pr-cards .b5{font-size:20px}.pr-cards .b6{font-size:30px}
+@media (max-width:860px){.pr-cards ul{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-cards li{padding:16px}}
+@media (prefers-reduced-motion:reduce){.pr-cards li{opacity:1;transform:none}}
+/* 7 framed panels: every section is a rounded tile on a dark page */
+html,body{background:#0f0b0e!important}
+main>section,main>.tapes,footer{margin:0 10px 10px;border-radius:26px;overflow:clip}
+main>section:first-child{margin-top:0}
+main{background:#0f0b0e!important}
+.wrap,.hz .top,.hznote{padding-inline:max(4vw,28px)!important}
+section h2{margin-bottom:.5em}
+@media (max-width:860px){main>section,main>.tapes,footer{margin:0 6px 6px;border-radius:18px}.wrap,.hz .top,.hznote{padding-inline:20px!important}}
+
+section h2,.ex .copy h2,.or-copy h2,.cl-head h2{line-height:1.22!important}
+.promo .pr-cards{display:block!important}
+
+@media (max-width:860px){section h2{font-size:clamp(24px,7.4vw,38px)!important;overflow-wrap:anywhere}.cl-head h2{font-size:clamp(30px,9vw,48px)!important}
+.pr-cards li{overflow:hidden}.pr-cards .b1{font-size:22px}.pr-cards .b2{font-size:24px}.pr-cards .b3{font-size:16px}.pr-cards .b4{font-size:30px}.pr-cards .b5{font-size:14px}.pr-cards .b6{font-size:20px}}
 </style>
 </head>
 <body>
@@ -1092,12 +1135,19 @@ document.documentElement.classList.add('loading');window.__loading=true;
   <div id="board" hidden></div>
   <div class="wrap pr-top">
     <h2 id="h-log">isocut уже готовят в 9 странах</h2>
-    <div class="pr-stats"><div><b>340</b><span>ресторанов и кафе</span></div><div><b>1,2 млн</b><span>кубиков в месяц</span></div><div><b>4,9</b><span>средняя оценка клиентов</span></div></div>
+    <div class="pr-stats" id="prstats"><div><b data-to="340" data-d="0">340</b><span>ресторанов и кафе</span></div><div><b data-to="1.2" data-d="1" data-suf=" млн">1,2 млн</b><span>кубиков в месяц</span></div><div><b data-to="4.9" data-d="1">4,9</b><span>средняя оценка клиентов</span></div></div>
   </div>
   <div class="pr-run" aria-hidden="true"><div class="pr-row" id="prc"></div></div>
-  <div class="wrap pr-brands">
-    <p>С нами работают</p>
-    <ul><li class="b1">Kvadrat</li><li class="b2">Tetra Kitchen</li><li class="b3">ПОЛИГОН</li><li class="b4">mise.</li><li class="b5">Bento Lab</li><li class="b6">Северный ланч</li></ul>
+  <div class="wrap pr-cards">
+    <h3>С нами работают</h3>
+    <ul id="prcards">
+      <li><b class="b1">Kvadrat</b><span>сеть кафе · Берлин</span></li>
+      <li><b class="b2">Tetra Kitchen</b><span>доставка обедов · Амстердам</span></li>
+      <li><b class="b3">ПОЛИГОН</b><span>бистро · Вена</span></li>
+      <li><b class="b4">mise.</b><span>ресторан · Париж</span></li>
+      <li><b class="b5">Bento Lab</b><span>ланч-боксы · Милан</span></li>
+      <li><b class="b6">Северный ланч</b><span>столовые · Осло</span></li>
+    </ul>
   </div>
 </section>
 
@@ -1514,14 +1564,14 @@ if(webgl){
     m.userData.rot=[HR()*6.28,HR()*6.28,HR()*6.28];m.userData.spin=[(HR()-.5)*.5,(HR()-.5)*.6,(HR()-.5)*.5];
     m.userData.ph=HR()*6.28;m.userData.d=(r*N+c)/(N*N)*.5;m.userData.rank=r*N+c;m.userData.h=0;cubes.push(m)});
   // two kiwi cubes get a face; on hover they lift (like the rest) and blink
-  const faces=[];cubes.forEach((m,i)=>{if(order[i]!=='kiwi')return;const fc=document.createElement('canvas');fc.width=fc.height=256;const fx=fc.getContext('2d');
+  const faces=[];cubes.forEach((m,i)=>{if(i!==1)return;const fc=document.createElement('canvas');fc.width=fc.height=256;const fx=fc.getContext('2d');
     const draw=closed=>{fx.clearRect(0,0,256,256);fx.fillStyle=fx.strokeStyle='#120d10';fx.lineCap='round';
       for(const ex of [52,204]){if(closed){fx.lineWidth=9;fx.beginPath();fx.moveTo(ex-15,118);fx.lineTo(ex+15,118);fx.stroke()}else{fx.beginPath();fx.arc(ex,116,15,0,Math.PI*2);fx.fill()}}
       fx.lineWidth=9;fx.beginPath();fx.arc(128,124,24,.15*Math.PI,.85*Math.PI);fx.stroke();ft.needsUpdate=true};
     const ft=new THREE.CanvasTexture(fc);ft.colorSpace=THREE.SRGBColorSpace;ft.anisotropy=4;
     const pl=new THREE.Mesh(new THREE.PlaneGeometry(.86,.86),new THREE.MeshBasicMaterial({map:ft,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,toneMapped:false}));
-    pl.position.z=.503;m.userData.cube.add(pl);draw(false);faces.push({m,draw,closed:false,t0:0,was:false})});
-  function faceTick(now){for(const f of faces){const on=hover===f.m&&f.m.userData.h>.6;if(on&&!f.was)f.t0=now;f.was=on;
+    pl.position.z=.503;pl.visible=false;m.userData.cube.add(pl);draw(false);faces.push({m,pl,draw,closed:false,t0:0,was:false})});
+  function faceTick(now){for(const f of faces){const hh=f.m.userData.h;f.pl.visible=hh>.04;f.pl.material.opacity=Math.min(1,hh*1.4);const on=hover===f.m&&hh>.6;if(on&&!f.was)f.t0=now;f.was=on;
     const dt=now-f.t0,cl=f.t0>0&&[[260,400],[560,700],[860,1000]].some(([a,b])=>dt>a&&dt<b);if(cl!==f.closed){f.closed=cl;f.draw(cl)}}}
   function layout(){cam.updateMatrixWorld(true);placed.length=0;cubes.forEach((m,i)=>{m.userData.fl=floatPos(i)})}
   // the assembled square sits right of centre on wide screens
@@ -1608,9 +1658,12 @@ if(webgl){
       <footer><p class="rc-m">${r.m}</p><ul class="rc-chips">${r.it.map(([id,n])=>`<li><img src="${TH[id]}" alt=""><b>${n}</b><span>${nm(id)}</span></li>`).join('')}</ul></footer></article>`}).join('');
   {const rp=document.getElementById('rprev'),rn=document.getElementById('rnext'),rb=document.getElementById('rbar'),rc=document.getElementById('rcount'),n=RECIPES.length;
    const step=()=>{const c=rg.querySelector('.rc');return c?c.offsetWidth+24:320};
-   rp.onclick=()=>rg.scrollBy({left:-step(),behavior:'smooth'});rn.onclick=()=>rg.scrollBy({left:step(),behavior:'smooth'});
-   const cards=[...rg.querySelectorAll('.rc')];let act=-1;const upd=()=>{const m=rg.scrollWidth-rg.clientWidth,k=m>0?rg.scrollLeft/m:0;rb.style.transform=`scaleX(${.2+k*.8})`;const a=Math.max(0,Math.min(n-1,Math.round(rg.scrollLeft/step())));rc.textContent=String(a+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');if(a!==act){act=a;cards.forEach((c,i)=>c.classList.toggle('act',i===a))}};
-   cards.forEach((c,i)=>c.addEventListener('click',()=>{if(i!==act&&!rg.classList.contains('moved'))rg.scrollTo({left:i*step(),behavior:'smooth'})}));
+   
+   const cards=[...rg.querySelectorAll('.rc')];let act=-1;const tgt=i=>{const c=cards[i];return c.offsetLeft+c.offsetWidth/2-rg.clientWidth/2};const go=i=>{i=Math.max(0,Math.min(n-1,i));rg.scrollTo({left:tgt(i),behavior:'smooth'})};
+   rp.onclick=()=>go(act-1);rn.onclick=()=>go(act+1);
+   const upd=()=>{const m=rg.scrollWidth-rg.clientWidth,k=m>0?rg.scrollLeft/m:0;rb.style.transform=`scaleX(${.2+k*.8})`;const mid=rg.scrollLeft+rg.clientWidth/2;let a=0,bd=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;a=i}});rp.disabled=a===0;rn.disabled=a===n-1;rc.textContent=String(a+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');if(a!==act){act=a;cards.forEach((c,i)=>c.classList.toggle('act',i===a))}};
+   cards.forEach((c,i)=>c.addEventListener('click',()=>{if(i!==act&&!rg.classList.contains('moved'))go(i)}));
+   const start=()=>{rg.style.scrollBehavior='auto';rg.scrollLeft=tgt(Math.floor(n/2));rg.style.scrollBehavior='';upd()};requestAnimationFrame(start);addEventListener('load',start);addEventListener('resize',()=>{if(act>=0)rg.scrollLeft=tgt(act)});
    rg.addEventListener('scroll',upd,{passive:true});upd();
    // drag to scroll with a mouse
    let dx=null,sl=0;rg.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=e.clientX;sl=rg.scrollLeft;rg.classList.add('drag');rg.classList.remove('moved')});
@@ -1897,7 +1950,14 @@ document.documentElement.style.scrollBehavior='auto';
 const step=n=>{const t=Math.min(1,(n-t0)/dur);scrollTo(0,from+d*ease(t));if(t<1)raf=requestAnimationFrame(step);else raf=0};raf=requestAnimationFrame(step)},true)})();
 </script>
 <script>
-(()=>{const row=document.getElementById('prc');if(row){const C=['Германия','Нидерланды','Франция','Италия','Испания','Ирландия','Норвегия','Бельгия','Австрия'];const seg=C.map(c=>`<span>${c}</span><i></i>`).join('');row.innerHTML=seg+seg}
+(()=>{const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+{const st=document.getElementById('prstats');if(st){const bs=[...st.querySelectorAll('b[data-to]')];const fmt=(v,d,suf)=>v.toFixed(d).replace('.',',')+(suf||'');
+ const run=()=>bs.forEach((b,j)=>{const to=+b.dataset.to,d=+b.dataset.d,suf=b.dataset.suf,stepv=d?.1:1,steps=Math.round(to/stepv);if(red){b.textContent=fmt(to,d,suf);return}let k=0;b.textContent=fmt(stepv,d,suf);
+   setTimeout(()=>{const t0=performance.now(),dur=1700;(function f(t){const q=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-q,2.2);const kk=Math.max(1,Math.round(e*steps));if(kk!==k){k=kk;b.textContent=fmt(kk*stepv,d,suf)}if(q<1)requestAnimationFrame(f)})(t0)},j*220)});
+ bs.forEach(b=>b.textContent=fmt(+b.dataset.d?.1:1,+b.dataset.d,b.dataset.suf));
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){run();o.disconnect()}},{threshold:.5}).observe(st)}}
+{const pc=document.getElementById('prcards');if(pc)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){pc.classList.add('in');o.disconnect()}},{threshold:.25}).observe(pc)}
+const row=document.getElementById('prc');if(row){const C=['Германия','Нидерланды','Франция','Италия','Испания','Ирландия','Норвегия','Бельгия','Австрия'];const seg=C.map(c=>`<span>${c}</span><i></i>`).join('');row.innerHTML=seg+seg}
 const fig=document.getElementById('lumfig'),tilt=document.getElementById('lumin'),gl=document.getElementById('lumgloss');if(!fig)return;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)return;
 fig.addEventListener('pointermove',e=>{const r=fig.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
